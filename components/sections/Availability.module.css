@@ -1,0 +1,227 @@
+.sez {
+  display: grid;
+  gap: 22px;
+  /* la sezione sta sia a tutta larghezza (/coworking/prenota) sia nella
+     colonna sinistra della griglia 1.55fr/1fr di /coworking: il punto di
+     rottura lo decide lo spazio che ha, non la finestra */
+  container-type: inline-size;
+}
+
+/* variante dentro un blocco che ha già il suo titolo: resta il titoletto */
+.bareKicker {
+  display: block;
+  margin-top: 6px;
+}
+
+/* ————— scelta del giorno: pastiglie compatte, scorrono su mobile ————— */
+
+.days {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.days::-webkit-scrollbar {
+  display: none;
+}
+
+.day {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--surface);
+  color: var(--fg-2);
+  font: inherit;
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  /* interazione frequentissima: solo un cambio di tono, nessuna scena */
+  transition:
+    background-color 150ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 150ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.day:hover {
+  color: var(--fg);
+}
+
+.dayOn,
+.dayOn:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.day:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+/* ————— tabellone ————— */
+
+.board {
+  display: grid;
+  gap: 2px;
+  /* il cambio giorno è un aggiornamento di dato, non un momento: si
+     smorza appena, e l'uscita è più rapida dell'entrata */
+  transition: opacity 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.boardWait {
+  opacity: 0.45;
+  transition-duration: 120ms;
+}
+
+.scale {
+  position: relative;
+  height: 16px;
+  /* la scala parte dove parte la traccia, non dal bordo della pagina */
+  margin-left: var(--room-col, 210px);
+  color: var(--fg-2);
+  font-size: var(--fs-mono, 12.5px);
+  letter-spacing: -0.01em;
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--room-col, 210px) 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.room {
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+/* la traccia è la giornata intera: il fondo è il libero, le bande
+   sono l'occupato. Niente bordi, solo contrasto di superficie */
+.track {
+  position: relative;
+  height: 26px;
+  border-radius: 4px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.busy {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--fg);
+  /* fasce contigue (15:00-17:00 e 17:00-19:00) devono restare leggibili
+     come due blocchi: un filo di stacco invece di un bordo */
+  box-shadow: inset -1px 0 0 var(--bg);
+}
+
+.ranges {
+  min-width: 15ch;
+  text-align: right;
+  font-size: var(--fs-mono, 12.5px);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-2);
+}
+
+/* ————— messaggi ed etichette ————— */
+
+.msg {
+  margin: 0;
+  padding: 18px 0;
+  color: var(--fg-2);
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.legend,
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--fg-2);
+  font-size: var(--fs-mono, 12.5px);
+  letter-spacing: -0.01em;
+}
+
+.swatchFree,
+.swatchBusy {
+  width: 18px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.swatchFree {
+  background: var(--surface);
+}
+
+.swatchBusy {
+  margin-left: 8px;
+  background: var(--fg);
+}
+
+/* ————— poco spazio: la sala va sopra, la traccia prende tutta la riga —————
+   sotto i 620px di contenitore la colonna del nome mangerebbe la traccia e
+   le fasce diventerebbero illeggibili */
+
+@container (max-width: 620px) {
+  .scale {
+    margin-left: 0;
+  }
+
+  .row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    padding: 10px 0;
+  }
+
+  .room {
+    grid-column: 1;
+  }
+
+  .ranges {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .track {
+    grid-column: 1 / -1;
+  }
+}
+
+/* colonna del nome un po' più stretta appena lo spazio scende, prima di
+   arrivare all'impilamento */
+@container (max-width: 860px) {
+  .scale,
+  .row {
+    --room-col: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day,
+  .board {
+    transition: none;
+  }
+}

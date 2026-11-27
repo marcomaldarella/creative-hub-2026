@@ -19,6 +19,8 @@ import {
   getBookableProducts,
 } from '@/lib/woocommerce'
 import { urlFor } from '@/lib/sanity/image'
+import { Availability } from '@/components/sections/Availability'
+import { getAvailabilitySection } from '@/lib/scuolasemplice'
 import styles from './page.module.css'
 
 export const dynamic = 'force-dynamic'
@@ -77,10 +79,13 @@ export default async function CoworkingPage({
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   const t = getDictionary(locale)
-  const [settings, products, media] = await Promise.all([
+  const [settings, products, media, disponibilita] = await Promise.all([
     getSiteSettings(),
     getBookableProducts(),
     getSectionImages('coworking'),
+    /* le sale co-playing sono quelle a fasce orarie: la disponibilità vera
+       arriva dal gestionale, dove prenotano anche gli studenti */
+    getAvailabilitySection('coplaying'),
   ])
   /* foto sostituibili dal CMS (Media del sito → Pagina Coworking);
      senza slot compilato resta la foto di repo */
@@ -260,6 +265,14 @@ export default async function CoworkingPage({
                   </li>
                 ))}
               </ul>
+              <Availability
+                labels={t.availability}
+                group="coplaying"
+                dates={disponibilita.dates}
+                initial={disponibilita.initial}
+                locale={locale}
+                bare
+              />
             </section>
 
             {/* prima di prenotare */}

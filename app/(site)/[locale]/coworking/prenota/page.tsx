@@ -4,7 +4,9 @@ import { notFound } from 'next/navigation'
 import { ArrowLink, Reveal } from '@/components/ui'
 import { SiteChrome } from '@/components/sections/SiteChrome'
 import { BookingFlow } from '@/components/sections/BookingFlow'
+import { Availability } from '@/components/sections/Availability'
 import { SectionPagesNav } from '@/components/sections/SectionPagesNav'
+import { getAvailabilitySection } from '@/lib/scuolasemplice'
 import { isLocale, localeHref } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 import { pageAlternates } from '@/lib/seo'
@@ -54,10 +56,13 @@ export default async function PrenotaPage({
   const t = getDictionary(locale)
 
   /* catalogo WooCommerce (con fallback locale): serve solo a risolvere i
-     permalink reali delle voci che hanno un prodotto sullo shop */
-  const [products, media] = await Promise.all([
+     permalink reali delle voci che hanno un prodotto sullo shop.
+     La disponibilità invece è il dato vero, letto dal gestionale: sono le
+     sale per incontrarsi, cioè la categoria "sale" del flusso qui sotto */
+  const [products, media, disponibilita] = await Promise.all([
     getBookableProducts(),
     getSectionImages('coworking/prenota'),
+    getAvailabilitySection('sale'),
   ])
   /* foto sostituibili dal CMS (Media del sito → Prenota);
      senza slot compilato resta la foto di repo */
@@ -155,6 +160,16 @@ export default async function PrenotaPage({
               shopLinks={shopLinks}
             />
           </Suspense>
+        </section>
+
+        <section className={`wrap ${styles.sez}`}>
+          <Availability
+            labels={t.availability}
+            group="sale"
+            dates={disponibilita.dates}
+            initial={disponibilita.initial}
+            locale={locale}
+          />
         </section>
       </main>
     </SiteChrome>

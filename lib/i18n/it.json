@@ -897,6 +897,21 @@
     "studioCta": "Affitto studio & co-playing",
     "empty": "Il catalogo degli spazi non risponde in questo momento: scrivici e ti rispondiamo con disponibilità e prezzi."
   },
+  "availability": {
+    "kicker": "disponibilità",
+    "title": "Quando sono libere, davvero",
+    "lede": "Le fasce le leggiamo dal gestionale della scuola: qui vedi anche le ore già prese da lezioni e prenotazioni degli studenti, non solo quelle vendute online.",
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "closed": "Giorno di chiusura: le sale si prenotano dal lunedì al venerdì.",
+    "free": "libero",
+    "busy": "occupato",
+    "allFree": "tutto il giorno",
+    "noFree": "nessuna fascia",
+    "loading": "Leggo le disponibilità",
+    "error": "Le disponibilità non sono raggiungibili in questo momento. Scrivici e ti diciamo com'è la giornata.",
+    "note": "aggiornato ogni cinque minuti"
+  },
   "prenota": {
     "kicker": "Prenota il tuo spazio",
     "title": "Prenota il tuo spazio al Creative Hub.",

@@ -16,6 +16,8 @@ import { SiteChrome } from '@/components/sections/SiteChrome'
 import { BrandRow } from '@/components/sections/BrandMark'
 import { PointsAccordion } from '@/components/sections/PointsAccordion'
 import { StudioBookingFlow } from '@/components/sections/StudioBookingFlow'
+import { Availability } from '@/components/sections/Availability'
+import { getAvailabilitySection } from '@/lib/scuolasemplice'
 import { isLocale, localeHref } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 import { pageAlternates } from '@/lib/seo'
@@ -60,9 +62,11 @@ export default async function AffittoStudioPage({
   if (!isLocale(locale)) notFound()
   const t = getDictionary(locale)
   const d = t.studioSub.affitto
-  const [spaces, media] = await Promise.all([
+  const [spaces, media, disponibilita] = await Promise.all([
     getSpacesByKind('studio'),
     getSectionImages('studios/affitto-studio'),
+    /* ore già occupate nelle sale di registrazione, dal gestionale */
+    getAvailabilitySection('studio'),
   ])
   /* foto sostituibili dal CMS (Media del sito → Pagina Affitto studio);
      senza slot compilato resta la foto di repo */
@@ -371,6 +375,13 @@ export default async function AffittoStudioPage({
                    resta in evidenza nella sua sezione estesa qui sopra */
               />
             </Suspense>
+            <Availability
+              labels={t.availability}
+              group="studio"
+              dates={disponibilita.dates}
+              initial={disponibilita.initial}
+              locale={locale}
+            />
           </section>
         </div>
 

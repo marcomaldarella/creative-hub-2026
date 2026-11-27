@@ -896,6 +896,21 @@
     "studioCta": "Studio rental & co-playing",
     "empty": "The space catalogue is not responding right now: write to us and we'll reply with availability and prices."
   },
+  "availability": {
+    "kicker": "availability",
+    "title": "When they are actually free",
+    "lede": "Slots come straight from the school's management system: you also see the hours already taken by classes and student bookings, not just the ones sold online.",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "closed": "Closed today: rooms can be booked Monday to Friday.",
+    "free": "free",
+    "busy": "booked",
+    "allFree": "all day",
+    "noFree": "no free slot",
+    "loading": "Loading availability",
+    "error": "Availability is unreachable right now. Write to us and we will tell you how the day looks.",
+    "note": "updated every five minutes"
+  },
   "prenota": {
     "kicker": "Book your space",
     "title": "Book your space at Creative Hub.",
