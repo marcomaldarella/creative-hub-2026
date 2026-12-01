@@ -30,6 +30,29 @@ add_filter( 'option_woocommerce_email_footer_text', function () {
 	return 'Creative Hub Bologna — via del Tappezziere 4, 40138 Bologna<br/>051 631 3706 · hello@bologna-creativehub.it';
 } );
 
+/* ------------------------------------------------------ foto nei riepiloghi -- */
+
+/* la tabella ordine delle mail mostra la foto del prodotto (Woo la sa fare,
+   è solo spenta di default) */
+add_filter(
+	'woocommerce_email_order_items_args',
+	function ( $args ) {
+		$args['show_image'] = true;
+		$args['image_size'] = array( 96, 96 );
+		return $args;
+	}
+);
+
+/* il siteurl è http: il thumbnail uscirebbe con un src che fa 301, e le
+   immagini nelle mail i redirect spesso non li seguono — si riscrive in https */
+add_filter(
+	'woocommerce_order_item_thumbnail',
+	function ( $html ) {
+		return str_replace( 'src="http://', 'src="https://', $html );
+	},
+	20
+);
+
 /**
  * Sovrascritture sul CSS che WooCommerce inlinea (Emogrifier: a parità di
  * selettore vince l'ultima regola, quindi basta accodare).
@@ -84,6 +107,12 @@ add_filter(
 			text-transform: none;
 		}
 		#body_content a, #body_content_inner a { color: #1C6FD1 !important; font-weight: 500; }
+		#body_content td img {
+			border: 1px solid #E3E3E3 !important;
+			border-radius: 0 !important;
+			display: block;
+			margin: 0 0 8px !important; /* foto su riga sua, nome sotto: inline spezzava il nome attorno all'immagine */
+		}
 		#body_content .td, .address {
 			border: 1px solid #E3E3E3 !important;
 			border-radius: 0 !important;

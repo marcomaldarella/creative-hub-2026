@@ -204,8 +204,18 @@ function ch_segreteria_notify( $order_id ) {
 
 	$righe = '';
 	foreach ( $order->get_items() as $item ) {
-		$meta = wc_display_item_meta( $item, array( 'echo' => false, 'separator' => ' · ', 'before' => '', 'after' => '' ) );
-		$righe .= '<li><strong>' . esc_html( $item->get_name() ) . '</strong>'
+		$meta    = wc_display_item_meta( $item, array( 'echo' => false, 'separator' => ' · ', 'before' => '', 'after' => '' ) );
+		$product = $item->get_product();
+		$foto    = '';
+		if ( $product ) {
+			$src = wp_get_attachment_image_url( $product->get_image_id(), array( 96, 96 ) );
+			if ( $src ) {
+				// https diretto: il 301 dell'http spegne le immagini su certe webmail
+				$src  = str_replace( 'http://', 'https://', $src );
+				$foto = '<img src="' . esc_url( $src ) . '" width="48" height="48" alt="" style="border:1px solid #E3E3E3;vertical-align:middle;margin-right:10px;" />';
+			}
+		}
+		$righe .= '<li style="margin-bottom:8px;">' . $foto . '<strong>' . esc_html( $item->get_name() ) . '</strong>'
 			. ( $meta ? ' — ' . wp_kses_post( $meta ) : '' ) . '</li>';
 	}
 
