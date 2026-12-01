@@ -169,6 +169,82 @@ add_action(
 	20
 );
 
+/* ------------------------------------------------- mail operativa segreteria -- */
+
+/**
+ * Ogni prenotazione presa online va RIPORTATA A MANO nel gestionale
+ * (l'API di ScuolaSemplice non sa scrivere un'occupazione su un'aula):
+ * finché la segreteria non la mette in Prenotazione aule, gli studenti
+ * vedono la sala libera. Questa mail è il promemoria con la checklist,
+ * e parte per OGNI ordine che contiene una prenotazione — feriale o
+ * weekend — al primo passaggio in lavorazione o in attesa.
+ *
+ * Destinatario: opzione ch_segreteria_email (default hello@) — si cambia
+ * via wp-cli senza toccare il codice.
+ */
+function ch_segreteria_notify( $order_id ) {
+	$order = wc_get_order( $order_id );
+	if ( ! $order || 'yes' === $order->get_meta( '_ch_segreteria_mail_sent' ) ) {
+		return;
+	}
+
+	$has_booking = false;
+	foreach ( $order->get_items() as $item ) {
+		$product = $item->get_product();
+		if ( $product && 'booking' === $product->get_type() ) {
+			$has_booking = true;
+			break;
+		}
+	}
+	if ( ! $has_booking ) {
+		return;
+	}
+
+	$weekend = 'yes' === $order->get_meta( '_ch_weekend_request' );
+
+	$righe = '';
+	foreach ( $order->get_items() as $item ) {
+		$meta = wc_display_item_meta( $item, array( 'echo' => false, 'separator' => ' · ', 'before' => '', 'after' => '' ) );
+		$righe .= '<li><strong>' . esc_html( $item->get_name() ) . '</strong>'
+			. ( $meta ? ' — ' . wp_kses_post( $meta ) : '' ) . '</li>';
+	}
+
+	$cliente = trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() );
+	$admin   = admin_url( 'post.php?post=' . $order_id . '&action=edit' );
+
+	$todo = '<ol>'
+		. '<li><strong>Blocca l\'aula nel gestionale</strong> (ScuolaSemplice → Prenotazione aule), così gli studenti non la vedono più libera.</li>'
+		. ( $weekend
+			? '<li><strong>Richiama il cliente e incassa</strong>: la richiesta è arrivata nel weekend, NON è stato addebitato nulla e il cliente ha ricevuto la mail "ti ricontattiamo".</li>'
+			: '<li>Il pagamento è gestito online: verifica solo lo stato dell\'ordine.</li>' )
+		. '</ol>';
+
+	$subject = ( $weekend ? '[Weekend] ' : '' ) . 'Da inserire nel gestionale — ordine #' . $order->get_order_number();
+	$heading = 'Prenotazione da riportare nel gestionale';
+	$body    = '<p><strong>Ordine #' . $order->get_order_number() . '</strong> — '
+		. esc_html( $order->get_date_created() ? $order->get_date_created()->date_i18n( 'd/m/Y H:i' ) : '' ) . '</p>'
+		. '<ul>' . $righe . '</ul>'
+		. '<p>Cliente: <strong>' . esc_html( $cliente ?: '—' ) . '</strong><br/>'
+		. 'Email: ' . esc_html( $order->get_billing_email() ?: '—' ) . '<br/>'
+		. 'Telefono: ' . esc_html( $order->get_billing_phone() ?: '—' ) . '<br/>'
+		. 'Totale: <strong>' . wp_kses_post( $order->get_formatted_order_total() ) . '</strong>'
+		. ( $weekend ? ' — <strong>NON incassato</strong>' : '' ) . '</p>'
+		. $todo
+		. '<p><a href="' . esc_url( $admin ) . '">Apri l\'ordine</a></p>';
+
+	$to     = get_option( 'ch_segreteria_email', 'hello@bologna-creativehub.it' );
+	$mailer = WC()->mailer();
+	$sent   = $mailer->send( $to, $subject, $mailer->wrap_message( $heading, $body ) );
+
+	if ( $sent ) {
+		$order->update_meta_data( '_ch_segreteria_mail_sent', 'yes' );
+		$order->add_order_note( 'Mail operativa inviata alla segreteria (' . $to . ').' );
+		$order->save();
+	}
+}
+add_action( 'woocommerce_order_status_processing', 'ch_segreteria_notify', 30 );
+add_action( 'woocommerce_order_status_on-hold', 'ch_segreteria_notify', 30 );
+
 /* --------------------------------------------------- gestionale → sala intera -- */
 
 /**
