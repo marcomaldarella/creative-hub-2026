@@ -13,11 +13,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/* logo ufficiale Creativehub/BOLOGNA (azzurro, nato su nero) — PNG
+/* logo ufficiale Creativehub/BOLOGNA in bianco sulla fascia nera — PNG
    trasparente negli upload del live, URL https DIRETTO: il siteurl è
    http e il 301 su certe webmail spegne l'immagine */
 add_filter( 'option_woocommerce_email_header_image', function () {
-	return 'https://bologna-creativehub.it/wp-content/uploads/2026/12/ch-logo-email.png';
+	return 'https://bologna-creativehub.it/wp-content/uploads/2026/12/ch-logo-email-bianco.png';
 } );
 
 /* i quattro colori che WooCommerce usa per costruire il CSS di base */
