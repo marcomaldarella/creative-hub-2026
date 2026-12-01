@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 
+import { isPaymentsSuspended, segreteriaStatus } from '@/lib/segreteria'
+
 export const runtime = 'nodejs'
 
 /**
@@ -7,6 +9,9 @@ export const runtime = 'nodejs'
  *
  * Contratto: POST JSON { form: string, subject?: string, fields: Record<string,string> }
  * Risposta:  { ok: boolean, error?: string, test?: boolean } — mai 500 non gestiti.
+ *   A segreteria chiusa si aggiunge { callback: true, paymentsSuspended,
+ *   reopensDay, reopensTime }: il form deve promettere una telefonata, non una
+ *   conferma. Vedi lib/segreteria.ts.
  *
  * Transport SS — SS_API_HOST/USER/PASS settati: lead nel gestionale
  *   ScuolaSemplice via POST {host}/api/createlead (Basic auth, body JSON
@@ -30,28 +35,85 @@ type ContactPayload = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
+/**
+ * Istante da usare per le regole di segreteria.
+ *
+ * In sviluppo si può forzare (`?now=2026-12-05T10:00:00+01:00` oppure header
+ * `x-test-now`) per collaudare il comportamento del sabato senza aspettare
+ * sabato. In produzione il parametro viene ignorato: una data arbitraria da
+ * fuori potrebbe spegnere i pagamenti in un giorno feriale.
+ */
+function nowFor(req: Request): Date {
+  if (process.env.NODE_ENV === 'production') return new Date()
+  const raw =
+    new URL(req.url).searchParams.get('now') ?? req.headers.get('x-test-now') ?? ''
+  if (!raw) return new Date()
+  // in una query string il '+' del fuso arriva decodificato come spazio
+  // ('…T10:00:00 01:00'): si ricuce, altrimenti la data è invalida e il test
+  // ricade silenziosamente su adesso — che è il modo migliore per credere
+  // che la regola funzioni quando non è stata nemmeno provata
+  const d = new Date(raw.replace(/ (\d{2}:\d{2})$/, '+$1'))
+  return Number.isNaN(d.getTime()) ? new Date() : d
+}
+
 /* corpo leggibile: una riga "etichetta: valore" per campo */
 function composeBody(
   form: string,
   subject: string | undefined,
-  fields: Record<string, string>
+  fields: Record<string, string>,
+  now: Date
 ): string {
   const rows = Object.entries(fields)
     .filter(([k, v]) => k !== '_hp' && v.trim() !== '')
     .map(([k, v]) => `${k}: ${v.trim()}`)
-  const when = new Date().toLocaleString('it-IT', {
+  const when = now.toLocaleString('it-IT', {
     timeZone: 'Europe/Rome',
     dateStyle: 'short',
     timeStyle: 'short',
   })
+  /* Richiesta arrivata a segreteria chiusa: lo si scrive nelle note del lead,
+     perché è la prima cosa che la segreteria legge e decide se la conferma è
+     già partita o va fatta a mano. Il weekend è marcato a parte: in quei due
+     giorni l'incasso è sospeso, quindi la richiesta è SOLO una richiesta. */
+  const seg = segreteriaStatus(now)
+  const fuoriOrario = seg.open
+    ? ''
+    : isPaymentsSuspended(now)
+      ? `⚠ arrivata a segreteria chiusa (weekend, pagamenti sospesi) — da ricontattare ${seg.reopensDay} alle ${seg.reopensTime}`
+      : `⚠ arrivata fuori orario di segreteria — da ricontattare ${seg.reopensDay} alle ${seg.reopensTime}`
+
   const meta = [
     '—',
     `form: ${form}`,
     subject ? `oggetto: ${subject}` : '',
     fields.pagina ? `pagina: ${fields.pagina}` : '',
     `data: ${when}`,
+    fuoriOrario,
   ].filter(Boolean)
   return [...rows, '', ...meta].join('\n')
+}
+
+/**
+ * Esito positivo, con lo stato della segreteria allegato.
+ *
+ * Il form deve poter dire la verità all'utente: a segreteria aperta la
+ * richiesta viene lavorata subito, a segreteria chiusa no. `callback: true`
+ * significa "non promettere una conferma, prometti una telefonata".
+ */
+function sentOk(now: Date, extra: Record<string, unknown> = {}) {
+  const seg = segreteriaStatus(now)
+  return NextResponse.json({
+    ok: true,
+    ...(seg.open
+      ? {}
+      : {
+          callback: true,
+          paymentsSuspended: isPaymentsSuspended(now),
+          reopensDay: seg.reopensDay,
+          reopensTime: seg.reopensTime,
+        }),
+    ...extra,
+  })
 }
 
 /* ————— ScuolaSemplice: mappatura form → lead ————— */
@@ -251,7 +313,8 @@ export async function POST(req: Request) {
       )
     }
 
-    const body = composeBody(form, subject, fields)
+    const now = nowFor(req)
+    const body = composeBody(form, subject, fields, now)
     const endpoint = process.env.WP_FORMS_ENDPOINT
 
     /* ————— Transport SS: lead nel gestionale ScuolaSemplice ————— */
@@ -259,7 +322,7 @@ export async function POST(req: Request) {
       const sent = await sendToScuolaSemplice(buildLead(form, fields, email, body))
       /* copia di consultazione nel CMS ("Richieste dai form"), sempre */
       await saveToSanity(form, fields, email, body, sent)
-      if (sent) return NextResponse.json({ ok: true })
+      if (sent) return sentOk(now)
       /* fallisce → si tenta CF7 se configurato, altrimenti errore onesto */
       if (!endpoint) {
         return NextResponse.json(
@@ -272,7 +335,7 @@ export async function POST(req: Request) {
     /* ————— Transport B: nessun endpoint → log di test ————— */
     if (!endpoint) {
       console.log(`[contact] form=${form}\n${body}`)
-      return NextResponse.json({ ok: true, test: true })
+      return sentOk(now, { test: true })
     }
 
     /* ————— Transport A: inoltro a Contact Form 7 ————— */
@@ -319,7 +382,7 @@ export async function POST(req: Request) {
     }
 
     if (res.ok && cf7.status === 'mail_sent') {
-      return NextResponse.json({ ok: true })
+      return sentOk(now)
     }
 
     console.error('[contact] CF7 ha risposto', res.status, cf7)

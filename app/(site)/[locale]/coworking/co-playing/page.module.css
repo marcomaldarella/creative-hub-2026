@@ -26,16 +26,23 @@
   background: color-mix(in srgb, var(--surface) 86%, var(--fg));
 }
 
-/* la foto: rapporto fisso, così le righe restano allineate anche
-   quando il catalogo non ha l'immagine (lo slot resta pieno di
-   superficie, non un buco bianco) */
+/* La foto: taglio UNICO 3:4 per tutte, come la sala prove con la batteria,
+   così la griglia è una griglia e non una scacchiera di altezze.
+   L'immagine va in assoluto: con `height: 100%` dentro un flex item
+   l'altezza del contenitore resta indefinita, Chrome ripiega su quella
+   naturale della foto e l'aspect-ratio viene ignorato (era il motivo per
+   cui la batteria sfondava la card e le altre restavano col grigio sotto). */
 .media {
   display: block;
-  aspect-ratio: 16 / 9;
+  position: relative;
+  flex: 0 0 auto;
+  aspect-ratio: 3 / 4;
   background: color-mix(in srgb, var(--surface) 80%, var(--fg));
 }
 
 .media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -54,6 +61,9 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  /* due righe sempre: i nomi lunghi vanno a capo e, senza questo, una card
+     per riga diventava più bassa delle altre */
+  min-height: 2.3em;
 }
 
 .price {

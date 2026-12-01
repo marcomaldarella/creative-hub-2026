@@ -378,6 +378,49 @@ export async function getDayAvailability(
   return { ...base, closed: false, rooms }
 }
 
+/* ------------------------------------------------------------ feed .ics ---- */
+
+export type BusyEvent = {
+  /** id della lezione/prenotazione nel gestionale: uid stabile per il feed */
+  id: number
+  start: Date
+  end: Date
+}
+
+/**
+ * Occupazioni di un'aula in una finestra di giorni, come istanti assoluti.
+ *
+ * Diversa da `getDayAvailability` di proposito: qui NON si taglia sulla fascia
+ * di apertura e non si uniscono gli intervalli. Un calendario deve dire quando
+ * l'aula è occupata davvero, anche alle 7 del mattino, e ogni occupazione resta
+ * un evento con il suo id — un uid stabile è ciò che permette al lettore di
+ * aggiornare un evento spostato invece di duplicarlo.
+ */
+export async function getRoomBusyRange(
+  roomKey: string,
+  fromDate: string,
+  days: number,
+): Promise<BusyEvent[]> {
+  if (!isRoomKey(roomKey)) throw new Error(`aula sconosciuta: ${roomKey}`)
+
+  // la finestra parte a mezzanotte di Roma, non del server
+  const from = romeToUtc(fromDate, 0).getTime()
+  const to = romeToUtc(addDays(fromDate, days), 0).getTime()
+
+  const raw = await fetchRoomOccupancy(ROOMS[roomKey].id)
+
+  return raw
+    .filter((l) => l.starttime && l.endtime)
+    .map((l) => ({
+      id: l.id,
+      s: Date.parse(l.starttime as string),
+      e: Date.parse(l.endtime as string),
+    }))
+    .filter((l) => Number.isFinite(l.s) && Number.isFinite(l.e) && l.e > from && l.s < to)
+    .map((l) => ({ id: l.id, start: new Date(l.s), end: new Date(l.e) }))
+    .sort((a, b) => a.start.getTime() - b.start.getTime())
+}
+
 /**
  * Quello che serve a una pagina per montare la sezione disponibilità: la
  * settimana davanti e il primo giorno già letto sul server.
