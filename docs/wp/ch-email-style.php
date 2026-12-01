@@ -13,10 +13,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/* wordmark in testa (PNG trasparente negli upload del live, URL https
-   DIRETTO: il siteurl è http e il 301 su certe webmail spegne l'immagine) */
+/* logo ufficiale Creativehub/BOLOGNA (azzurro, nato su nero) — PNG
+   trasparente negli upload del live, URL https DIRETTO: il siteurl è
+   http e il 301 su certe webmail spegne l'immagine */
 add_filter( 'option_woocommerce_email_header_image', function () {
-	return 'https://bologna-creativehub.it/wp-content/uploads/2026/12/ch-wordmark-email.png';
+	return 'https://bologna-creativehub.it/wp-content/uploads/2026/12/ch-logo-email.png';
 } );
 
 /* i quattro colori che WooCommerce usa per costruire il CSS di base */
@@ -99,12 +100,21 @@ add_filter(
 		return $css . "
 		body, #outer_wrapper { background-color: #F5F5F5 !important; }
 		#wrapper { padding: 48px 0; }
-		#template_header_image p { margin: 0 0 20px; text-align: left; }
-		#template_header_image img { width: 170px; height: auto; }
+		#template_header_image {
+			background-color: #0A0A0A; /* il lockup azzurro è disegnato sul nero */
+			/* bordo nero largo quanto quello grigio del contenitore sotto:
+			   senza, la saldatura tra le due fasce mostra un dentino bianco di 1px */
+			border: 1px solid #0A0A0A;
+			border-bottom: 0;
+			padding: 30px 40px 2px;
+		}
+		#template_header_image p { margin: 0; text-align: left; }
+		#template_header_image img { width: 200px; height: auto; }
 		.email-logo-text { display: none; }
 		#template_container {
 			background: #FFFFFF;
 			border: 1px solid #E3E3E3;
+			border-top: 0; /* si salda alla fascia nera del logo sopra */
 			border-radius: 0 !important;
 			box-shadow: none !important;
 		}
@@ -122,7 +132,7 @@ add_filter(
 			text-shadow: none !important;
 			text-transform: none;
 		}
-		#header_wrapper { padding: 28px 40px !important; }
+		#header_wrapper { padding: 18px 40px 28px !important; }
 		#body_content { background-color: #FFFFFF; }
 		#body_content div, #body_content p, #body_content td, #body_content th {
 			color: #0A0A0A;
