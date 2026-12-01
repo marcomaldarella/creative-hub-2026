@@ -79,24 +79,44 @@ da ricontattare lunedì alle 9:00`) e risponde con
 `{ ok: true, callback: true, paymentsSuspended, reopensDay, reopensTime }`, così
 il form promette una telefonata e non una conferma.
 
-### Cosa resta da fare su WordPress (serve l'accesso)
+### Lato WordPress — FATTO sul LIVE (01/12/2026, via SSH Hostinger)
 
-Questi tre punti **non si possono fare da Next**: vivono nel negozio.
+1. **Feed agganciati** a 9 prodotti booking (meta
+   `_yith_booking_external_calendars`, modulo external-sync di YITH 5.7.0,
+   attivo): 1309+1308→hp100 (due prodotti, stessa aula fisica), 825→hp101,
+   1003→hp103, 822→hp107, 998→hp108, 963→ma100, 2398→area-culture, 819→cw301.
+   Sync expiration portata a **1800s**. Import verificato (84 occupazioni su
+   hp101) e blocco provato end-to-end: slot sovrapposto a un'occupazione del
+   gestionale → non prenotabile, slot libero → prenotabile.
+   Senza feed, di proposito: desk/day pass/VIP/pacchetti (non sono aule) e
+   **Production boxes** (se vende N box in parallelo, bloccarlo su UNA
+   occupazione sarebbe sbagliato — da chiarire col cliente).
+2. **mu-plugin `ch-prenotazioni.php`** (live + staging, niente da attivare):
+   - sabato e domenica (Europe/Rome) spariscono i gateway veri e resta solo
+     `ch_weekend` ("Prenota ora, paghi alla conferma"): ordine **on-hold**,
+     zero incasso — NON si svuota solo la lista, o il checkout muore con
+     "nessun metodo di pagamento" e la richiesta si perde;
+   - al cliente parte la **mail di richiamo** ("ti ricontattiamo lunedì,
+     non ti abbiamo addebitato nulla") al posto della mail d'ordine standard
+     (zittita via `woocommerce_email_enabled_customer_on_hold_order`);
+   - un'occupazione del gestionale pesa come la **sala intera** anche sui
+     prodotti multi-posto (HP101 ha `max_bookings_per_unit=2`: senza questo
+     un'ora occupata in ScuolaSemplice toglieva UNA postazione e l'altra
+     restava in vendita);
+   - a ogni rilettura dei calendari esterni si **svuota la cache slot** del
+     prodotto: YITH tiene gli orari in transient di UN MESE e li pulisce solo
+     sulle sue prenotazioni — una prenotazione nuova nel gestionale non si
+     sarebbe mai vista.
+   Collaudo su staging con weekend forzato (`ch_test_force_weekend`, solo
+   wp-cli): gateway→solo ch_weekend, ordine on-hold, mail vera recapitata.
 
-1. **Incollare i feed** nella sincronizzazione calendario di ogni prodotto
-   prenotabile (una URL per aula, 20 in tutto). Se il plugin legge solo Google
-   Calendar: iscrivere un Google Calendar al feed ("Altri calendari → Da URL")
-   e puntare il plugin a quello — la catena funziona ugualmente.
-2. **Sospendere i pagamenti sabato e domenica**: filtro sui gateway
-   (`woocommerce_available_payment_gateways`) che li svuota quando
-   `date('N') >= 6` su `Europe/Rome`, così l'ordine si crea ma non si incassa.
-3. **Mail di richiamo invece della conferma** nella stessa finestra: sostituire
-   il template dell'ordine con "ti ricontattiamo lunedì negli orari di
-   segreteria" (`woocommerce_email_classes` o override del template).
-
-Per farli servono: **utente WP amministratore** e, se si preferisce agire via
-API invece che da plugin, **chiavi REST WooCommerce in scrittura** (`ck_`/`cs_`).
-Oggi in `.env.local` non c'è nessuna delle due.
+Gotcha di misura: YITH ragiona in **timestamp "di parete"** (pseudo-UTC: il
+parser ICS somma `gmt_offset` agli orari Z) — nei test `strtotime('…')` con
+TZ server UTC, MAI timestamp reali con timezone. E `is_available()` boccia i
+pieni SENZA motivo nei `non_available_reasons` (il ramo max-bookings a
+remained≤0 non scrive messaggi). Limite noto del parser: eventi oltre il
+prossimo cambio d'ora legale sfalsati di 1h (l'orizzonte di 92 giorni del
+feed resta dentro il CET fino a fine marzo).
 
 ## Env
 
