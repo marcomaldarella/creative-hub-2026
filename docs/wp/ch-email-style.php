@@ -53,6 +53,37 @@ add_filter(
 	20
 );
 
+/* "[Ordine #123] (1 Dicembre 2026)" → "Ordine #123 — 1 dicembre 2026":
+   il msgid inglese ha le quadre in pancia, si corregge in traduzione */
+add_filter(
+	'gettext_woocommerce',
+	function ( $translated, $original ) {
+		if ( '[Order #%1$s] (<time datetime="%2$s">%3$s</time>)' === $original ) {
+			return 'Ordine #%1$s — <time datetime="%2$s">%3$s</time>';
+		}
+		if ( '[Order #%s]' === $original ) {
+			return 'Ordine #%s';
+		}
+		return $translated;
+	},
+	10,
+	2
+);
+
+/* la riga di chiusura "Grazie per aver usato {site_url}!" è il default
+   dell'additional content di ogni mail: si sostituisce con una firma */
+foreach ( array( 'customer_processing_order', 'customer_on_hold_order', 'customer_completed_order', 'customer_refunded_order', 'customer_invoice', 'customer_note', 'new_order' ) as $ch_email_id ) {
+	add_filter(
+		"woocommerce_email_additional_content_{$ch_email_id}",
+		function ( $content ) {
+			if ( false !== strpos( $content, 'bologna-creativehub.it!' ) || false !== strpos( $content, '{site_url}' ) ) {
+				return 'A presto — il team di Creative Hub Bologna.';
+			}
+			return $content; // testo scritto a mano in admin: si rispetta
+		}
+	);
+}
+
 /**
  * Sovrascritture sul CSS che WooCommerce inlinea (Emogrifier: a parità di
  * selettore vince l'ultima regola, quindi basta accodare).
@@ -113,12 +144,31 @@ add_filter(
 			display: block;
 			margin: 0 0 8px !important; /* foto su riga sua, nome sotto: inline spezzava il nome attorno all'immagine */
 		}
-		#body_content .td, .address {
+		table.td {
+			border: 1px solid #E3E3E3 !important;
+			border-collapse: collapse !important;
+			border-radius: 0 !important;
+		}
+		td.td, th.td {
+			border: 0 !important;
+			border-bottom: 1px solid #E3E3E3 !important;
+			border-radius: 0 !important;
+			color: #0A0A0A !important;
+			padding: 14px 16px !important;
+		}
+		th.td {
+			color: #6B6B6B !important;
+			font-size: 12px !important;
+			font-weight: 600;
+		}
+		.order_item:last-child td.td { border-bottom: 1px solid #E3E3E3 !important; }
+		.address {
 			border: 1px solid #E3E3E3 !important;
 			border-radius: 0 !important;
 			color: #0A0A0A !important;
+			font-style: normal !important; /* il corsivo di default sa di lettera commerciale */
+			padding: 14px 16px;
 		}
-		.address { padding: 12px 14px; }
 		blockquote { border-left: 2px solid #E3E3E3; margin: 0; padding-left: 14px; color: #6B6B6B; }
 		#template_footer { background: transparent; }
 		#template_footer #credit, #template_footer td {

@@ -240,7 +240,7 @@ function ch_segreteria_notify( $order_id ) {
 		. 'Totale: <strong>' . wp_kses_post( $order->get_formatted_order_total() ) . '</strong>'
 		. ( $weekend ? ' — <strong>NON incassato</strong>' : '' ) . '</p>'
 		. $todo
-		. '<p><a href="' . esc_url( $admin ) . '">Apri l\'ordine</a></p>';
+		. '<p style="margin-top:22px;"><a href="' . esc_url( $admin ) . '" style="display:inline-block;background:#0A0A0A;color:#FFFFFF !important;text-decoration:none;font-weight:500;font-size:14px;padding:11px 24px;border-radius:999px;">Apri l\'ordine</a></p>';
 
 	$to     = get_option( 'ch_segreteria_email', 'hello@bologna-creativehub.it' );
 	$mailer = WC()->mailer();
