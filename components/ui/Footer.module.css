@@ -117,26 +117,44 @@
 }
 
 @media (max-width: 760px) {
-  /* mobile: tutto in colonna — testi, poi le due coppie giustificate a
-     sinistra, poi il lockup FSE in fondo */
+  /* mobile (rev Marco 02/12 quater): ordine = testi, lockup FSE (i 4),
+     ISO|Erasmus, per ultimi Pearson|Coventry — spazi stretti.
+     display:contents sul blocco testi: i suoi figli diventano item del
+     flex e si possono riordinare col lockup in mezzo */
   .bottom {
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
+  }
+
+  .bottomText {
+    display: contents;
+  }
+
+  .instSide {
+    order: 2;
+    margin-top: 20px;
+    zoom: 0.78;
   }
 
   .instRow {
+    order: 3;
     display: grid;
     grid-template-columns: repeat(2, auto);
     justify-content: start;
     justify-items: start;
-    column-gap: clamp(40px, 12vw, 64px);
-    row-gap: 22px;
+    align-items: center;
+    column-gap: clamp(32px, 9vw, 48px);
+    row-gap: 16px;
+    margin-top: 14px;
     zoom: 0.78;
   }
 
-  .instSide {
-    zoom: 0.78;
-  }
+  /* dentro la fila: ISO ed Erasmus salgono, Pearson e Coventry chiudono */
+  .instRow > :nth-child(1) { order: 3; } /* Pearson */
+  .instRow > :nth-child(2) { order: 4; } /* Coventry */
+  .instRow > :nth-child(3) { order: 1; } /* ISO */
+  .instRow > :nth-child(4) { order: 2; } /* Erasmus */
 }
 
 .legal {
