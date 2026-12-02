@@ -158,6 +158,17 @@ export async function HomeScreen({ locale }: { locale: Locale }) {
                 video: '/video/node-coworking.mp4',
                 accent: 'var(--giallo-fluo)',
               },
+              /* 4ª voce (PDF modifiche 02/12): l'incubatore, dopo
+                 coworking. La sezione innovazione non ha colore suo
+                 (resta in osso come nel mega-menu); clip generica
+                 dell'hub finché non c'è una girata dedicata */
+              {
+                title: t.home.nodeCards[0].title,
+                text: t.home.nodeCards[0].text,
+                href: localeHref(locale, '/innovazione'),
+                video: '/video/creative-hub-8s-02-1920x1080.mp4',
+                accent: 'var(--osso)',
+              },
             ]}
           />
 
@@ -227,6 +238,7 @@ export async function HomeScreen({ locale }: { locale: Locale }) {
             <NodeCards
               className={styles.minorNodes}
               cards={t.home.nodeCards}
+              image={comune('node-incubatore')}
               hrefs={[
                 localeHref(locale, '/innovazione'),
                 localeHref(locale, '/magazine'),

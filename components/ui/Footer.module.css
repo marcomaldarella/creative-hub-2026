@@ -119,7 +119,8 @@
   /* mobile: marchi molto più piccoli, in colonna ordinata a destra
      dei testi (zoom riduce anche il layout, le proporzioni restano) */
   .inst {
-    zoom: 0.55;
+    /* 02/12: da 0.55 a 0.7 — a 0.55 i marchi erano francobolli */
+    zoom: 0.7;
     max-width: 44%;
     row-gap: 10px;
   }

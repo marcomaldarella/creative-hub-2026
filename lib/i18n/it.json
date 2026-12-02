@@ -9,7 +9,7 @@
     "academy": "Academy",
     "studio": "Studio",
     "coworking": "Coworking",
-    "innovation": "Aziende & startup",
+    "innovation": "Incubatore",
     "magazine": "News & eventi",
     "about": "Chi siamo",
     "book": "Prenota",
@@ -24,7 +24,7 @@
         "desc": "Corsi di laurea, master e alta formazione in musica, sound, multimedia e visual. E corsi custom — per strumento, per codice, per skill — su tempi tuoi.",
         "items": [
           "Corsi universitari",
-          "Corsi custom",
+          "Corsi su misura",
           "Formazione finanziata",
           "Open day",
           "Stage & placement",
@@ -237,8 +237,8 @@
     "nodeCards": [
       {
         "n": "04",
-        "tags": "b2b · startup",
-        "title": "Innovazione",
+        "tags": "incubazione · b2b",
+        "title": "Incubatore",
         "text": "Programmi di incubazione e accelerazione per startup e servizi B2B per aziende creative.",
         "cta": "Entra nel nodo"
       },
@@ -1432,7 +1432,32 @@
     "governance": {
       "title": "Chi risponde di cosa.",
       "lede": "Assetto societario, organi e responsabilità di Creative Hub.",
-      "points": [],
+      "points": [
+        {
+          "title": "Organigramma",
+          "text": "La governance di MPDA aps, ente gestore dell'Academy, segue le normative vigenti in ambito di alta formazione e terzo settore. Gli organi principali sono: assemblea dei soci, presidente e vice-presidente, direttore, organo di amministrazione, consiglio accademico, collegio docenti, consulta degli studenti, organo di revisione e di controllo, nucleo di valutazione e organismo di vigilanza (Modello 231)."
+        },
+        {
+          "title": "Modello 231",
+          "text": "Il Modello di organizzazione, gestione e controllo ai sensi del D. Lgs. 231/2001 è un insieme coerente di principi, disposizioni e procedure che regolano il funzionamento interno di MPDA aps e le modalità con cui MPDA aps si rapporta con l'esterno. Il decreto ha introdotto il regime di responsabilità amministrativa a carico degli enti per reati commessi o tentati da amministratori, dipendenti e soggetti sottoposti alla loro direzione o vigilanza: l'adozione e l'efficace attuazione del modello previene i reati ed esclude la responsabilità dell'ente."
+        },
+        {
+          "title": "ISO 9001 – EA 37",
+          "text": "MPDA aps opera in regime ISO 9001–EA 37 per attività di progettazione ed erogazione di corsi di formazione. La certificazione, specifica dell'ambito formativo, qualifica MPDA aps come ente abilitato a erogare Formazione 4.0 e a proporsi alle aziende che usufruiscono di incentivi o finanziamenti in ambito formativo. Lo standard UNI EN ISO 9001:2015, rilasciato da organismi di certificazione accreditati, ha validità triennale con visite di mantenimento annuali."
+        },
+        {
+          "title": "Regolamenti",
+          "text": "MPDA aps si configura come istituto di alta formazione con respiro europeo e internazionale. I documenti ufficiali consultabili comprendono lo statuto, il regolamento didattico di ateneo, il codice etico e il calendario didattico."
+        },
+        {
+          "title": "Riconoscimenti e contributi",
+          "text": "Creative Hub Academy opera in conformità con accreditamenti e riconoscimenti nazionali e internazionali: Registro Unico Nazionale Terzo Settore (RUNTS), ISO 9001–EA 37 formazione, Coventry University (bachelor e master degrees), Pearson BTEC e PTE English, ente di formazione accreditato Regione ER con DGR 1931 (codice organismo 11128), albo scuole di musica Regione Emilia-Romagna."
+        },
+        {
+          "title": "Lavora con noi",
+          "text": "Unisciti a noi e contribuisci al mondo delle industrie culturali e creative: un ambiente stimolante presso Creative Hub Bologna, l'opportunità di collaborare con musicisti, produttori ed esperti di settore, formazione continua e coinvolgimento in progetti innovativi. Invia la tua candidatura attraverso i riferimenti della pagina contatti."
+        }
+      ],
       "eyebrow": "governance"
     }
   },
@@ -3861,7 +3886,7 @@
     "sendRequest": "Invia la richiesta"
   },
   "finanziata": {
-    "title": "Corsi gratuiti finanziati dalla Regione Emilia-Romagna.",
+    "title": "Corsi gratuiti di alta formazione.",
     "lede": "Formazione professionale per le industrie culturali e creative: suono, musica, dati e 3D. Docenti del settore, poche settimane o pochi mesi, zero costi per te.",
     "heroCta": "Avvisami al prossimo bando",
     "band": {

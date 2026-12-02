@@ -9,7 +9,7 @@
     "academy": "Academy",
     "studio": "Studio",
     "coworking": "Coworking",
-    "innovation": "Companies & startups",
+    "innovation": "Incubator",
     "magazine": "News & events",
     "about": "About",
     "book": "Book",
@@ -24,7 +24,7 @@
         "desc": "Degree courses, masters and higher education in music, sound, multimedia and visual. Plus custom courses — by instrument, by code, by skill — on your own schedule.",
         "items": [
           "University courses",
-          "Custom courses",
+          "Tailor-made courses",
           "Funded training",
           "Open day",
           "Internships & placement",
@@ -237,8 +237,8 @@
     "nodeCards": [
       {
         "n": "04",
-        "tags": "b2b · startups",
-        "title": "Innovation",
+        "tags": "incubation · b2b",
+        "title": "Incubator",
         "text": "Incubation and acceleration programmes for startups, plus B2B services for creative companies.",
         "cta": "Enter the node"
       },
@@ -1431,7 +1431,32 @@
     "governance": {
       "title": "Who answers for what.",
       "lede": "Creative Hub’s corporate structure, bodies and responsibilities.",
-      "points": [],
+      "points": [
+        {
+          "title": "Organisational structure",
+          "text": "The governance of MPDA aps, the body running the Academy, follows current regulations for higher education and the third sector. Its main bodies are: members' assembly, president and vice-president, director, administration body, academic council, teaching staff board, student council, audit and control body, evaluation unit and supervisory body (Model 231)."
+        },
+        {
+          "title": "Model 231",
+          "text": "The organisation, management and control model under Italian Legislative Decree 231/2001 is a coherent set of principles, provisions and procedures governing how MPDA aps works internally and relates to the outside. The decree introduced administrative liability for entities for offences committed or attempted by directors, employees and people under their supervision: adopting and effectively implementing the model prevents offences and excludes the entity's liability."
+        },
+        {
+          "title": "ISO 9001 – EA 37",
+          "text": "MPDA aps operates under ISO 9001–EA 37 for the design and delivery of training courses. The certification, specific to the training field, qualifies MPDA aps to deliver Training 4.0 and to work with companies using training incentives or funding. The UNI EN ISO 9001:2015 standard, issued by accredited certification bodies, is valid for three years with yearly maintenance audits."
+        },
+        {
+          "title": "Regulations",
+          "text": "MPDA aps is a higher-education institute with a European and international outlook. Its official documents include the statute, the academic teaching regulations, the code of ethics and the academic calendar."
+        },
+        {
+          "title": "Accreditations and grants",
+          "text": "Creative Hub Academy operates in accordance with national and international accreditations: the Italian national third-sector register (RUNTS), ISO 9001–EA 37 for training, Coventry University (bachelor and master degrees), Pearson BTEC and PTE English, training body accredited by the Emilia-Romagna Region under DGR 1931 (organisation code 11128), and the Emilia-Romagna register of music schools."
+        },
+        {
+          "title": "Work with us",
+          "text": "Join us and contribute to the world of the cultural and creative industries: a stimulating environment at Creative Hub Bologna, the chance to work with musicians, producers and industry experts, continuous training and involvement in innovative projects. Send your application through the contacts page."
+        }
+      ],
       "eyebrow": "governance"
     }
   },
@@ -3835,7 +3860,7 @@
     "sendRequest": "Send the request"
   },
   "finanziata": {
-    "title": "Free courses funded by the Emilia-Romagna Region.",
+    "title": "Free advanced training courses.",
     "lede": "Professional training for the cultural and creative industries: sound, music, data and 3D. Industry teachers, a few weeks or a few months, zero cost for you.",
     "heroCta": "Tell me about the next call",
     "band": {

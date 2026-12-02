@@ -39,7 +39,8 @@ export type FooterProps = {
   /** marchi istituzionali a colori (fascia bianca sopra il bottom) */
   institutional?: FooterLogoItem[];
   /** dati societari (riga mono sotto il copyright) */
-  corporate?: string;
+  /** righe societarie sintetiche (le due entità: CREATIBO Srl + MPDA Aps) */
+  corporate?: string | string[];
   /** href del wordmark (default '/') */
   homeHref?: string;
 };
@@ -126,7 +127,12 @@ export function Footer({
                 ))}
               </span>
             )}
-            {corporate && <span className="mono">{corporate}</span>}
+            {corporate &&
+              (Array.isArray(corporate) ? corporate : [corporate]).map((line) => (
+                <span key={line} className="mono">
+                  {line}
+                </span>
+              ))}
           </div>
 
           {institutional && institutional.length > 0 && (

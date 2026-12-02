@@ -352,25 +352,30 @@ export async function SiteChrome({
             locale === 'en'
               ? 'Cohesion Italy 21-27 — co-funded by the European Union, Italian Republic, Emilia-Romagna Region'
               : 'Coesione Italia 21-27 — cofinanziato dall’Unione europea, Repubblica Italiana, Regione Emilia-Romagna',
-          h: 48,
+          h: 62,
           ratio: 5,
         },
-        { src: '/img/partners/pearson.svg', alt: 'Pearson', h: 26, ratio: 4.99 },
+        { src: '/img/partners/pearson.svg', alt: 'Pearson', h: 34, ratio: 4.99 },
         {
           src: '/img/partners/coventry.svg',
           alt: 'Coventry University',
-          h: 34,
+          h: 44,
           ratio: 3.57,
         },
         {
           src: '/img/funding/iso-9001.png',
           alt: 'Certified ISO 9001:2015 company',
-          h: 44,
+          h: 54,
           ratio: 1,
         },
-        { src: '/img/funding/erasmus-mono.png', alt: 'Erasmus+', h: 34, ratio: 3.43 },
+        { src: '/img/funding/erasmus-mono.png', alt: 'Erasmus+', h: 44, ratio: 3.43 },
       ]}
-      corporate="© 2026 MPDA Aps · C.F. 91333740370 · P. IVA 03154561207 · mpda@pec.it"
+      /* le due entità operative, sintetiche (PDF modifiche 02/12): spazi
+         a CREATIBO Srl, attività accademica a MPDA Aps */
+      corporate={[
+        'Creative Hub Bologna è uno spazio di coworking gestito da CREATIBO Srl Società unipersonale · P. IVA / C.F. 04062541208 · PEC creatibo@pec.it',
+        "L'attività accademica e istituzionale è gestita da MPDA Aps — Ente di Formazione Accreditato Regione ER (DGR 1931 · Codice Organismo 11128) · C.F. 91333740370 · P. IVA 03154561207 · PEC mpda@pec.it",
+      ]}
       homeHref={localeHref(locale, '/')}
     />
   )
@@ -474,8 +479,16 @@ export async function SiteChrome({
       ) : (
         children
       )}
-      {/* footer sempre nero, come il menu */}
-      <div className="scheme-dark">{footer}</div>
+      {/* footer sempre nero, come il menu. In HOME il logo riquadrato va
+          in bianco (PDF modifiche 02/12): --giant pilota la tinta del
+          logo e del wordmark gigante, qui vale solo per la home — sulle
+          pagine flood continua a portare il colore di sezione */}
+      <div
+        className="scheme-dark"
+        style={path === '/' ? ({ '--giant': '#FFFFFF' } as React.CSSProperties) : undefined}
+      >
+        {footer}
+      </div>
     </>
   )
 }

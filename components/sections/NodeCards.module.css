@@ -1,9 +1,43 @@
 /* nodi secondari: struttura della reference (n° + tag, titolo in basso,
    cta) ma nel linguaggio card Vercel: superficie, radius, hover a contrasto */
 .row {
+  /* PDF 02/12: metà pagina alla card Incubatore (foto a sx), le altre
+     due impilate nella metà destra senza foto */
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
+  align-items: stretch;
+}
+
+.sideCol {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+}
+
+/* card in evidenza: foto a filo a sinistra, testo a destra.
+   Doppia classe: .card (definita sotto) vincerebbe sul padding */
+.card.feat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.featMedia {
+  position: relative;
+  min-height: 100%;
+}
+
+.featImg {
+  object-fit: cover;
+}
+
+.featBody {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 28px 30px;
 }
 
 .card {
@@ -116,5 +150,15 @@
 
   .card {
     min-height: 140px;
+  }
+
+  /* su mobile la foto va sopra il testo, con un taglio suo */
+  .card.feat {
+    grid-template-columns: 1fr;
+  }
+
+  .featMedia {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
   }
 }
