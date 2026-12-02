@@ -56,6 +56,23 @@ function FootLink({ link }: { link: FooterLink }) {
   return <Link href={link.href}>{link.label}</Link>;
 }
 
+function InstMark({ logo }: { logo: FooterLogoItem }) {
+  return (
+    <span
+      role="img"
+      aria-label={logo.alt}
+      className={styles.instMark}
+      style={
+        {
+          '--logo': `url(${logo.src})`,
+          height: `${logo.h}px`,
+          aspectRatio: logo.ratio,
+        } as React.CSSProperties
+      }
+    />
+  );
+}
+
 export function Footer({
   contactLines,
   groups,
@@ -112,8 +129,9 @@ export function Footer({
           )}
         </div>
 
-        {/* chiusura (rev 24/11 sera): testi a sinistra su tre righe della
-            stessa misura, marchi istituzionali mono a destra */}
+        {/* chiusura (rev Marco 02/12 ter): il lockup FSE (il primo della
+            lista, quattro marchi in un'immagine) sta A DESTRA; gli altri
+            — da Pearson in poi — SOTTO le ragioni sociali */}
         <div className={styles.bottom}>
           <div className={styles.bottomText}>
             <span className="mono">{copyright}</span>
@@ -133,25 +151,18 @@ export function Footer({
                   {line}
                 </span>
               ))}
+            {institutional && institutional.length > 1 && (
+              <div className={styles.instRow}>
+                {institutional.slice(1).map((logo) => (
+                  <InstMark key={logo.src} logo={logo} />
+                ))}
+              </div>
+            )}
           </div>
 
           {institutional && institutional.length > 0 && (
-            <div className={styles.inst}>
-              {institutional.map((logo) => (
-                <span
-                  key={logo.src}
-                  role="img"
-                  aria-label={logo.alt}
-                  className={styles.instMark}
-                  style={
-                    {
-                      '--logo': `url(${logo.src})`,
-                      height: `${logo.h}px`,
-                      aspectRatio: logo.ratio,
-                    } as React.CSSProperties
-                  }
-                />
-              ))}
+            <div className={styles.instSide}>
+              <InstMark logo={institutional[0]} />
             </div>
           )}
         </div>

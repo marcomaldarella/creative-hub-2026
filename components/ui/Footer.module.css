@@ -71,14 +71,16 @@
   margin-bottom: 10px;
 }
 
-/* chiusura del footer (rev 02/12, Marco a vista sul mobile): NIENTE
-   colonne — i testi prendono tutta la misura e i marchi istituzionali
-   stanno su una riga loro, in fondo. La colonna di marchi accanto ai
-   testi su mobile era illeggibile. */
+/* chiusura del footer (rev Marco 02/12 ter): testi a sinistra con la
+   fila Pearson→Erasmus sotto le ragioni sociali, lockup FSE a destra */
 .bottom {
   margin-top: 56px;
   padding-top: 26px;
   border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px clamp(32px, 5vw, 72px);
 }
 
 /* tre righe tutte della stessa misura del copyright: anche la riga dei
@@ -90,15 +92,20 @@
   color: var(--fg-2);
 }
 
-/* marchi istituzionali: una riga in fondo, a tutta misura */
-.inst {
+/* la fila Pearson→Erasmus sotto le ragioni sociali */
+.instRow {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 14px clamp(16px, 2.2vw, 34px);
   color: var(--fg-2);
-  margin-top: 30px;
+  margin-top: 22px;
+}
+
+/* lockup FSE, da solo a destra */
+.instSide {
+  color: var(--fg-2);
+  flex-shrink: 0;
 }
 
 .instMark {
@@ -110,24 +117,25 @@
 }
 
 @media (max-width: 760px) {
-  /* mobile (rev 02/12 bis): niente flusso che va a capo dove capita —
-     griglia ordinata: il lockup FSE (4 marchi dentro) ha la riga sua,
-     gli altri quattro in due coppie ai lati */
-  .inst {
+  /* mobile: tutto in colonna — testi, poi le due coppie giustificate a
+     sinistra, poi il lockup FSE in fondo */
+  .bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .instRow {
     display: grid;
     grid-template-columns: repeat(2, auto);
-    /* rev Marco: colonne giustificate a sinistra, gap regolare — non
-       le coppie sparate ai bordi opposti */
     justify-content: start;
     justify-items: start;
     column-gap: clamp(40px, 12vw, 64px);
-    align-items: center;
     row-gap: 22px;
     zoom: 0.78;
   }
 
-  .instMark:first-child {
-    grid-column: 1 / -1;
+  .instSide {
+    zoom: 0.78;
   }
 }
 
