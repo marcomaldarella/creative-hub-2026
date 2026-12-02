@@ -4293,6 +4293,29 @@
         "Sofas and small tables in the bright chill-out area",
         "The banano room: industrial ceiling and a large banana tree in the middle"
       ]
+    },
+    "visita": {
+      "kicker": "book a visit",
+      "title": "Come and see",
+      "titleEm": "the offices.",
+      "lede": "Leave your contact details and tell us when you'd like to drop by: we'll call you back to confirm day and time, and give you a tour of the hub.",
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "people": "How many of you are there",
+      "peoplePh": "e.g. 4 desks",
+      "when": "When would you like to come",
+      "whenPh": "e.g. Tuesday afternoon",
+      "message": "Anything we should know?",
+      "messagePh": "optional",
+      "submit": "Book the visit",
+      "sending": "Sending",
+      "notePrefix": "By sending you accept the ",
+      "noteLink": "privacy policy",
+      "noteSuffix": ".",
+      "missing": "Fill in name, email and phone.",
+      "done": "Request received: we'll call you back to confirm day and time, Monday to Friday.",
+      "error": "Sending failed. Try again shortly, or call us on +39 051 631 3706."
     }
   }
 }

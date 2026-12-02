@@ -4319,6 +4319,29 @@
         "Divani e tavolini nella zona relax luminosa",
         "La banano room: soffitto industriale e grande banano al centro"
       ]
+    },
+    "visita": {
+      "kicker": "prenota una visita",
+      "title": "Vieni a vedere",
+      "titleEm": "gli uffici.",
+      "lede": "Lascia i tuoi recapiti e dicci quando preferisci passare: ti richiamiamo per confermare giorno e ora, e ti facciamo fare il giro dell'hub.",
+      "name": "Nome e cognome",
+      "email": "Email",
+      "phone": "Telefono",
+      "people": "Quante persone siete",
+      "peoplePh": "es. 4 postazioni",
+      "when": "Quando preferisci venire",
+      "whenPh": "es. martedì pomeriggio",
+      "message": "Qualcosa che dobbiamo sapere?",
+      "messagePh": "facoltativo",
+      "submit": "Prenota la visita",
+      "sending": "Invio in corso",
+      "notePrefix": "Inviando accetti l'",
+      "noteLink": "informativa privacy",
+      "noteSuffix": ".",
+      "missing": "Compila nome, email e telefono.",
+      "done": "Richiesta ricevuta: ti richiamiamo per confermare giorno e ora, dal lunedì al venerdì.",
+      "error": "Invio non riuscito. Riprova tra poco, o chiamaci allo 051 631 3706."
     }
   }
 }

@@ -7,6 +7,7 @@ import { SectionPagesNav } from '@/components/sections/SectionPagesNav'
 import { SiteChrome } from '@/components/sections/SiteChrome'
 import { UfficioCarousel, type UfficioSlide } from '@/components/sections/UfficioCarousel'
 import { UfficioRail } from '@/components/sections/UfficioRail'
+import { UfficioVisitForm } from '@/components/sections/UfficioVisitForm'
 import { isLocale, localeHref } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 import { pageAlternates } from '@/lib/seo'
@@ -188,7 +189,7 @@ export default async function UfficioPage({
             </Reveal>
             <Reveal className={styles.ctas} delay={260}>
               <Button href={contatti}>{u.contact}</Button>
-              <Button href="#zona" variant="ghost">
+              <Button href="#visita" variant="ghost">
                 {u.visit}
               </Button>
             </Reveal>
@@ -336,7 +337,7 @@ export default async function UfficioPage({
                 >
                   {u.zonaDirections} <Ico name="arrow" />
                 </a>
-                <a className={styles.btnOutlineLight} href={contatti}>
+                <a className={styles.btnOutlineLight} href="#visita">
                   {u.zonaVisit}
                 </a>
               </Reveal>
@@ -412,6 +413,29 @@ export default async function UfficioPage({
           </div>
         </section>
 
+        {/* ————— prenota una visita: il form ————— */}
+        <section className={`${styles.sez} ${styles.dark}`} id="visita">
+          <div className={styles.visita}>
+            <div>
+              <Reveal as="span" className={styles.titoletto}>
+                {u.visita.kicker}
+              </Reveal>
+              <Reveal as="h2" className={styles.h2} delay={60} style={{ marginTop: 18 }}>
+                {u.visita.title} <em className={styles.visitaEm}>{u.visita.titleEm}</em>
+              </Reveal>
+              <Reveal as="p" className={styles.lede} delay={120} style={{ marginTop: 20 }}>
+                {u.visita.lede}
+              </Reveal>
+            </div>
+            <Reveal delay={140}>
+              <UfficioVisitForm
+                labels={u.visita}
+                privacyHref={localeHref(locale, '/privacy')}
+              />
+            </Reveal>
+          </div>
+        </section>
+
         {/* ————— CTA finale ————— */}
         <section className={`${styles.sez} ${styles.dark}`} id="contatti">
           <div className={styles.ctaBand}>
@@ -428,7 +452,7 @@ export default async function UfficioPage({
                 <a className={styles.btnLight} href={contatti}>
                   {u.contact} <Ico name="arrow" />
                 </a>
-                <a className={styles.btnOutlineLight} href="#zona">
+                <a className={styles.btnOutlineLight} href="#visita">
                   {u.zonaVisit}
                 </a>
               </Reveal>

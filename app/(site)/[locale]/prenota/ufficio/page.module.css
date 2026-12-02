@@ -903,3 +903,23 @@
     opacity: 0;
   }
 }
+
+/* ————— prenota una visita ————— */
+
+.visita {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: start;
+}
+
+.visitaEm {
+  font-style: normal;
+  color: var(--giallo-fluo);
+}
+
+@media (max-width: 900px) {
+  .visita {
+    grid-template-columns: 1fr;
+  }
+}
