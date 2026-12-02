@@ -29,15 +29,13 @@ export function UfficioCarousel({
 }) {
   const [i, setI] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [reduce, setReduce] = useState(false)
+  const [reduce] = useState(
+    () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const x0 = useRef<number | null>(null)
   /* la barra riparte da zero a ogni cambio slide: key che cambia */
   const [barKey, setBarKey] = useState(0)
-
-  useEffect(() => {
-    setReduce(matchMedia('(prefers-reduced-motion: reduce)').matches)
-  }, [])
 
   const go = useCallback(
     (n: number) => {

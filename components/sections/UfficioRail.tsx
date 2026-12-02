@@ -20,10 +20,11 @@ export function UfficioRail({
   const rail = useRef<HTMLDivElement>(null)
   const [atStart, setAtStart] = useState(true)
   const [atEnd, setAtEnd] = useState(false)
-  const [reduce, setReduce] = useState(false)
+  const [reduce] = useState(
+    () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
 
   useEffect(() => {
-    setReduce(matchMedia('(prefers-reduced-motion: reduce)').matches)
     const el = rail.current
     if (!el) return
     const upd = () => {
