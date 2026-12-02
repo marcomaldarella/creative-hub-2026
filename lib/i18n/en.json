@@ -1438,7 +1438,13 @@
         },
         {
           "title": "Model 231",
-          "text": "The organisation, management and control model under Italian Legislative Decree 231/2001 is a coherent set of principles, provisions and procedures governing how MPDA aps works internally and relates to the outside. The decree introduced administrative liability for entities for offences committed or attempted by directors, employees and people under their supervision: adopting and effectively implementing the model prevents offences and excludes the entity's liability."
+          "text": "The organisation, management and control model under Italian Legislative Decree 231/2001 is a coherent set of principles, provisions and procedures governing how MPDA aps works internally and relates to the outside. The decree introduced administrative liability for entities for offences committed or attempted by directors, employees and people under their supervision: adopting and effectively implementing the model prevents offences and excludes the entity's liability.",
+          "links": [
+            {
+              "label": "Model 231 — general part (PDF)",
+              "href": "/docs/modello-231-parte-generale.pdf"
+            }
+          ]
         },
         {
           "title": "ISO 9001 – EA 37",
@@ -1446,11 +1452,35 @@
         },
         {
           "title": "Regulations",
-          "text": "MPDA aps is a higher-education institute with a European and international outlook. Its official documents include the statute, the academic teaching regulations, the code of ethics and the academic calendar."
+          "text": "MPDA aps is a higher-education institute with a European and international outlook. Its official documents include the statute, the academic teaching regulations, the code of ethics and the academic calendar.",
+          "links": [
+            {
+              "label": "Statute (PDF)",
+              "href": "/docs/statuto.pdf"
+            },
+            {
+              "label": "Teaching regulations (PDF)",
+              "href": "/docs/regolamento-didattico.pdf"
+            },
+            {
+              "label": "Code of ethics (PDF)",
+              "href": "/docs/codice-etico.pdf"
+            },
+            {
+              "label": "Academic calendar (PDF)",
+              "href": "/docs/calendario-didattico.pdf"
+            }
+          ]
         },
         {
           "title": "Accreditations and grants",
-          "text": "Creative Hub Academy operates in accordance with national and international accreditations: the Italian national third-sector register (RUNTS), ISO 9001–EA 37 for training, Coventry University (bachelor and master degrees), Pearson BTEC and PTE English, training body accredited by the Emilia-Romagna Region under DGR 1931 (organisation code 11128), and the Emilia-Romagna register of music schools."
+          "text": "Creative Hub Academy operates in accordance with national and international accreditations: the Italian national third-sector register (RUNTS), ISO 9001–EA 37 for training, Coventry University (bachelor and master degrees), Pearson BTEC and PTE English, training body accredited by the Emilia-Romagna Region under DGR 1931 (organisation code 11128), and the Emilia-Romagna register of music schools.",
+          "links": [
+            {
+              "label": "Grant beneficiaries (PDF)",
+              "href": "/docs/beneficiari-contributi.pdf"
+            }
+          ]
         },
         {
           "title": "Work with us",

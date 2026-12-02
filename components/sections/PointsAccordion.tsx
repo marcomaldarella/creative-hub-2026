@@ -1,12 +1,15 @@
 'use client'
 
 import { useState } from 'react'
+import { ArrowLink } from '@/components/ui'
 import { Thumb } from './Thumb'
 import styles from './PointsAccordion.module.css'
 
 export type PointsAccordionItem = {
   title: string
   text: string
+  /** documenti/approfondimenti della voce (es. i PDF della governance) */
+  links?: { label: string; href: string }[]
 }
 
 /**
@@ -69,7 +72,18 @@ export function PointsAccordion({
                     : styles.panelInner
                 }
               >
-                <p className={styles.text}>{item.text}</p>
+                <div>
+                  <p className={styles.text}>{item.text}</p>
+                  {item.links && item.links.length > 0 && (
+                    <div className={styles.links}>
+                      {item.links.map((l) => (
+                        <ArrowLink key={l.href} href={l.href} external>
+                          {l.label}
+                        </ArrowLink>
+                      ))}
+                    </div>
+                  )}
+                </div>
                 {!plain && <Thumb index={i} fill className={styles.photo} />}
               </div>
             </div>

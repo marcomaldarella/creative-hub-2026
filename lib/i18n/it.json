@@ -1439,7 +1439,13 @@
         },
         {
           "title": "Modello 231",
-          "text": "Il Modello di organizzazione, gestione e controllo ai sensi del D. Lgs. 231/2001 è un insieme coerente di principi, disposizioni e procedure che regolano il funzionamento interno di MPDA aps e le modalità con cui MPDA aps si rapporta con l'esterno. Il decreto ha introdotto il regime di responsabilità amministrativa a carico degli enti per reati commessi o tentati da amministratori, dipendenti e soggetti sottoposti alla loro direzione o vigilanza: l'adozione e l'efficace attuazione del modello previene i reati ed esclude la responsabilità dell'ente."
+          "text": "Il Modello di organizzazione, gestione e controllo ai sensi del D. Lgs. 231/2001 è un insieme coerente di principi, disposizioni e procedure che regolano il funzionamento interno di MPDA aps e le modalità con cui MPDA aps si rapporta con l'esterno. Il decreto ha introdotto il regime di responsabilità amministrativa a carico degli enti per reati commessi o tentati da amministratori, dipendenti e soggetti sottoposti alla loro direzione o vigilanza: l'adozione e l'efficace attuazione del modello previene i reati ed esclude la responsabilità dell'ente.",
+          "links": [
+            {
+              "label": "Modello 231 — parte generale (PDF)",
+              "href": "/docs/modello-231-parte-generale.pdf"
+            }
+          ]
         },
         {
           "title": "ISO 9001 – EA 37",
@@ -1447,11 +1453,35 @@
         },
         {
           "title": "Regolamenti",
-          "text": "MPDA aps si configura come istituto di alta formazione con respiro europeo e internazionale. I documenti ufficiali consultabili comprendono lo statuto, il regolamento didattico di ateneo, il codice etico e il calendario didattico."
+          "text": "MPDA aps si configura come istituto di alta formazione con respiro europeo e internazionale. I documenti ufficiali consultabili comprendono lo statuto, il regolamento didattico di ateneo, il codice etico e il calendario didattico.",
+          "links": [
+            {
+              "label": "Statuto (PDF)",
+              "href": "/docs/statuto.pdf"
+            },
+            {
+              "label": "Regolamento didattico (PDF)",
+              "href": "/docs/regolamento-didattico.pdf"
+            },
+            {
+              "label": "Codice etico (PDF)",
+              "href": "/docs/codice-etico.pdf"
+            },
+            {
+              "label": "Calendario didattico (PDF)",
+              "href": "/docs/calendario-didattico.pdf"
+            }
+          ]
         },
         {
           "title": "Riconoscimenti e contributi",
-          "text": "Creative Hub Academy opera in conformità con accreditamenti e riconoscimenti nazionali e internazionali: Registro Unico Nazionale Terzo Settore (RUNTS), ISO 9001–EA 37 formazione, Coventry University (bachelor e master degrees), Pearson BTEC e PTE English, ente di formazione accreditato Regione ER con DGR 1931 (codice organismo 11128), albo scuole di musica Regione Emilia-Romagna."
+          "text": "Creative Hub Academy opera in conformità con accreditamenti e riconoscimenti nazionali e internazionali: Registro Unico Nazionale Terzo Settore (RUNTS), ISO 9001–EA 37 formazione, Coventry University (bachelor e master degrees), Pearson BTEC e PTE English, ente di formazione accreditato Regione ER con DGR 1931 (codice organismo 11128), albo scuole di musica Regione Emilia-Romagna.",
+          "links": [
+            {
+              "label": "Beneficiari contributi (PDF)",
+              "href": "/docs/beneficiari-contributi.pdf"
+            }
+          ]
         },
         {
           "title": "Lavora con noi",

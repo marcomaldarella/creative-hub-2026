@@ -146,3 +146,11 @@ a.photo,
     align-self: start;
   }
 }
+
+/* documenti della voce: fila di link freccia sotto il testo */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 18px;
+}
