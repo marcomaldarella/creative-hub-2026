@@ -71,16 +71,14 @@
   margin-bottom: 10px;
 }
 
-/* chiusura del footer (rev 24/11 sera): testi a sinistra su tre righe
-   della stessa misura, marchi istituzionali mono a destra */
+/* chiusura del footer (rev 02/12, Marco a vista sul mobile): NIENTE
+   colonne — i testi prendono tutta la misura e i marchi istituzionali
+   stanno su una riga loro, in fondo. La colonna di marchi accanto ai
+   testi su mobile era illeggibile. */
 .bottom {
   margin-top: 56px;
   padding-top: 26px;
   border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px clamp(24px, 4vw, 64px);
 }
 
 /* tre righe tutte della stessa misura del copyright: anche la riga dei
@@ -92,15 +90,15 @@
   color: var(--fg-2);
 }
 
-/* marchi istituzionali: mask in currentColor, si invertono col tema */
+/* marchi istituzionali: una riga in fondo, a tutta misura */
 .inst {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 14px clamp(16px, 2.2vw, 34px);
   color: var(--fg-2);
-  max-width: 56%;
+  margin-top: 30px;
 }
 
 .instMark {
@@ -112,17 +110,11 @@
 }
 
 @media (max-width: 760px) {
-  .bottom {
-    align-items: flex-start;
-  }
-
-  /* mobile: marchi molto più piccoli, in colonna ordinata a destra
-     dei testi (zoom riduce anche il layout, le proporzioni restano) */
+  /* mobile: stessa riga in fondo, marchi appena ridotti (lo zoom
+     scala tutto il flusso, le proporzioni restano) */
   .inst {
-    /* 02/12: da 0.55 a 0.7 — a 0.55 i marchi erano francobolli */
-    zoom: 0.7;
-    max-width: 44%;
-    row-gap: 10px;
+    zoom: 0.78;
+    row-gap: 12px;
   }
 }
 

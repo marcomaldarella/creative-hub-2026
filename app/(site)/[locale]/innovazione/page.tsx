@@ -161,8 +161,10 @@ export default async function InnovazionePage({
 
         {/* ————— i numeri: fascia nera ————— */}
         <section className={`scheme-dark ${det.sez}`}>
-          <div className="wrap">
-            <Reveal as="span" className={`mono ${styles.numbersKicker}`}>
+          <div className={`wrap ${styles.numbersGrid}`}>
+            {/* rev Marco 02/12: il titolo diventa protagonista a sinistra,
+                i due numeri passano in colonna nella metà destra */}
+            <Reveal as="h2" className={`display-thin ${styles.numbersTitle}`}>
               {t.innovation.numbersKicker}
             </Reveal>
             <div className={styles.numbers}>

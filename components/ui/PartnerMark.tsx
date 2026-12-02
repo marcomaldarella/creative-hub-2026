@@ -52,7 +52,7 @@ const LOGOS: Record<string, { file: string; ratio: number; h: number }> = {
   },
   'hub cultura e creatività': { file: 'hub-cultura.png', ratio: 0.8, h: 54 },
   /* loghi recuperati dai siti ufficiali indicati nel docx (24/11) */
-  boxy: { file: 'boxy.png', ratio: 1.95, h: 44 },
+  boxy: { file: 'boxy.png', ratio: 2.05, h: 44 },
   'b-ear': { file: 'b-ear.png', ratio: 2.18, h: 44 },
   midiware: { file: 'midiware.png', ratio: 5.32, h: 36 },
   genelec: { file: 'genelec', ratio: 5.76, h: 30 },
@@ -64,10 +64,10 @@ const LOGOS: Record<string, { file: string; ratio: number; h: number }> = {
   'cte cobo': { file: 'cte-cobo.png', ratio: 2.53, h: 40 },
   /* gli ultimi quattro arrivano dalla griglia "Institutional and Industry
      Validation" dentro Home page.docx (ritaglio + scontorno) */
-  cricc: { file: 'cricc.png', ratio: 1.7, h: 48 },
-  'in-er': { file: 'in-er.png', ratio: 1.72, h: 48 },
-  cesfol: { file: 'cesfol.png', ratio: 1.72, h: 50 },
-  assonanza: { file: 'assonanza.png', ratio: 1.77, h: 42 },
+  cricc: { file: 'cricc.png', ratio: 1.57, h: 48 },
+  'in-er': { file: 'in-er.png', ratio: 4.32, h: 38 },
+  cesfol: { file: 'cesfol.png', ratio: 1.03, h: 50 },
+  assonanza: { file: 'assonanza.png', ratio: 1.43, h: 48 },
 };
 
 export type PartnerMarkProps = {

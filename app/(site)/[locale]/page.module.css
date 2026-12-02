@@ -675,6 +675,21 @@
   .frameR {
     display: none;
   }
+
+  /* mobile (Marco a vista, 02/12): senza le cornici ruotate il rientro
+     extra non ha più ragione — il .wrap già porta il padding di pagina;
+     e la fascia respira meno in verticale */
+  .openday {
+    padding: 44px 0 48px;
+  }
+
+  .opendayIn {
+    /* stesso elemento del .wrap: azzerare qui azzera anche il padding
+       di pagina — si torna a quello */
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+    gap: 22px;
+  }
 }
 
 .methodSez {

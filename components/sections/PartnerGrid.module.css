@@ -58,10 +58,25 @@
   .grid6 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  /* su cella stretta il max-width in % NON morde (si risolve contro la
+     larghezza naturale del mark, misurato: 78% di 188px, non della
+     cella — effetto aspect-ratio inline + grid). Lo zoom invece scala
+     TUTTO il blocco e conserva i pesi ottici del map. */
+  .cell > span[role='img'] {
+    max-width: none;
+    zoom: 0.8;
+  }
 }
 
 @media (max-width: 560px) {
-  .grid {
+  .grid,
+  .grid5,
+  .grid6 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cell > span[role='img'] {
+    zoom: 0.72;
   }
 }
