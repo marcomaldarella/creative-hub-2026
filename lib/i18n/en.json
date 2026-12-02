@@ -3998,5 +3998,301 @@
       },
       "skillsTitle": "What you learn."
     }
+  },
+  "ufficio": {
+    "seo": {
+      "title": "Private office in a Bologna coworking, Roveri district | Creative Hub",
+      "desc": "Private offices in the coworking wing of Creative Hub Bologna, Roveri district: tailor-made for startups, organisations and teams. Dedicated desks, shared services included."
+    },
+    "kicker": "Book your space · co-working",
+    "h1": "Office",
+    "price": "on request",
+    "priceNote": "tailor-made proposal",
+    "availSome": "Last {n} offices available",
+    "availSomeTail": "in the coworking wing.",
+    "availNone": "All taken at the moment:",
+    "availNoneTail": "leave your contact and we'll let you know.",
+    "lede": "A private office in the hub's coworking wing, tailor-made for startups, organisations and teams: dedicated desks, access to the building and to shared services.",
+    "meta": [
+      "Roveri district, Bologna",
+      "FTTH fibre",
+      "Startups, organisations and teams",
+      "Easy parking"
+    ],
+    "contact": "Contact us",
+    "visit": "Come and see it",
+    "bookNote": "Booking is completed on Creative Hub's secure shop.",
+    "panelTitle": "Tailor-made",
+    "panelSub": "we build it together",
+    "panel": [
+      [
+        "Desks",
+        "as many as you need"
+      ],
+      [
+        "Duration",
+        "to be agreed"
+      ],
+      [
+        "Shared services",
+        "included"
+      ],
+      [
+        "Price",
+        "on request"
+      ]
+    ],
+    "panelCta": "Ask for a proposal",
+    "ruleLeft": "Details",
+    "ruleRight": "Co-working",
+    "includeTitle": "What's included.\nIn every office.",
+    "includeLede": "The coworking wing of Creative Hub hosts private offices for teams who want a stable base inside a 2,500 m² hub dedicated to the creative industries. Whichever office you choose, these services are already included.",
+    "amen": [
+      [
+        "FTTH fibre wifi",
+        "Fast, stable connection for the whole team."
+      ],
+      [
+        "Meeting rooms",
+        "For calls, interviews and client meetings."
+      ],
+      [
+        "Printer and scanner",
+        "Available in the shared spaces."
+      ],
+      [
+        "@creativehub email",
+        "And your mail collected at reception."
+      ],
+      [
+        "Coffee and kitchen",
+        "Kitchen, coffee corner and artisanal zero-km meals."
+      ],
+      [
+        "Garden and chill-out areas",
+        "For breaks, lunches and open-air calls."
+      ],
+      [
+        "Reception",
+        "Welcomes your clients and your guests."
+      ],
+      [
+        "Registered or operational office",
+        "You can base your business address here."
+      ]
+    ],
+    "stepsTitle": "Tailor-made,\nin three steps.",
+    "stepsLede": "Number of desks, duration and services are agreed with the hub. Tell us what space you need and we'll prepare a proposal.",
+    "steps": [
+      [
+        "Tell us about your team.",
+        "How many people, from when and for how long: two lines or a phone call will do."
+      ],
+      [
+        "Come and see it.",
+        "Tour the hub, look at the available offices and the shared spaces in person."
+      ],
+      [
+        "Get the proposal.",
+        "Price and terms built around your needs. Then bring the team and start working."
+      ]
+    ],
+    "features": [
+      {
+        "kicker": "01 — Break area",
+        "title": "A break is a few steps away.",
+        "text": "Coffee, a quick lunch or a mid-afternoon snack: no need to leave the hub. And it's there, over a cup, that you meet the people working at the desks next door.",
+        "list": [
+          "2 vending areas with coffee, drinks and snacks",
+          "Artisanal zero-km meals",
+          "Equipped kitchen, also for events"
+        ]
+      },
+      {
+        "kicker": "02 — Meeting rooms",
+        "title": "Host your clients properly.",
+        "text": "When the office isn't enough, there are the rooms: a large table with a screen for meetings, a brainstorming room for team work, a room for presentations and training.",
+        "list": [
+          "Meeting room with screen and glass walls",
+          "Brainstorming room",
+          "Presentation and training room"
+        ],
+        "cta": "See the meeting room"
+      },
+      {
+        "kicker": "03 — Chill-out areas and garden",
+        "title": "Switch off, without going far.",
+        "text": "Lounge, sofas, the banano room and the garden: spaces for a break, an informal call or a chat with the people working in the hub. They come with your office, at no extra cost.",
+        "list": [
+          "Garden and chill-out areas",
+          "Lounge for informal meetings and small events",
+          "Air conditioning"
+        ]
+      }
+    ],
+    "zonaKicker": "The area · Roveri",
+    "zonaTitle": "Arrive, park,",
+    "zonaTitleEm": "you're at the office.",
+    "zonaLede": "Creative Hub is in the Roveri district, the industrial area east of Bologna. No restricted traffic zone, no circling the block: there's plenty of parking around the building, for you and for your clients.",
+    "zonaList": [
+      [
+        "Plenty of parking",
+        "Lots of spots around the building: parking is never a problem."
+      ],
+      [
+        "15 minutes from Bologna Centrale",
+        "TPER Bologna–Portomaggiore line."
+      ],
+      [
+        "Via del Tappezziere 4, Bologna",
+        "Roveri district, outside the restricted traffic zone."
+      ],
+      [
+        "051 631 3706, ext. 1",
+        "Mon–Fri 11–13 and 14–18."
+      ]
+    ],
+    "zonaDirections": "Get directions",
+    "zonaVisit": "Book a visit",
+    "zonaPin": "Creative Hub",
+    "zonaMapTitle": "Map: Via del Tappezziere 4, Bologna",
+    "zonaPhotoAlts": [
+      "The outdoor entrance of Creative Hub, with the staircase",
+      "The building facade seen from below"
+    ],
+    "strutturaTitle": "The building.",
+    "strutturaLede": "A whole building dedicated to the creative industries: the main area on the ground floor, the Academy classrooms on the first, coworking and offices on the second. Your office sits inside all of this.",
+    "stats": [
+      [
+        "2,500 m²",
+        "of creative hub"
+      ],
+      [
+        "3 floors",
+        "main area, classrooms, coworking"
+      ],
+      [
+        "since 1999",
+        "in Bologna"
+      ],
+      [
+        "1 address",
+        "office, rooms, studios and academy"
+      ]
+    ],
+    "railPrev": "Back",
+    "railNext": "Forward",
+    "rail": [
+      [
+        "struttura-01-sede",
+        "The home of via del Tappezziere 4",
+        false
+      ],
+      [
+        "struttura-02-reception",
+        "The entrance and reception",
+        false
+      ],
+      [
+        "struttura-03-piani",
+        "Three floors: main area, classrooms, coworking and offices",
+        true
+      ],
+      [
+        "struttura-04-future-together",
+        "The corridor with the “future together” mural",
+        false
+      ],
+      [
+        "struttura-05-designing-the-future",
+        "The yellow “designing the future” wall",
+        false
+      ],
+      [
+        "struttura-06-scala",
+        "The “small steps big change” staircase",
+        true
+      ],
+      [
+        "struttura-07-corridoio-segreteria",
+        "The corridor to the offices and the secretariat",
+        false
+      ],
+      [
+        "struttura-08-library",
+        "The library",
+        false
+      ],
+      [
+        "struttura-09-attesa-cw300",
+        "The waiting space of the CW300 area",
+        false
+      ],
+      [
+        "struttura-10-lounge",
+        "The coworking lounge",
+        false
+      ]
+    ],
+    "faqTitle": "Before\nchoosing.",
+    "faq": [
+      [
+        "Can I come and see it first?",
+        "Yes. Call or write to us and we'll set up a visit: we'll show you the available offices and the shared spaces. If you want to try working here, you can also get a day pass."
+      ],
+      [
+        "How much does an office cost?",
+        "The price is on request, because it depends on desks, duration and services. Tell us what space you need and we'll prepare a proposal."
+      ],
+      [
+        "Can I receive clients and mail?",
+        "Yes, the reception welcomes your guests and handles your mail. You also get an @creativehub email address."
+      ],
+      [
+        "Can I move my registered office here?",
+        "Yes, the hub can host your business's registered or operational address."
+      ],
+      [
+        "Where do I park?",
+        "Around the building, in the Roveri district, there's plenty of parking: you and your clients will always find a spot."
+      ]
+    ],
+    "ctaKicker": "book",
+    "ctaTitle": "Tell us about your team.",
+    "ctaTitleEm": "We'll prepare your office.",
+    "othersKicker": "other spaces",
+    "othersTitle": "You might also need.",
+    "othersAll": "All spaces",
+    "heroAlts": [
+      "An office with dedicated desks, long tables and wall bookshelves",
+      "Private office with a round table and shelving",
+      "Private office with glass wall, round table and vintage drawers",
+      "A desk in front of the glass wall, looking out on the trees",
+      "The entrance of the CW300 office area, with yellow signage and parquet",
+      "The corridor of the CW300 offices",
+      "The corridor of the CW301 offices"
+    ],
+    "carPrev": "Previous photo",
+    "carNext": "Next photo",
+    "carThumb": "Photo {n}",
+    "featureAlts": {
+      "ristoro": [
+        "Break area with coffee, drink and snack vending machines under the “okay but first coffee” sign",
+        "The coffee corner along the corridor, with printer and vending machines",
+        "A table for breaks in front of the green “culture” wall"
+      ],
+      "riunioni": [
+        "Meeting room with a long glass table, screen and large windows",
+        "The meeting room seen from the entrance",
+        "The brainstorming room of the CW300 area",
+        "Presentation and training room, with projector"
+      ],
+      "relax": [
+        "The coworking lounge: seats and geometric graphics on the walls",
+        "Long sofa and 3D wall in the chill-out area",
+        "Sofas and small tables in the bright chill-out area",
+        "The banano room: industrial ceiling and a large banana tree in the middle"
+      ]
+    }
   }
 }

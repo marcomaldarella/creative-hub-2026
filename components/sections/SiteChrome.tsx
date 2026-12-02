@@ -45,6 +45,11 @@ const SECTION_ACCENTS: Record<
     ink: 'color-mix(in srgb, var(--giallo-fluo) 70%, var(--fg))',
     on: '#000000',
   },
+  '/prenota/ufficio': {
+    accent: 'var(--giallo-fluo)',
+    ink: 'color-mix(in srgb, var(--giallo-fluo) 70%, var(--fg))',
+    on: '#000000',
+  },
 }
 
 function accentOf(path: string) {
@@ -64,6 +69,9 @@ const FLOOD_SECTIONS: Record<string, string> = {
   '/academy': 'var(--azzurro)',
   '/studios': 'var(--arancio)',
   '/coworking': 'var(--giallo-fluo)',
+  /* la landing Ufficio vive sotto /prenota ma è una pagina coworking a
+     tutti gli effetti (mockup 02/12): stesso colore pieno di sezione */
+  '/prenota/ufficio': 'var(--giallo-fluo)',
 }
 
 function floodOf(path: string): string | undefined {

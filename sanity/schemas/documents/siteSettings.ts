@@ -23,6 +23,14 @@ export const siteSettings = defineType({
       type: 'string',
     }),
     defineField({
+      name: 'ufficiDisponibili',
+      title: 'Uffici disponibili (landing Ufficio)',
+      type: 'number',
+      description:
+        "Quanti uffici liberi nell'ala coworking: compare come \"Ultimi N uffici disponibili\". Con 0 l'avviso diventa \"Al momento tutti occupati\".",
+      validation: (rule) => rule.min(0).integer(),
+    }),
+    defineField({
       name: 'phone',
       title: 'Telefono',
       type: 'string',

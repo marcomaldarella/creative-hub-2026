@@ -49,6 +49,8 @@ export interface SiteSettings {
   phone?: string
   email?: string
   social?: LabeledLink[]
+  /** landing Ufficio: quanti uffici liberi (0 = tutti occupati) */
+  ufficiDisponibili?: number
   openDay?: {
     date?: string
     title?: LocaleString

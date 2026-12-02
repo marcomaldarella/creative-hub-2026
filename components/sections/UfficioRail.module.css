@@ -1,0 +1,82 @@
+/* rail "La struttura" della landing Ufficio */
+
+.nav {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--fg);
+  background: none;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--dur), color var(--dur);
+}
+
+.nav button:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.nav button:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--pad));
+  padding: 0 var(--pad);
+  scroll-padding: 0 var(--pad);
+  overscroll-behavior-x: contain;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail figure {
+  margin: 0;
+  flex: 0 0 clamp(260px, 34vw, 520px);
+  scroll-snap-align: start;
+}
+
+.rail figure.tall {
+  flex-basis: clamp(200px, 22vw, 340px);
+}
+
+.ph {
+  height: clamp(280px, 30vw, 440px);
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.rail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease-out);
+}
+
+.rail figure:hover img {
+  transform: scale(1.03);
+}
+
+.rail figcaption {
+  font-size: 13px;
+  font-weight: 500;
+  padding-top: 10px;
+  max-width: 40ch;
+}

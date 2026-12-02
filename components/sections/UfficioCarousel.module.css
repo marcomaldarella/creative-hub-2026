@@ -1,0 +1,193 @@
+/* carosello della landing Ufficio — porting fedele del mockup 02/12 */
+
+.car {
+  position: relative;
+  overflow: hidden;
+  background: #0a0a0a;
+  touch-action: pan-y;
+}
+
+.slides {
+  position: absolute;
+  inset: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-out);
+}
+
+.slideOn {
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ui {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 14px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  color: #fff;
+}
+
+.cap {
+  flex: 1;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  min-height: 1.3em;
+  text-wrap: balance;
+}
+
+.count {
+  white-space: nowrap;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+  margin-right: 4px;
+  align-self: center;
+}
+
+.btn {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0a0a0a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--dur), transform var(--dur);
+}
+
+.btn:hover {
+  background: var(--giallo-fluo);
+}
+
+.btn:active {
+  transform: scale(0.94);
+}
+
+/* barra di avanzamento in alto (solo autoplay) */
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.bar i {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  position: relative;
+}
+
+.bar i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.done::after {
+  transform: scaleX(1);
+}
+
+.on::after {
+  animation: ufficioFill var(--car-dur, 5s) linear forwards;
+}
+
+.paused .on::after {
+  animation-play-state: paused;
+}
+
+@keyframes ufficioFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.thumbs button {
+  aspect-ratio: 1;
+  overflow: hidden;
+  opacity: 0.55;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  transition: opacity var(--dur);
+  outline-offset: -2px;
+}
+
+.thumbs button.thumbOn,
+.thumbs button:hover {
+  opacity: 1;
+}
+
+.thumbs button.thumbOn {
+  outline: 2px solid #0a0a0a;
+}
+
+.thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .cap {
+    display: none;
+  }
+
+  .ui {
+    justify-content: flex-end;
+  }
+
+  .btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+
+  .on::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
