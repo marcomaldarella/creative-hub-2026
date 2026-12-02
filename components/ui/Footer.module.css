@@ -116,7 +116,11 @@
   .inst {
     display: grid;
     grid-template-columns: repeat(2, auto);
-    justify-content: space-between;
+    /* rev Marco: colonne giustificate a sinistra, gap regolare — non
+       le coppie sparate ai bordi opposti */
+    justify-content: start;
+    justify-items: start;
+    column-gap: clamp(40px, 12vw, 64px);
     align-items: center;
     row-gap: 22px;
     zoom: 0.78;
