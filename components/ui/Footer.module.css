@@ -110,11 +110,20 @@
 }
 
 @media (max-width: 760px) {
-  /* mobile: stessa riga in fondo, marchi appena ridotti (lo zoom
-     scala tutto il flusso, le proporzioni restano) */
+  /* mobile (rev 02/12 bis): niente flusso che va a capo dove capita —
+     griglia ordinata: il lockup FSE (4 marchi dentro) ha la riga sua,
+     gli altri quattro in due coppie ai lati */
   .inst {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: space-between;
+    align-items: center;
+    row-gap: 22px;
     zoom: 0.78;
-    row-gap: 12px;
+  }
+
+  .instMark:first-child {
+    grid-column: 1 / -1;
   }
 }
 
