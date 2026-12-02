@@ -316,7 +316,6 @@ export default async function CoworkingPage({
                 tre campi e via. Il percorso guidato resta in fondo */}
             <QuickBookForm
               labels={t.coworking.quickBook}
-              subject={t.coworking.bookCta}
               moreHref={prenota}
               options={t.coworking.tableRows.map((row, i) => {
                 const slug = COWORKING_ROW_SLUGS[i]

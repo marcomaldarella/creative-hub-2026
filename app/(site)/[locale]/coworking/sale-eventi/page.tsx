@@ -295,7 +295,6 @@ export default async function SaleEventiPage({
             </div>
             <QuickBookForm
               labels={t.coworking.quickBook}
-              subject={t.coworking.bookCta}
               moreHref={localeHref(locale, '/coworking/prenota')}
               options={t.coworking.tableRows.map((row, i) => {
                 const slug = COWORKING_ROW_SLUGS[i]
