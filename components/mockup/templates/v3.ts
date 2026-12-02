@@ -905,6 +905,23 @@ export const css = `
   .avv-form .pill{align-self:flex-start;}
   .avv-form .pill[disabled]{opacity:.6;cursor:default;}
   .avv-form.sent .pill{display:none;}
+
+  /* ————— tasto sticky mobile (richiesta cliente 02/12): le info sul
+     corso sempre a portata di pollice, su OGNI scheda. Apre la stessa
+     modale contatti delle altre CTA (origine "sticky"); sta sotto la
+     modale (z 90 < 200), che quindi lo copre quando è aperta ————— */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;
+    padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom,0px));
+    background:var(--white);
+    border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);}
+  .sticky-cta .pill{width:100%;justify-content:center;
+    background:var(--ink);color:var(--white);padding:14px 26px;}
+  /* lo spessore della barra non deve coprire la coda della pagina */
+  .sticky-spacer{display:none;}
+  @media(max-width:760px){
+    .sticky-cta{display:block;}
+    .sticky-spacer{display:block;height:70px;}
+  }
   @media(max-width:1000px){
     .avv-grid{grid-template-columns:1fr;gap:34px;}
   }
@@ -1402,6 +1419,11 @@ export const html = `
 
 <div class="ccursor" data-dir="next" aria-hidden="true"><span class="arr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
 
+<div class="sticky-spacer" aria-hidden="true"></div>
+<div class="sticky-cta">
+  <button class="pill" data-contact data-origine="sticky" data-intento="info"><span>Richiedi info sul corso</span></button>
+</div>
+
 <div class="cmodal" id="contactModal" hidden
   data-title-info="Contattaci"
   data-sub-info="Domande su Urban Music Production? Ti rispondiamo entro un giorno lavorativo — o ti richiamiamo noi."
@@ -1625,6 +1647,12 @@ export function buildCourseHtml(d: CourseHtmlData): string {
     h = h.replace(
       /<button class="pill pill-ink" data-contact[^>]*>[\s\S]*?<\/button>/,
       `<a class="pill pill-ink" href="${e(d.primaryCta.href)}"><span>${e(d.primaryCta.label)}</span></a>`,
+    );
+    /* …e lo stesso vale per il tasto sticky mobile: a bando l'unica
+       azione è il form "Avvisami", non la modale contatti */
+    h = h.replace(
+      /<button class="pill" data-contact data-origine="sticky"[\s\S]*?<\/button>/,
+      `<a class="pill" href="${e(d.primaryCta.href)}"><span>${e(d.primaryCta.label)}</span></a>`,
     );
   }
 
