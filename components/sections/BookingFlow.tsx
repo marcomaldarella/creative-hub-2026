@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
 import { Arrow, Button } from '@/components/ui'
@@ -40,17 +40,7 @@ export function BookingFlow({
   const [step, setStep] = useState(1)
   const [cat, setCat] = useState<CatId | null>(null)
   const [itemId, setItemId] = useState<string | null>(null)
-  const [date, setDate] = useState('')
-  const [time, setTime] = useState(labels.times[0])
-  const [whenTouched, setWhenTouched] = useState(false)
-  const [name, setName] = useState('')
-  const [phone, setPhone] = useState('')
-  const [email, setEmail] = useState('')
-  /* la validazione parte solo dopo il primo tentativo di invio */
-  const [tried, setTried] = useState(false)
-  const [sending, setSending] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const rootRef = useRef<HTMLFormElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
   const search = useSearchParams()
 
   /* scroll morbido alla testa del flusso a ogni cambio passo (il mockup
@@ -90,15 +80,6 @@ export function BookingFlow({
   const shopUrl = selItem ? shopLinks?.[selItem.id] : undefined
 
   const dash = '—'
-  const when = whenTouched
-    ? `${
-        date
-          ? `${new Date(`${date}T00:00:00`).toLocaleDateString(
-              locale === 'it' ? 'it-IT' : 'en-GB'
-            )}, `
-          : ''
-      }${time}`
-    : dash
 
   const onCat = (id: CatId) => {
     setCat(id)
@@ -107,46 +88,8 @@ export function BookingFlow({
     go(2)
   }
 
-  const errName = tried && !name.trim()
-  const errPhone = tried && !phone.trim()
-
-  const onSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-    setTried(true)
-    if (!selCat || !selItem) return
-    if (!name.trim() || !phone.trim()) return
-    setSending(true)
-    setFailed(false)
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          form: 'booking',
-          subject: labels.subject,
-          fields: {
-            categoria: selCat.label,
-            spazio: selItem.label,
-            prezzo: selItem.price,
-            giorno: date,
-            orario: time,
-            nome: name.trim(),
-            cellulare: phone.trim(),
-            email: email.trim(),
-          },
-        }),
-      })
-      if (!res.ok) throw new Error(String(res.status))
-      go(4)
-    } catch {
-      setFailed(true)
-    } finally {
-      setSending(false)
-    }
-  }
-
   return (
-    <form className={styles.flow} ref={rootRef} onSubmit={onSubmit} noValidate>
+    <div className={styles.flow} ref={rootRef}>
       <div>
         <div className={styles.stepsBar} aria-hidden="true">
           {[1, 2, 3].map((n) => (
@@ -249,8 +192,10 @@ export function BookingFlow({
           </div>
         )}
 
-        {/* passo 3 — lo spazio ha una scheda sullo shop: si prenota lì,
-            dove stanno disponibilità e pagamento (niente form doppio) */}
+        {/* passo 3 — si prenota e si PAGA sulla scheda dello spazio
+            (rev Marco 02/12: NIENTE form-lead, mai — per ufficio e aula
+            magna l'uscita è la loro pagina). L'anagrafica la registra
+            la segreteria dall'ordine. */}
         {step === 3 && shopUrl && (
           <div className={styles.panel}>
             <h2 className={styles.q}>{labels.shopTitle}</h2>
@@ -262,139 +207,13 @@ export function BookingFlow({
                   {labels.back}
                 </span>
               </Button>
-              <Button href={shopUrl} external>
+              <Button href={shopUrl} external={/^https?:/.test(shopUrl)}>
                 {labels.shopCta}
               </Button>
             </div>
           </div>
         )}
 
-        {step === 3 && !shopUrl && (
-          <div className={styles.panel}>
-            <h2 className={styles.q}>{labels.step3Title}</h2>
-            <div className={styles.fields}>
-              <label className={styles.field}>
-                <span className={styles.label}>{labels.day}</span>
-                <input
-                  className={styles.input}
-                  type="date"
-                  value={date}
-                  onChange={(e) => {
-                    setDate(e.target.value)
-                    setWhenTouched(true)
-                  }}
-                />
-              </label>
-              <label className={styles.field}>
-                <span className={styles.label}>{labels.time}</span>
-                <span className={styles.selectBox}>
-                  <select
-                    className={styles.select}
-                    value={time}
-                    onChange={(e) => {
-                      setTime(e.target.value)
-                      setWhenTouched(true)
-                    }}
-                  >
-                    {labels.times.map((o) => (
-                      <option key={o} value={o}>
-                        {o}
-                      </option>
-                    ))}
-                  </select>
-                  {/* chevron disegnato: mai glifi */}
-                  <svg
-                    viewBox="0 0 16 16"
-                    width="12"
-                    height="12"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 6l5 5 5-5" />
-                  </svg>
-                </span>
-              </label>
-              <label className={styles.field}>
-                <span className={styles.label}>{labels.name}</span>
-                <input
-                  className={
-                    errName ? `${styles.input} ${styles.inputErr}` : styles.input
-                  }
-                  type="text"
-                  autoComplete="name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  aria-invalid={errName}
-                  required
-                />
-              </label>
-              <label className={styles.field}>
-                <span className={styles.label}>{labels.phone}</span>
-                <input
-                  className={
-                    errPhone
-                      ? `${styles.input} ${styles.inputErr}`
-                      : styles.input
-                  }
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  aria-invalid={errPhone}
-                  required
-                />
-              </label>
-              <label className={`${styles.field} ${styles.full}`}>
-                <span className={styles.label}>{labels.email}</span>
-                <input
-                  className={styles.input}
-                  type="email"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </label>
-            </div>
-            <div className={styles.navrow}>
-              <Button variant="ghost" type="button" onClick={() => go(2)}>
-                <span className={styles.btnIn}>
-                  <Arrow dir="w" size={13} />
-                  {labels.back}
-                </span>
-              </Button>
-              <Button type="submit" disabled={sending}>
-                {sending ? labels.sending : labels.send}
-              </Button>
-            </div>
-            {(errName || errPhone) && (
-              <p className={styles.err} role="alert">
-                {labels.missing}
-              </p>
-            )}
-            {failed && (
-              <p className={styles.err} role="alert">
-                {labels.sendError}
-              </p>
-            )}
-            <p className={styles.privacy}>
-              {labels.privacyBefore}
-              <a href={privacyHref}>{labels.privacyLink}</a>.
-            </p>
-          </div>
-        )}
-
-        {step === 4 && (
-          <div className={`${styles.panel} ${styles.done}`} role="status">
-            <h2 className={`display-thin ${styles.doneTitle}`}>
-              {labels.doneTitle}
-            </h2>
-            <p className={styles.doneText}>{labels.doneText}</p>
-          </div>
-        )}
       </div>
 
       <aside className={`scheme-dark ${styles.summary}`} aria-live="polite">
@@ -406,8 +225,6 @@ export function BookingFlow({
           <dd>{selItem?.label ?? dash}</dd>
           <dt>{labels.summaryPrice}</dt>
           <dd>{selItem?.price ?? dash}</dd>
-          <dt>{labels.summaryWhen}</dt>
-          <dd>{when}</dd>
         </dl>
         {/* al passo finale il tasto grande porta già allo shop: qui
             sarebbe un doppione */}
@@ -415,8 +232,8 @@ export function BookingFlow({
           <a
             className={`mono ${styles.payLink}`}
             href={shopUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={/^https?:/.test(shopUrl) ? '_blank' : undefined}
+            rel={/^https?:/.test(shopUrl) ? 'noopener noreferrer' : undefined}
           >
             {labels.payOnline}
             <Arrow dir="ne" size={11} />
@@ -430,6 +247,6 @@ export function BookingFlow({
           <span className={styles.summaryNote}>{labels.phoneNote}</span>
         </p>
       </aside>
-    </form>
+    </div>
   )
 }

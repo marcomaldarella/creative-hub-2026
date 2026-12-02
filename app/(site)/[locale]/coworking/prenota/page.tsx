@@ -17,9 +17,11 @@ import styles from './page.module.css'
 
 export const dynamic = 'force-dynamic'
 
-/* voce del flusso → prodotto WooCommerce: l'uscita secondaria "paga
-   online sullo shop" nel riepilogo (il percorso primario è il wizard).
-   Ufficio e aula magna non hanno un prodotto: si va solo via richiesta */
+/* voce del flusso → prodotto WooCommerce. Rev Marco 02/12: il wizard
+   chiude SEMPRE su una prenotazione col pagamento, MAI su un form-lead
+   ("sarà la segreteria a registrare l'anagrafica") — le due voci senza
+   prodotto escono sulla loro pagina (ufficio → landing, aula magna →
+   sale & eventi). */
 const SHOP_SLUGS: Record<string, string> = {
   'day-pass': 'day-pass',
   'dieci-ingressi': 'day-pass-pacchetto-10-ingressi',
@@ -71,12 +73,16 @@ export default async function PrenotaPage({
       ? urlFor(media[slot]).width(w).height(h).fit('crop').auto('format').url()
       : fallback
   const bySlug = new Map(products.map((p) => [p.slug, p.permalink]))
-  const shopLinks = Object.fromEntries(
-    Object.entries(SHOP_SLUGS).flatMap(([id, slug]) => {
-      const url = bySlug.get(slug)
-      return url ? [[id, url] as const] : []
-    })
+  const shopLinks: Record<string, string> = Object.fromEntries(
+    Object.entries(SHOP_SLUGS).map(([id, slug]) => [
+      id,
+      /* catalogo muto o slug assente: la scheda interna /prenota/<slug>
+         c'è comunque, e da lì si arriva al pagamento */
+      bySlug.get(slug) ?? localeHref(locale, `/prenota/${slug}`),
+    ])
   )
+  shopLinks.ufficio = localeHref(locale, '/prenota/ufficio')
+  shopLinks['aula-magna'] = localeHref(locale, '/coworking/sale-eventi')
 
   const jsonLd = {
     '@context': 'https://schema.org',
