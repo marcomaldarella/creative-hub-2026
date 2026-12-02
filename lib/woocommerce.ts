@@ -76,19 +76,17 @@ function categoryOf(raw: RawProduct): WcCategory {
     : 'coplaying'
 }
 
-/** Migrazione sale → ScuolaSemplice (24/11): quando la env è settata,
-    TUTTI i bottoni "prenota" portano al pannello pubblico di vendita del
-    gestionale invece che alla scheda prodotto WooCommerce. Le tabelle
-    prezzi del sito restano nei dizionari e non cambiano. */
-const SS_BOOKING_URL = process.env.NEXT_PUBLIC_SS_BOOKING_URL
-
 function normalize(raw: RawProduct): WcProduct {
   const first = raw.images[0]
   return {
     id: raw.id,
     name: sentenceCase(raw.name),
     slug: raw.slug,
-    permalink: SS_BOOKING_URL ?? `${SHOP_BASE}/prodotto/${raw.slug}/`,
+    /* 02/12: TOLTO l'esperimento ScuolaSemplice del 24/11 (la env
+       NEXT_PUBLIC_SS_BOOKING_URL dirottava TUTTI i "prenota" sul form
+       del gestionale, senza pagamento): si prenota e si PAGA sulla
+       scheda WooCommerce, che ora è sincronizzata col gestionale */
+    permalink: `${SHOP_BASE}/prodotto/${raw.slug}/`,
     price: Number(raw.prices.price) || 0,
     regularPrice: Number(raw.prices.regular_price) || 0,
     onSale: Boolean(raw.on_sale),
