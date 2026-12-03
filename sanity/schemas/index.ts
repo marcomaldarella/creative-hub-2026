@@ -21,6 +21,7 @@ import { partner } from './documents/partner'
 import { space } from './documents/space'
 import { page } from './documents/page'
 import { sectionMedia } from './documents/sectionMedia'
+import { ufficioPage } from './documents/ufficioPage'
 import { mediaKit } from './documents/mediaKit'
 import { formSubmission } from './documents/formSubmission'
 
@@ -50,6 +51,7 @@ export const schemaTypes = [
   space,
   page,
   sectionMedia,
+  ufficioPage,
   mediaKit,
   formSubmission,
 ]

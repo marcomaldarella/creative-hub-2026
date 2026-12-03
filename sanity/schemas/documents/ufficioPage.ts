@@ -1,0 +1,255 @@
+import { defineField, defineType } from 'sanity'
+
+/* Testi della landing /prenota/ufficio, modificabili dal cliente.
+   La pagina fa merge su lib/i18n/*.json (t.ufficio): un campo lasciato
+   vuoto qui fa tornare il testo del dizionario, quindi niente può
+   "sparire" per un publish a metà. Le FOTO della pagina restano in
+   Media del sito → Foto delle pagine (doc sectionMediaUfficio); le
+   icone di meta/servizi/liste sono fisse nel codice, per questo
+   l'ordine delle voci va mantenuto. */
+
+const itemPreview = {
+  select: { title: 'title.it', subtitle: 'text.it' },
+}
+
+export const ufficioPage = defineType({
+  name: 'ufficioPage',
+  title: 'Pagina Ufficio (testi)',
+  type: 'document',
+  groups: [
+    { name: 'hero', title: 'Testata', default: true },
+    { name: 'panel', title: 'Su misura' },
+    { name: 'include', title: 'Cosa include' },
+    { name: 'steps', title: 'Tre passi' },
+    { name: 'features', title: 'Vita nell’hub' },
+    { name: 'zona', title: 'La zona' },
+    { name: 'struttura', title: 'La struttura' },
+    { name: 'faq', title: 'FAQ' },
+    { name: 'coda', title: 'Chiusura & SEO' },
+  ],
+  fields: [
+    /* ---------- testata ---------- */
+    defineField({ name: 'kicker', title: 'Occhiello', type: 'localeString', group: 'hero' }),
+    defineField({ name: 'h1', title: 'Titolo (H1)', type: 'localeString', group: 'hero' }),
+    defineField({ name: 'price', title: 'Prezzo', type: 'localeString', group: 'hero', description: 'Es. "su richiesta" oppure una cifra.' }),
+    defineField({ name: 'priceNote', title: 'Nota sotto il prezzo', type: 'localeString', group: 'hero' }),
+    defineField({ name: 'lede', title: 'Sottotitolo', type: 'localeText', group: 'hero' }),
+    defineField({
+      name: 'availSome',
+      title: 'Disponibilità — uffici liberi',
+      type: 'localeString',
+      group: 'hero',
+      description: 'Usa {n} dove va il numero (da Impostazioni sito → uffici disponibili).',
+    }),
+    defineField({ name: 'availSomeTail', title: 'Disponibilità — coda frase (liberi)', type: 'localeString', group: 'hero' }),
+    defineField({ name: 'availNone', title: 'Disponibilità — tutti occupati', type: 'localeString', group: 'hero' }),
+    defineField({ name: 'availNoneTail', title: 'Disponibilità — coda frase (occupati)', type: 'localeString', group: 'hero' }),
+    defineField({
+      name: 'meta',
+      title: 'Voci sotto il titolo',
+      type: 'array',
+      group: 'hero',
+      of: [{ type: 'localeString' }],
+      description: '4 voci; le icone (posizione, wifi, persone, parcheggio) sono fisse in quest’ordine.',
+    }),
+
+    /* ---------- pannello "su misura" ---------- */
+    defineField({ name: 'panelTitle', title: 'Titolo pannello', type: 'localeString', group: 'panel' }),
+    defineField({ name: 'panelSub', title: 'Sottotitolo pannello', type: 'localeString', group: 'panel' }),
+    defineField({
+      name: 'panel',
+      title: 'Righe del pannello',
+      type: 'array',
+      group: 'panel',
+      of: [
+        {
+          type: 'object',
+          name: 'uffPair',
+          title: 'Riga',
+          fields: [
+            defineField({ name: 'label', title: 'Etichetta', type: 'localeString' }),
+            defineField({ name: 'value', title: 'Valore', type: 'localeString' }),
+          ],
+          preview: { select: { title: 'label.it', subtitle: 'value.it' } },
+        },
+      ],
+    }),
+    defineField({ name: 'panelCta', title: 'Testo bottone pannello', type: 'localeString', group: 'panel' }),
+
+    /* ---------- cosa include ---------- */
+    defineField({ name: 'includeTitle', title: 'Titolo sezione', type: 'localeText', group: 'include', description: 'Un a-capo nel campo = a-capo nel titolo.' }),
+    defineField({ name: 'includeLede', title: 'Introduzione', type: 'localeText', group: 'include' }),
+    defineField({
+      name: 'amen',
+      title: 'Servizi inclusi',
+      type: 'array',
+      group: 'include',
+      of: [
+        {
+          type: 'object',
+          name: 'uffItem',
+          title: 'Voce',
+          fields: [
+            defineField({ name: 'title', title: 'Titolo', type: 'localeString' }),
+            defineField({ name: 'text', title: 'Testo', type: 'localeText' }),
+          ],
+          preview: itemPreview,
+        },
+      ],
+      description: '8 voci; le icone sono fisse in quest’ordine (wifi, sale riunioni, stampa, posta, caffè, verde, badge, scrivania).',
+    }),
+
+    /* ---------- tre passi ---------- */
+    defineField({ name: 'stepsTitle', title: 'Titolo sezione', type: 'localeText', group: 'steps' }),
+    defineField({ name: 'stepsLede', title: 'Introduzione', type: 'localeText', group: 'steps' }),
+    defineField({
+      name: 'steps',
+      title: 'I tre passi',
+      type: 'array',
+      group: 'steps',
+      of: [
+        {
+          type: 'object',
+          name: 'uffStep',
+          title: 'Passo',
+          fields: [
+            defineField({ name: 'title', title: 'Titolo', type: 'localeString' }),
+            defineField({ name: 'text', title: 'Testo', type: 'localeText' }),
+          ],
+          preview: itemPreview,
+        },
+      ],
+    }),
+
+    /* ---------- vita nell'hub (ristoro / riunioni / relax) ---------- */
+    defineField({
+      name: 'features',
+      title: 'Blocchi "vita nell’hub"',
+      type: 'array',
+      group: 'features',
+      of: [
+        {
+          type: 'object',
+          name: 'uffFeature',
+          title: 'Blocco',
+          fields: [
+            defineField({ name: 'kicker', title: 'Occhiello', type: 'localeString' }),
+            defineField({ name: 'title', title: 'Titolo', type: 'localeString' }),
+            defineField({ name: 'text', title: 'Testo', type: 'localeText' }),
+            defineField({ name: 'list', title: 'Punti elenco', type: 'array', of: [{ type: 'localeString' }] }),
+          ],
+          preview: { select: { title: 'title.it', subtitle: 'kicker.it' } },
+        },
+      ],
+      description: '3 blocchi (ristoro, riunioni, relax). Le foto si cambiano in Media del sito.',
+    }),
+
+    /* ---------- la zona ---------- */
+    defineField({ name: 'zonaKicker', title: 'Occhiello', type: 'localeString', group: 'zona' }),
+    defineField({ name: 'zonaTitle', title: 'Titolo', type: 'localeString', group: 'zona' }),
+    defineField({ name: 'zonaTitleEm', title: 'Titolo — parte evidenziata', type: 'localeString', group: 'zona' }),
+    defineField({ name: 'zonaLede', title: 'Introduzione', type: 'localeText', group: 'zona' }),
+    defineField({
+      name: 'zonaList',
+      title: 'Punti della zona',
+      type: 'array',
+      group: 'zona',
+      of: [
+        {
+          type: 'object',
+          name: 'uffZona',
+          title: 'Punto',
+          fields: [
+            defineField({ name: 'title', title: 'Titolo', type: 'localeString' }),
+            defineField({ name: 'text', title: 'Testo', type: 'localeText' }),
+          ],
+          preview: itemPreview,
+        },
+      ],
+      description: '4 voci; icone fisse (auto, treno, posizione, telefono).',
+    }),
+
+    /* ---------- la struttura ---------- */
+    defineField({ name: 'strutturaTitle', title: 'Titolo', type: 'localeString', group: 'struttura' }),
+    defineField({ name: 'strutturaLede', title: 'Introduzione', type: 'localeText', group: 'struttura' }),
+    defineField({
+      name: 'stats',
+      title: 'Numeri',
+      type: 'array',
+      group: 'struttura',
+      of: [
+        {
+          type: 'object',
+          name: 'uffStat',
+          title: 'Numero',
+          fields: [
+            defineField({ name: 'value', title: 'Valore (es. 2.500 m²)', type: 'localeString' }),
+            defineField({ name: 'label', title: 'Etichetta', type: 'localeString' }),
+          ],
+          preview: { select: { title: 'value.it', subtitle: 'label.it' } },
+        },
+      ],
+    }),
+    defineField({
+      name: 'rail',
+      title: 'Didascalie del nastro foto',
+      type: 'array',
+      group: 'struttura',
+      of: [
+        {
+          type: 'object',
+          name: 'uffRail',
+          title: 'Foto',
+          fields: [
+            defineField({
+              name: 'slot',
+              title: 'Id foto (non toccare)',
+              type: 'string',
+              readOnly: true,
+              description: 'Aggancia la didascalia alla foto in Media del sito.',
+            }),
+            defineField({ name: 'caption', title: 'Didascalia', type: 'localeString' }),
+            defineField({ name: 'tall', title: 'Foto verticale', type: 'boolean' }),
+          ],
+          preview: { select: { title: 'caption.it', subtitle: 'slot' } },
+        },
+      ],
+    }),
+
+    /* ---------- faq ---------- */
+    defineField({ name: 'faqTitle', title: 'Titolo FAQ', type: 'localeText', group: 'faq' }),
+    defineField({
+      name: 'faq',
+      title: 'Domande',
+      type: 'array',
+      group: 'faq',
+      of: [
+        {
+          type: 'object',
+          name: 'uffFaq',
+          title: 'Domanda',
+          fields: [
+            defineField({ name: 'q', title: 'Domanda', type: 'localeString' }),
+            defineField({ name: 'a', title: 'Risposta', type: 'localeText' }),
+          ],
+          preview: { select: { title: 'q.it', subtitle: 'a.it' } },
+        },
+      ],
+    }),
+
+    /* ---------- chiusura, altri spazi, visita, seo ---------- */
+    defineField({ name: 'ctaKicker', title: 'CTA finale — occhiello', type: 'localeString', group: 'coda' }),
+    defineField({ name: 'ctaTitle', title: 'CTA finale — titolo', type: 'localeString', group: 'coda' }),
+    defineField({ name: 'ctaTitleEm', title: 'CTA finale — parte evidenziata', type: 'localeString', group: 'coda' }),
+    defineField({ name: 'othersKicker', title: 'Altri spazi — occhiello', type: 'localeString', group: 'coda' }),
+    defineField({ name: 'othersTitle', title: 'Altri spazi — titolo', type: 'localeString', group: 'coda', description: 'I prezzi degli altri spazi arrivano dal catalogo, non si toccano qui.' }),
+    defineField({ name: 'visitaTitle', title: 'Form visita — titolo', type: 'localeString', group: 'coda' }),
+    defineField({ name: 'visitaTitleEm', title: 'Form visita — parte evidenziata', type: 'localeString', group: 'coda' }),
+    defineField({ name: 'visitaLede', title: 'Form visita — introduzione', type: 'localeText', group: 'coda' }),
+    defineField({ name: 'seoTitle', title: 'SEO — titolo (tab del browser e Google)', type: 'localeString', group: 'coda' }),
+    defineField({ name: 'seoDesc', title: 'SEO — descrizione', type: 'localeText', group: 'coda' }),
+  ],
+  preview: {
+    prepare: () => ({ title: 'Pagina Ufficio (testi)' }),
+  },
+})

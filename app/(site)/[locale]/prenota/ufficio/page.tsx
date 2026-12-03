@@ -13,6 +13,7 @@ import { getDictionary } from '@/lib/i18n/dictionaries'
 import { pageAlternates } from '@/lib/seo'
 import { urlFor } from '@/lib/sanity/image'
 import { getSectionImages, getSiteSettings } from '@/lib/sanity/queries'
+import { getUfficioPage, mergeUfficio } from '@/lib/sanity/ufficioPage'
 import { formatPrice, getBookableProducts } from '@/lib/woocommerce'
 import styles from './page.module.css'
 
@@ -74,9 +75,10 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getDictionary(locale)
+  const u = mergeUfficio(t.ufficio, await getUfficioPage().catch(() => null), locale)
   return {
-    title: t.ufficio.seo.title,
-    description: t.ufficio.seo.desc,
+    title: u.seo.title,
+    description: u.seo.desc,
     alternates: pageAlternates(locale, '/prenota/ufficio'),
   }
 }
@@ -89,13 +91,15 @@ export default async function UfficioPage({
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   const t = getDictionary(locale)
-  const u = t.ufficio
 
-  const [media, settings, products] = await Promise.all([
+  const [media, settings, products, cms] = await Promise.all([
     getSectionImages('ufficio'),
     getSiteSettings(),
     getBookableProducts().catch(() => []),
+    getUfficioPage().catch(() => null),
   ])
+  /* testi dal CMS (Pagina Ufficio), campo vuoto = dizionario */
+  const u = mergeUfficio(t.ufficio, cms, locale)
 
   const foto = (slot: string, w = 1400): string | null =>
     media[slot] ? urlFor(media[slot]).width(w).auto('format').quality(80).url() : null

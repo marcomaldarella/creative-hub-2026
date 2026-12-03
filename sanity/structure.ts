@@ -120,6 +120,15 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem('teamMember').title('Team (le persone)'),
       S.documentTypeListItem('partner').title('Partner'),
       S.documentTypeListItem('page').title('Pagine (hero & corpi)'),
+      S.listItem()
+        .title('Pagina Ufficio (testi)')
+        .id('ufficioPage')
+        .child(
+          S.document()
+            .schemaType('ufficioPage')
+            .documentId('ufficioPage')
+            .title('Pagina Ufficio (testi)')
+        ),
       S.divider(),
       S.listItem()
         .title('Richieste dai form')
