@@ -12,9 +12,21 @@ const itemPreview = {
   select: { title: 'title.it', subtitle: 'text.it' },
 }
 
+/** foto con didascalia alternativa (per screen reader e Google) */
+export const uffFoto = defineType({
+  name: 'uffFoto',
+  title: 'Foto',
+  type: 'object',
+  fields: [
+    defineField({ name: 'image', title: 'Immagine', type: 'image', options: { hotspot: true } }),
+    defineField({ name: 'alt', title: 'Descrizione per chi non vede la foto', type: 'localeString' }),
+  ],
+  preview: { select: { media: 'image', title: 'alt.it' } },
+})
+
 export const ufficioPage = defineType({
   name: 'ufficioPage',
-  title: 'Pagina Ufficio (testi)',
+  title: 'Landing Ufficio',
   type: 'document',
   groups: [
     { name: 'hero', title: 'Testata', default: true },
@@ -29,6 +41,21 @@ export const ufficioPage = defineType({
   ],
   fields: [
     /* ---------- testata ---------- */
+    defineField({
+      name: 'heroFotos',
+      title: 'Foto del carosello in testata',
+      type: 'array',
+      group: 'hero',
+      of: [{ type: 'uffFoto' }],
+      description: 'L’ordine qui è l’ordine del carosello.',
+    }),
+    defineField({
+      name: 'ufficiDisponibili',
+      title: 'Uffici disponibili',
+      type: 'number',
+      group: 'hero',
+      description: '0 = "al momento tutti occupati". Vuoto = si usa il valore di Impostazioni sito.',
+    }),
     defineField({ name: 'kicker', title: 'Occhiello', type: 'localeString', group: 'hero' }),
     defineField({ name: 'h1', title: 'Titolo (H1)', type: 'localeString', group: 'hero' }),
     defineField({ name: 'price', title: 'Prezzo', type: 'localeString', group: 'hero', description: 'Es. "su richiesta" oppure una cifra.' }),
@@ -137,11 +164,12 @@ export const ufficioPage = defineType({
             defineField({ name: 'title', title: 'Titolo', type: 'localeString' }),
             defineField({ name: 'text', title: 'Testo', type: 'localeText' }),
             defineField({ name: 'list', title: 'Punti elenco', type: 'array', of: [{ type: 'localeString' }] }),
+            defineField({ name: 'fotos', title: 'Foto del blocco', type: 'array', of: [{ type: 'uffFoto' }] }),
           ],
           preview: { select: { title: 'title.it', subtitle: 'kicker.it' } },
         },
       ],
-      description: '3 blocchi (ristoro, riunioni, relax). Le foto si cambiano in Media del sito.',
+      description: '3 blocchi (ristoro, riunioni, relax).',
     }),
 
     /* ---------- la zona ---------- */
@@ -168,6 +196,14 @@ export const ufficioPage = defineType({
       ],
       description: '4 voci; icone fisse (auto, treno, posizione, telefono).',
     }),
+    defineField({
+      name: 'zonaFotos',
+      title: 'Foto della zona',
+      type: 'array',
+      group: 'zona',
+      of: [{ type: 'uffFoto' }],
+      description: '2 foto accanto alla mappa.',
+    }),
 
     /* ---------- la struttura ---------- */
     defineField({ name: 'strutturaTitle', title: 'Titolo', type: 'localeString', group: 'struttura' }),
@@ -192,7 +228,7 @@ export const ufficioPage = defineType({
     }),
     defineField({
       name: 'rail',
-      title: 'Didascalie del nastro foto',
+      title: 'Nastro foto',
       type: 'array',
       group: 'struttura',
       of: [
@@ -201,19 +237,15 @@ export const ufficioPage = defineType({
           name: 'uffRail',
           title: 'Foto',
           fields: [
-            defineField({
-              name: 'slot',
-              title: 'Id foto (non toccare)',
-              type: 'string',
-              readOnly: true,
-              description: 'Aggancia la didascalia alla foto in Media del sito.',
-            }),
+            defineField({ name: 'image', title: 'Immagine', type: 'image', options: { hotspot: true } }),
             defineField({ name: 'caption', title: 'Didascalia', type: 'localeString' }),
             defineField({ name: 'tall', title: 'Foto verticale', type: 'boolean' }),
+            defineField({ name: 'slot', title: 'Id tecnico', type: 'string', readOnly: true, hidden: true }),
           ],
-          preview: { select: { title: 'caption.it', subtitle: 'slot' } },
+          preview: { select: { media: 'image', title: 'caption.it' } },
         },
       ],
+      description: 'Foto e didascalia insieme; l’ordine qui è l’ordine del nastro.',
     }),
 
     /* ---------- faq ---------- */

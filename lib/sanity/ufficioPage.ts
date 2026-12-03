@@ -11,15 +11,38 @@ import type { Dictionary } from '@/lib/i18n/dictionaries'
 
 type UfficioDict = Dictionary['ufficio']
 
-type LS = { it?: string | null; en?: string | null } | null | undefined
+export type LS = { it?: string | null; en?: string | null } | null | undefined
+
+/** stringa localizzata dal doc: locale richiesto, fallback IT */
+export function lsPick(v: LS, locale: Locale): string | undefined {
+  const raw = locale === 'en' ? (v?.en ?? v?.it) : v?.it
+  const trimmed = raw?.trim()
+  return trimmed ? trimmed : undefined
+}
+export type UffImage = { asset?: { _ref?: string } | null } | null | undefined
+export type UffFoto = { image?: UffImage; alt?: LS } | null
 type Item = { title?: LS; text?: LS } | null
 type Pair = { label?: LS; value?: LS } | null
 type Stat = { value?: LS; label?: LS } | null
-type RailRow = { slot?: string | null; caption?: LS; tall?: boolean | null } | null
+export type RailRow = {
+  slot?: string | null
+  image?: UffImage
+  caption?: LS
+  tall?: boolean | null
+} | null
 type FaqRow = { q?: LS; a?: LS } | null
-type Feature = { kicker?: LS; title?: LS; text?: LS; list?: LS[] | null } | null
+export type Feature = {
+  kicker?: LS
+  title?: LS
+  text?: LS
+  list?: LS[] | null
+  fotos?: UffFoto[] | null
+} | null
 
 export type UfficioDoc = {
+  heroFotos?: UffFoto[] | null
+  zonaFotos?: UffFoto[] | null
+  ufficiDisponibili?: number | null
   kicker?: LS
   h1?: LS
   price?: LS
@@ -79,11 +102,7 @@ export function mergeUfficio(
 ): UfficioDict {
   if (!doc) return dict
 
-  const s = (v: LS): string | undefined => {
-    const raw = locale === 'en' ? (v?.en ?? v?.it) : v?.it
-    const trimmed = raw?.trim()
-    return trimmed ? trimmed : undefined
-  }
+  const s = (v: LS): string | undefined => lsPick(v, locale)
   /* array dal CMS valido solo se ha almeno una voce compilata */
   const arr = <T, O>(rows: (T | null)[] | null | undefined, map: (r: T) => O | null): O[] | undefined => {
     const out = (rows ?? [])

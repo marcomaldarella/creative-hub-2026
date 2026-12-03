@@ -13,7 +13,7 @@ import { getDictionary } from '@/lib/i18n/dictionaries'
 import { pageAlternates } from '@/lib/seo'
 import { urlFor } from '@/lib/sanity/image'
 import { getSectionImages, getSiteSettings } from '@/lib/sanity/queries'
-import { getUfficioPage, mergeUfficio } from '@/lib/sanity/ufficioPage'
+import { getUfficioPage, lsPick, mergeUfficio, type UffFoto } from '@/lib/sanity/ufficioPage'
 import { formatPrice, getBookableProducts } from '@/lib/woocommerce'
 import styles from './page.module.css'
 
@@ -104,30 +104,60 @@ export default async function UfficioPage({
   const foto = (slot: string, w = 1400): string | null =>
     media[slot] ? urlFor(media[slot]).width(w).auto('format').quality(80).url() : null
 
+  /* foto dal doc Landing Ufficio: se un gruppo è compilato lì vince,
+     altrimenti si torna agli slot storici di Media del sito */
+  const cmsSrc = (f: NonNullable<UffFoto>, w: number): string | null =>
+    f.image?.asset
+      ? urlFor(f.image as Parameters<typeof urlFor>[0]).width(w).auto('format').quality(80).url()
+      : null
+  const slidesCms = (fotos: UffFoto[] | null | undefined, w = 1400): UfficioSlide[] =>
+    (fotos ?? [])
+      .map((f) => (f ? { src: cmsSrc(f, w), alt: lsPick(f.alt, locale) ?? '' } : { src: null, alt: '' }))
+      .filter((s): s is UfficioSlide => Boolean(s.src))
+
   const slidesOf = (slots: string[], alts: string[]): UfficioSlide[] =>
     slots
       .map((slot, k) => ({ src: foto(slot), alt: alts[k] ?? '' }))
       .filter((s): s is UfficioSlide => Boolean(s.src))
 
-  const heroSlides = slidesOf(
-    ['hero-01-ufficio-postazioni', 'hero-02-ufficio-tavolo-tondo', 'hero-03-ufficio-vetrata', 'hero-04-scrivania-vista-alberi', 'hero-05-ingresso-cw300', 'hero-06-corridoio-cw300', 'hero-07-corridoio-cw301'],
-    u.heroAlts,
-  )
-  const featSlides: UfficioSlide[][] = [
+  const heroCms = slidesCms(cms?.heroFotos)
+  const heroSlides = heroCms.length
+    ? heroCms
+    : slidesOf(
+        ['hero-01-ufficio-postazioni', 'hero-02-ufficio-tavolo-tondo', 'hero-03-ufficio-vetrata', 'hero-04-scrivania-vista-alberi', 'hero-05-ingresso-cw300', 'hero-06-corridoio-cw300', 'hero-07-corridoio-cw301'],
+        u.heroAlts,
+      )
+  const featFallback: UfficioSlide[][] = [
     slidesOf(['ristoro-01-vending', 'ristoro-02-angolo-caffe', 'ristoro-03-tavolino-culture'], u.featureAlts.ristoro),
     slidesOf(['riunioni-01-sala-tavolo-vetro', 'riunioni-02-sala-ingresso', 'riunioni-03-brainstorming-room', 'riunioni-04-sala-formazione'], u.featureAlts.riunioni),
     slidesOf(['relax-01-lounge', 'relax-02-divano-parete-3d', 'relax-03-divani', 'relax-04-banano'], u.featureAlts.relax),
   ]
-  const railItems = u.rail
-    .map((row) => ({
-      src: foto(String(row[0]), 1100),
-      caption: String(row[1]),
-      tall: row[2] === true,
-    }))
-    .filter((it): it is { src: string; caption: string; tall: boolean } => Boolean(it.src))
+  const featSlides: UfficioSlide[][] = featFallback.map((fallback, k) => {
+    const own = slidesCms(cms?.features?.[k]?.fotos)
+    return own.length ? own : fallback
+  })
+  const railCms = (cms?.rail ?? [])
+    .map((r) => {
+      if (!r) return null
+      const src = (r.image?.asset ? cmsSrc({ image: r.image }, 1100) : null) ?? (r.slot ? foto(r.slot, 1100) : null)
+      return src
+        ? { src, caption: lsPick(r.caption, locale) ?? '', tall: r.tall === true }
+        : null
+    })
+    .filter((it): it is { src: string; caption: string; tall: boolean } => it !== null)
+  const railItems = railCms.length
+    ? railCms
+    : u.rail
+        .map((row) => ({
+          src: foto(String(row[0]), 1100),
+          caption: String(row[1]),
+          tall: row[2] === true,
+        }))
+        .filter((it): it is { src: string; caption: string; tall: boolean } => Boolean(it.src))
+  const zonaCms = slidesCms(cms?.zonaFotos, 900)
 
-  /* disponibilità: campo CMS, 0 = tutti occupati */
-  const nUffici = settings?.ufficiDisponibili
+  /* disponibilità: nel doc della landing, con fallback su Impostazioni sito */
+  const nUffici = cms?.ufficiDisponibili ?? settings?.ufficiDisponibili
   const availOn = typeof nUffici === 'number' && nUffici > 0
 
   /* altri spazi: gli stessi tre del mockup, coi prezzi veri del catalogo */
@@ -360,13 +390,18 @@ export default async function UfficioPage({
                 </span>
               </div>
               <div className={styles.zonaPhotos}>
-                {(['zona-01-ingresso-esterno', 'zona-02-facciata'] as const).map((slot, k) => {
-                  const src = foto(slot, 900)
-                  return src ? (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img key={slot} src={src} alt={u.zonaPhotoAlts[k]} loading="lazy" />
-                  ) : null
-                })}
+                {zonaCms.length
+                  ? zonaCms.map((s, k) => (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img key={k} src={s.src} alt={s.alt} loading="lazy" />
+                    ))
+                  : (['zona-01-ingresso-esterno', 'zona-02-facciata'] as const).map((slot, k) => {
+                      const src = foto(slot, 900)
+                      return src ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img key={slot} src={src} alt={u.zonaPhotoAlts[k]} loading="lazy" />
+                      ) : null
+                    })}
               </div>
             </Reveal>
           </div>

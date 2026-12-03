@@ -103,9 +103,17 @@ export const structure: StructureResolver = (S) =>
           S.list()
             .title('Media del sito')
             .items([
-              S.documentTypeListItem('sectionMedia')
+              S.listItem()
                 .title('Foto delle pagine')
-                .id('foto-pagine'),
+                .id('foto-pagine')
+                .child(
+                  /* la landing ufficio ha la sua voce unica (Landing
+                     Ufficio): il suo doc foto resta fuori per non
+                     avere due posti dove cambiare le stesse immagini */
+                  S.documentList()
+                    .title('Foto delle pagine')
+                    .filter('_type == "sectionMedia" && _id != "sectionMediaUfficio"')
+                ),
               S.listItem()
                 .title('Archivio media (download)')
                 .id('mediaKit-sito')
@@ -121,13 +129,13 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem('partner').title('Partner'),
       S.documentTypeListItem('page').title('Pagine (hero & corpi)'),
       S.listItem()
-        .title('Pagina Ufficio (testi)')
+        .title('Landing Ufficio')
         .id('ufficioPage')
         .child(
           S.document()
             .schemaType('ufficioPage')
             .documentId('ufficioPage')
-            .title('Pagina Ufficio (testi)')
+            .title('Landing Ufficio')
         ),
       S.divider(),
       S.listItem()
