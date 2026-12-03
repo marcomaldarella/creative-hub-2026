@@ -83,6 +83,29 @@ export type UfficioDoc = {
   visitaTitle?: LS
   visitaTitleEm?: LS
   visitaLede?: LS
+  visitaName?: LS
+  visitaEmail?: LS
+  visitaPhone?: LS
+  visitaPeople?: LS
+  visitaPeoplePh?: LS
+  visitaWhen?: LS
+  visitaWhenPh?: LS
+  visitaMessage?: LS
+  visitaMessagePh?: LS
+  visitaSubmit?: LS
+  visitaSending?: LS
+  visitaMissing?: LS
+  visitaDone?: LS
+  visitaError?: LS
+  contact?: LS
+  visit?: LS
+  bookNote?: LS
+  ruleLeft?: LS
+  ruleRight?: LS
+  zonaDirections?: LS
+  zonaVisit?: LS
+  zonaPin?: LS
+  othersAll?: LS
   seoTitle?: LS
   seoDesc?: LS
 } | null
@@ -182,17 +205,44 @@ export function mergeUfficio(
   set('ctaTitleEm', s(doc.ctaTitleEm))
   set('othersKicker', s(doc.othersKicker))
   set('othersTitle', s(doc.othersTitle))
+  set('othersAll', s(doc.othersAll))
+  set('contact', s(doc.contact))
+  set('visit', s(doc.visit))
+  set('bookNote', s(doc.bookNote))
+  set('ruleLeft', s(doc.ruleLeft))
+  set('ruleRight', s(doc.ruleRight))
+  set('zonaDirections', s(doc.zonaDirections))
+  set('zonaVisit', s(doc.zonaVisit))
+  set('zonaPin', s(doc.zonaPin))
 
   u.seo = {
     ...dict.seo,
     ...(s(doc.seoTitle) ? { title: s(doc.seoTitle)! } : {}),
     ...(s(doc.seoDesc) ? { desc: s(doc.seoDesc)! } : {}),
   }
+  const vis = (k: keyof UfficioDict['visita'], v: LS) => {
+    const val = s(v)
+    return val ? { [k]: val } : {}
+  }
   u.visita = {
     ...dict.visita,
-    ...(s(doc.visitaTitle) ? { title: s(doc.visitaTitle)! } : {}),
-    ...(s(doc.visitaTitleEm) ? { titleEm: s(doc.visitaTitleEm)! } : {}),
-    ...(s(doc.visitaLede) ? { lede: s(doc.visitaLede)! } : {}),
+    ...vis('title', doc.visitaTitle),
+    ...vis('titleEm', doc.visitaTitleEm),
+    ...vis('lede', doc.visitaLede),
+    ...vis('name', doc.visitaName),
+    ...vis('email', doc.visitaEmail),
+    ...vis('phone', doc.visitaPhone),
+    ...vis('people', doc.visitaPeople),
+    ...vis('peoplePh', doc.visitaPeoplePh),
+    ...vis('when', doc.visitaWhen),
+    ...vis('whenPh', doc.visitaWhenPh),
+    ...vis('message', doc.visitaMessage),
+    ...vis('messagePh', doc.visitaMessagePh),
+    ...vis('submit', doc.visitaSubmit),
+    ...vis('sending', doc.visitaSending),
+    ...vis('missing', doc.visitaMissing),
+    ...vis('done', doc.visitaDone),
+    ...vis('error', doc.visitaError),
   }
 
   return u
