@@ -161,8 +161,18 @@ export function Footer({
             )}
           </div>
 
-          {/* rev Marco 04/12: i social sono la SECONDA colonna, subito
-              dopo il marchio */}
+          {groups?.map((group, i) => (
+            <div key={i} className={styles.col}>
+              {group.title && (
+                <span className={styles.colTitle}>{group.title}</span>
+              )}
+              {group.links.map((link) => (
+                <FootLink key={`${link.href}-${link.label}`} link={link} />
+              ))}
+            </div>
+          ))}
+
+          {/* ordine rev Marco 04/12: hub, ecosistema, social, legale */}
           {socialBlocks.length > 0 && (
             <div className={`${styles.col} ${styles.socialCol}`}>
               {socialTitle && (
@@ -184,17 +194,6 @@ export function Footer({
               ))}
             </div>
           )}
-
-          {groups?.map((group, i) => (
-            <div key={i} className={styles.col}>
-              {group.title && (
-                <span className={styles.colTitle}>{group.title}</span>
-              )}
-              {group.links.map((link) => (
-                <FootLink key={`${link.href}-${link.label}`} link={link} />
-              ))}
-            </div>
-          ))}
 
           {/* privacy & co.: colonna con il suo titoletto (rev Marco
               04/12) — prima stavano solo nella riga di chiusura */}

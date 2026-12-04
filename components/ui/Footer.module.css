@@ -5,15 +5,15 @@
   overflow: hidden;
 }
 
-/* griglia alla vercel, ordine rev Marco 04/12: marchio, SOCIAL, hub,
-   ecosistema, legale — colonne affiancate strette, titoli in riga */
+/* griglia alla vercel, ordine rev Marco 04/12: marchio, hub, ecosistema,
+   social, legale — colonne affiancate strette, titoli in riga */
 .cols {
   display: grid;
-  /* la colonna social pesa un po' di più: ci stanno quattro profili in
-     riga senza mandarli a capo */
+  /* la colonna social (la quarta) pesa un po' di più: ci stanno quattro
+     profili in riga senza mandarli a capo */
   grid-template-columns:
-    minmax(190px, 1fr) minmax(0, 1.18fr)
-    repeat(3, minmax(0, 0.94fr));
+    minmax(190px, 1fr) repeat(2, minmax(0, 0.94fr))
+    minmax(0, 1.18fr) minmax(0, 0.94fr);
   gap: 36px clamp(20px, 2.2vw, 40px);
   align-items: start;
 }
@@ -36,8 +36,10 @@
     grid-column: 1 / -1;
   }
 
+  /* su mobile le voci restano un filo più larghe: sono bersagli per
+     il dito, non solo righe di testo */
   .col {
-    line-height: 1.9;
+    line-height: 1.95;
   }
 }
 
@@ -81,11 +83,13 @@
   text-decoration-color: currentColor;
 }
 
+/* voci strette (rev Marco 04/12): interlinea corta, le colonne si
+   leggono come blocchi compatti */
 .col {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  line-height: 2.1;
+  gap: 0;
+  line-height: 1.75;
   font-size: var(--fs-small);
   color: var(--fg-2);
 }
@@ -109,7 +113,7 @@
    titoletta sta ATTACCATA ai suoi profili, è il loro cappello, e lo
    stacco vero c'è solo tra uno spazio e l'altro */
 .socialCol {
-  gap: 13px;
+  gap: 11px;
 }
 
 .socialGroup {
@@ -136,7 +140,7 @@
   display: flex;
   flex-wrap: wrap;
   column-gap: 12px;
-  line-height: 1.75;
+  line-height: 1.6;
 }
 
 /* stretti: la colonna social prende tutta la riga, così ogni spazio resta
