@@ -9,12 +9,15 @@
    social, legale — colonne affiancate strette, titoli in riga */
 .cols {
   display: grid;
-  /* le colonne sono larghe QUANTO IL LORO CONTENUTO e stanno tutte
-     insieme a destra (rev Marco 04/12): a 1fr ciascuna si allargavano
-     fino a sparpagliarsi, con voci corte come "Chi siamo" in mezzo al
-     vuoto. Il marchio si prende lo spazio che avanza */
-  grid-template-columns: minmax(180px, 1fr) repeat(4, max-content);
-  gap: 36px clamp(26px, 2.8vw, 56px);
+  /* le colonne si distribuiscono su TUTTA la larghezza, con aria (rev
+     Marco 04/12, terza passata: a max-content si schiacciavano a
+     destra). Marchio e social pesano uguale — l'uno regge indirizzo e
+     contatti affiancati, l'altra i quattro profili in riga — le tre
+     colonne di voci sono più corte */
+  grid-template-columns:
+    minmax(230px, 1.15fr) repeat(2, minmax(120px, 0.8fr))
+    minmax(286px, 1.15fr) minmax(120px, 0.8fr);
+  gap: 36px clamp(28px, 3vw, 56px);
   align-items: start;
 }
 
@@ -51,12 +54,14 @@
   color: var(--giant, inherit);
 }
 
+/* anche i contatti sul passo delle colonne: il footer intero sta su
+   un'unica griglia di righe */
 .contact {
   font-style: normal;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  line-height: 1.9;
+  gap: 0;
+  line-height: calc(1.75 * var(--fs-small));
 }
 
 .contactLine {
@@ -112,25 +117,27 @@
    impilati perché sono dieci link). Compatta (rev Marco 04/12): la
    titoletta sta ATTACCATA ai suoi profili, è il loro cappello, e lo
    stacco vero c'è solo tra uno spazio e l'altro */
+/* tutte le righe della colonna — titolette comprese — stanno sul PASSO
+   delle voci di menu accanto (interlinea × corpo della colonna): così
+   "Hub e coworking", "Instagram…" e "Academy" cadono sulle stesse
+   baseline di Academy / Studio / Coworking. L'interlinea è in px
+   calcolati e non unitless perché la titoletta ha un corpo più piccolo
+   e farebbe una riga più bassa, fuori griglia */
 .socialCol {
-  gap: 11px;
+  gap: 0;
 }
 
 .socialGroup {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  /* interlinea compatta SOLO sui blocchi: sulla colonna abbasserebbe
-     anche il titoletto "Social", che deve restare in riga con gli altri
-     titoli di colonna */
-  line-height: 1.5;
+  gap: 0;
 }
 
 .socialCap {
   display: block;
   font-size: 11px;
   letter-spacing: -0.01em;
-  line-height: 1.4;
+  line-height: calc(1.75 * var(--fs-small));
   color: var(--fg-2);
   opacity: 0.6;
 }
@@ -140,7 +147,7 @@
   display: flex;
   flex-wrap: wrap;
   column-gap: 12px;
-  line-height: 1.6;
+  line-height: calc(1.75 * var(--fs-small));
 }
 
 /* stretti: la colonna social prende tutta la riga, così ogni spazio resta
