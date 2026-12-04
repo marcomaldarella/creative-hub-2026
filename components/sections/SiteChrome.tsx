@@ -3,6 +3,7 @@ import { Footer, Nav } from '@/components/ui'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 import { localeHref, type Locale } from '@/lib/i18n/config'
 import { getSiteSettings } from '@/lib/sanity/queries'
+import { l } from '@/lib/sanity/l'
 import { findTopic, topicNascosto, type TopicBase } from '@/lib/topics'
 import { EDITORIAL_ATTIVO } from '@/lib/flags'
 import type { SiteSettings } from '@/lib/sanity/types'
@@ -294,11 +295,23 @@ export async function SiteChrome({
     settings?.email,
   ].filter((line): line is string => Boolean(line))
 
-  const social =
-    settings?.social
+  /* social: UNICO posto da cui si governano (siteSettings.socialGroups in
+     Sanity), divisi per spazio dell'hub. La vecchia lista piatta resta
+     come fallback finché il doc non è migrato */
+  const vociSocial = (links: SiteSettings['social']) =>
+    links
       ?.filter((s) => s.label && s.url)
-      .map((s) => ({ label: s.label as string, href: s.url as string, external: true })) ??
-    []
+      .map((s) => ({
+        label: s.label as string,
+        href: s.url as string,
+        external: true,
+      })) ?? []
+
+  const socialGroups = settings?.socialGroups
+    ?.map((g) => ({ label: l(g.label, locale), links: vociSocial(g.links) }))
+    .filter((g) => g.links.length > 0)
+
+  const social = vociSocial(settings?.social)
 
   const nav = (
     <Nav
@@ -335,6 +348,7 @@ export async function SiteChrome({
         { title: t.footer.colHub, links: items.slice(0, 3) },
         { title: t.footer.colEco, links: items.slice(3) },
       ]}
+      socialGroups={socialGroups}
       social={social}
       socialTitle={t.footer.colSocial}
       copyright={t.footer.copyright}

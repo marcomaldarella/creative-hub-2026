@@ -14,6 +14,13 @@ export type FooterGroup = {
   links: FooterLink[];
 };
 
+/** un blocco della colonna social: uno spazio dell'hub e i suoi profili */
+export type FooterSocialGroup = {
+  /** didascalia dello spazio (academy, studio, hub e coworking…) */
+  label?: string;
+  links: FooterLink[];
+};
+
 export type FooterLogoItem = {
   src: string;
   alt: string;
@@ -31,7 +38,9 @@ export type FooterProps = {
   contactLines?: string[];
   /** colonne di link */
   groups?: FooterGroup[];
-  /** colonna social (external: true per _blank) */
+  /** colonna social divisa per spazio dell'hub (external: true per _blank) */
+  socialGroups?: FooterSocialGroup[];
+  /** fallback: lista social piatta, senza divisione per spazio */
   social?: FooterLink[];
   /** riga bottom */
   copyright: string;
@@ -76,6 +85,7 @@ function InstMark({ logo }: { logo: FooterLogoItem }) {
 export function Footer({
   contactLines,
   groups,
+  socialGroups,
   social,
   socialTitle,
   copyright,
@@ -84,6 +94,13 @@ export function Footer({
   corporate,
   homeHref = '/',
 }: FooterProps) {
+  /* la colonna social è una sola, ma a blocchi: ogni spazio dell'hub ha i
+     suoi profili (la lista piatta vecchia diventa un blocco senza
+     didascalia, così il piede non resta mai spoglio) */
+  const socialBlocks: FooterSocialGroup[] =
+    socialGroups?.filter((g) => g.links.length > 0) ??
+    (social && social.length > 0 ? [{ links: social }] : []);
+
   return (
     <footer className={styles.footer}>
       <div className="wrap">
@@ -117,13 +134,34 @@ export function Footer({
             </div>
           ))}
 
-          {social && social.length > 0 && (
-            <div className={styles.col}>
+          {socialBlocks.length > 0 && (
+            <div className={`${styles.col} ${styles.socialCol}`}>
               {socialTitle && (
                 <span className={styles.colTitle}>{socialTitle}</span>
               )}
-              {social.map((link) => (
-                <FootLink key={`${link.href}-${link.label}`} link={link} />
+              {socialBlocks.map((group, gi) => (
+                <div key={group.label ?? gi} className={styles.socialGroup}>
+                  {group.label && (
+                    <span className={`mono ${styles.socialCap}`}>
+                      {group.label}
+                    </span>
+                  )}
+                  <span className={styles.socialRow}>
+                    {group.links.map((link, i) => (
+                      <Fragment key={`${link.href}-${link.label}`}>
+                        {/* separatore con gli SPAZI dentro: senza, la riga
+                            è una parola sola, non va mai a capo e il suo
+                            min-content sfonda la griglia del piede */}
+                        {i > 0 && (
+                          <span aria-hidden="true" className={styles.socialSep}>
+                            {' · '}
+                          </span>
+                        )}
+                        <FootLink link={link} />
+                      </Fragment>
+                    ))}
+                  </span>
+                </div>
               ))}
             </div>
           )}

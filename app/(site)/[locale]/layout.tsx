@@ -89,11 +89,20 @@ const ORG_JSONLD = {
     addressLocality: 'Bologna',
     addressCountry: 'IT',
   },
+  /* tutti i profili dei tre spazi: a Google serve l'elenco completo per
+     legare i canali all'organizzazione (gli stessi link del footer, che
+     però vengono da Sanity) */
   sameAs: [
     'https://www.instagram.com/creative.hub.bologna/',
     'https://www.facebook.com/Bolognacreativehub',
-    'https://www.linkedin.com/company/75527577/',
+    'https://www.linkedin.com/company/bologna-creativehub/',
     'https://www.youtube.com/channel/UC7m00ZO8tAk5VV1GTP1alrA',
+    'https://www.instagram.com/creative.hub.academy/',
+    'https://www.facebook.com/creative.hub.academy.bologna',
+    'https://www.linkedin.com/company/creative-hub-academy-bologna/',
+    'https://www.youtube.com/@creative.hub.academy',
+    'https://www.instagram.com/creativehubsslrecordingstudio/',
+    'https://www.facebook.com/CreativeHubSSLRecordingStudio',
   ],
 }
 

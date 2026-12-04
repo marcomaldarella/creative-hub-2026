@@ -5,10 +5,14 @@
   overflow: hidden;
 }
 
-/* griglia alla vercel: brand largo + colonne uguali allineate a sinistra */
+/* griglia alla vercel: brand largo + colonne uguali allineate a sinistra.
+   L'ultima (social) è più larga: dentro ci stanno tre spazi dell'hub con
+   i profili in riga, e a 150px andrebbero a capo a ogni voce */
 .cols {
   display: grid;
-  grid-template-columns: minmax(260px, 1.6fr) repeat(3, minmax(150px, 1fr));
+  grid-template-columns:
+    minmax(260px, 1.6fr) repeat(2, minmax(150px, 1fr))
+    minmax(190px, 1.25fr);
   gap: 40px clamp(32px, 4vw, 80px);
 }
 
@@ -69,6 +73,46 @@
 .colTitle {
   color: var(--fg);
   margin-bottom: 10px;
+}
+
+/* ---- colonna social divisa per spazio dell'hub ----
+   un blocco per spazio: didascalia mono + profili in riga separati da un
+   punto medio. In riga e non in colonna perché sono dieci link: impilati
+   farebbero una colonna tre volte più alta delle altre */
+.socialCol {
+  gap: 14px;
+}
+
+.socialGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  /* l'interlinea stretta sta QUI e non sulla colonna: sul contenitore
+     sposterebbe in su il titolo "social" rispetto alle colonne accanto */
+  line-height: 1.75;
+}
+
+.socialCap {
+  font-size: 11px;
+  letter-spacing: -0.01em;
+  color: var(--fg-2);
+  opacity: 0.6;
+}
+
+.socialRow {
+  display: block;
+}
+
+.socialSep {
+  opacity: 0.4;
+}
+
+/* stretti: la colonna social prende tutta la riga, così ogni spazio resta
+   su una riga sola invece di spezzarsi in mezza colonna */
+@media (max-width: 760px) {
+  .socialCol {
+    grid-column: 1 / -1;
+  }
 }
 
 /* chiusura del footer (rev Marco 02/12 ter): testi a sinistra con la

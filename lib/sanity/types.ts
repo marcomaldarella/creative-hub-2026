@@ -38,6 +38,13 @@ export interface LabeledLink {
   url?: string
 }
 
+/** un blocco della colonna social del footer: uno spazio dell'hub */
+export interface SocialGroup {
+  _key: string
+  label?: LocaleString
+  links?: LabeledLink[]
+}
+
 /* ---------- documenti ---------- */
 
 export interface SiteSettings {
@@ -48,6 +55,9 @@ export interface SiteSettings {
   address?: string
   phone?: string
   email?: string
+  /** social divisi per spazio dell'hub: la colonna del footer */
+  socialGroups?: SocialGroup[]
+  /** @deprecated lista piatta pre-04/12/2026: resta solo da fallback */
   social?: LabeledLink[]
   /** landing Ufficio: quanti uffici liberi (0 = tutti occupati) */
   ufficiDisponibili?: number
