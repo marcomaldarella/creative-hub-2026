@@ -40,19 +40,24 @@ const client = createClient({
   useCdn: false,
 })
 
-const link = (label, url) => ({ _key: label, _type: 'socialLink', label, url })
+const link = (label, url) => ({
+  _key: label.toLowerCase(),
+  _type: 'socialLink',
+  label,
+  url,
+})
 
 const GRUPPI = [
   {
     _key: 'hub',
     _type: 'socialGroup',
-    label: { _type: 'localeString', it: 'hub e coworking', en: 'hub & coworking' },
+    label: { _type: 'localeString', it: 'Hub e coworking', en: 'Hub & coworking' },
     links: [
-      link('instagram', 'https://www.instagram.com/creative.hub.bologna/'),
-      link('facebook', 'https://www.facebook.com/Bolognacreativehub'),
-      link('linkedin', 'https://www.linkedin.com/company/bologna-creativehub/'),
+      link('Instagram', 'https://www.instagram.com/creative.hub.bologna/'),
+      link('Facebook', 'https://www.facebook.com/Bolognacreativehub'),
+      link('LinkedIn', 'https://www.linkedin.com/company/bologna-creativehub/'),
       link(
-        'youtube',
+        'YouTube',
         'https://www.youtube.com/channel/UC7m00ZO8tAk5VV1GTP1alrA'
       ),
     ],
@@ -60,28 +65,28 @@ const GRUPPI = [
   {
     _key: 'academy',
     _type: 'socialGroup',
-    label: { _type: 'localeString', it: 'academy', en: 'academy' },
+    label: { _type: 'localeString', it: 'Academy', en: 'Academy' },
     links: [
-      link('instagram', 'https://www.instagram.com/creative.hub.academy/'),
-      link('facebook', 'https://www.facebook.com/creative.hub.academy.bologna'),
+      link('Instagram', 'https://www.instagram.com/creative.hub.academy/'),
+      link('Facebook', 'https://www.facebook.com/creative.hub.academy.bologna'),
       link(
-        'linkedin',
+        'LinkedIn',
         'https://www.linkedin.com/company/creative-hub-academy-bologna/'
       ),
-      link('youtube', 'https://www.youtube.com/@creative.hub.academy'),
+      link('YouTube', 'https://www.youtube.com/@creative.hub.academy'),
     ],
   },
   {
     _key: 'studio',
     _type: 'socialGroup',
-    label: { _type: 'localeString', it: 'studio', en: 'studio' },
+    label: { _type: 'localeString', it: 'Studio', en: 'Studio' },
     links: [
       link(
-        'instagram',
+        'Instagram',
         'https://www.instagram.com/creativehubsslrecordingstudio/'
       ),
       link(
-        'facebook',
+        'Facebook',
         'https://www.facebook.com/CreativeHubSSLRecordingStudio'
       ),
     ],

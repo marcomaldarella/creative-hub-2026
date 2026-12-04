@@ -5,15 +5,17 @@
   overflow: hidden;
 }
 
-/* griglia alla vercel: brand largo + colonne uguali allineate a sinistra.
-   L'ultima (social) è più larga: dentro ci stanno tre spazi dell'hub con
-   i profili in riga, e a 150px andrebbero a capo a ogni voce */
+/* griglia alla vercel, ordine rev Marco 04/12: marchio, SOCIAL, hub,
+   ecosistema, legale — colonne affiancate strette, titoli in riga */
 .cols {
   display: grid;
+  /* la colonna social pesa un po' di più: ci stanno quattro profili in
+     riga senza mandarli a capo */
   grid-template-columns:
-    minmax(260px, 1.6fr) repeat(2, minmax(150px, 1fr))
-    minmax(190px, 1.25fr);
-  gap: 40px clamp(32px, 4vw, 80px);
+    minmax(190px, 1fr) minmax(0, 1.18fr)
+    repeat(3, minmax(0, 0.94fr));
+  gap: 36px clamp(20px, 2.2vw, 40px);
+  align-items: start;
 }
 
 @media (max-width: 900px) {
@@ -49,8 +51,34 @@
 
 .contact {
   font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.9;
+}
+
+.contactLine {
   display: block;
-  line-height: 2;
+}
+
+/* telefono e mail in riga (rev Marco 04/12), a capo se non ci stanno */
+.contactPair {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+}
+
+/* contatti cliccabili: filo di sottolineatura, se no nessuno capisce
+   che si aprono (mappa, chiamata, mail) */
+.contactLink {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+
+.contactLink:hover {
+  text-decoration-color: currentColor;
 }
 
 .col {
@@ -76,35 +104,39 @@
 }
 
 /* ---- colonna social divisa per spazio dell'hub ----
-   un blocco per spazio: didascalia mono + profili in riga separati da un
-   punto medio. In riga e non in colonna perché sono dieci link: impilati
-   farebbero una colonna tre volte più alta delle altre */
+   un blocco per spazio: titoletta + profili in riga (in riga e non
+   impilati perché sono dieci link). Compatta (rev Marco 04/12): la
+   titoletta sta ATTACCATA ai suoi profili, è il loro cappello, e lo
+   stacco vero c'è solo tra uno spazio e l'altro */
 .socialCol {
-  gap: 14px;
+  gap: 13px;
 }
 
 .socialGroup {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  /* l'interlinea stretta sta QUI e non sulla colonna: sul contenitore
-     sposterebbe in su il titolo "social" rispetto alle colonne accanto */
-  line-height: 1.75;
+  /* interlinea compatta SOLO sui blocchi: sulla colonna abbasserebbe
+     anche il titoletto "Social", che deve restare in riga con gli altri
+     titoli di colonna */
+  line-height: 1.5;
 }
 
 .socialCap {
+  display: block;
   font-size: 11px;
   letter-spacing: -0.01em;
+  line-height: 1.4;
   color: var(--fg-2);
   opacity: 0.6;
 }
 
+/* profili separati dallo spazio e basta (niente punti, rev Marco 04/12) */
 .socialRow {
-  display: block;
-}
-
-.socialSep {
-  opacity: 0.4;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  line-height: 1.75;
 }
 
 /* stretti: la colonna social prende tutta la riga, così ogni spazio resta
@@ -127,9 +159,8 @@
   gap: 24px clamp(32px, 5vw, 72px);
 }
 
-/* tre righe tutte della stessa misura del copyright: anche la riga dei
-   link legali è mono piccola (25/11 — prima ereditava il corpo base e
-   spiccava sulle altre due) */
+/* righe di chiusura, tutte della stessa misura mono del copyright
+   (i link legali da qui sono saliti in colonna, rev 04/12) */
 .bottomText {
   display: grid;
   gap: 8px;
@@ -199,19 +230,6 @@
   .instRow > :nth-child(2) { order: 4; } /* Coventry */
   .instRow > :nth-child(3) { order: 1; } /* ISO */
   .instRow > :nth-child(4) { order: 2; } /* Erasmus */
-}
-
-.legal {
-  font-size: var(--fs-small);
-  color: var(--fg-2);
-}
-
-.legal a {
-  transition: color 0.2s;
-}
-
-.legal a:hover {
-  color: var(--fg);
 }
 
 .brandRow {

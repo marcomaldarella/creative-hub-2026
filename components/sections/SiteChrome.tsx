@@ -289,11 +289,11 @@ export async function SiteChrome({
     en: clean === '/' ? '/en' : `/en${clean}`,
   }
 
-  const contactLines = [
-    settings?.address ?? t.footer.address,
-    settings?.phone,
-    settings?.email,
-  ].filter((line): line is string => Boolean(line))
+  const indirizzo = settings?.address ?? t.footer.address
+  /* l'indirizzo del piede apre la mappa (rev Marco 04/12) */
+  const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `Creative Hub Bologna, ${indirizzo}`
+  )}`
 
   /* social: UNICO posto da cui si governano (siteSettings.socialGroups in
      Sanity), divisi per spazio dell'hub. La vecchia lista piatta resta
@@ -343,7 +343,12 @@ export async function SiteChrome({
 
   const footer = (
     <Footer
-      contactLines={contactLines}
+      contact={{
+        address: indirizzo,
+        phone: settings?.phone,
+        email: settings?.email,
+      }}
+      mapHref={mapHref}
       groups={[
         { title: t.footer.colHub, links: items.slice(0, 3) },
         { title: t.footer.colEco, links: items.slice(3) },
@@ -352,12 +357,13 @@ export async function SiteChrome({
       social={social}
       socialTitle={t.footer.colSocial}
       copyright={t.footer.copyright}
+      legalTitle={t.footer.colLegal}
       legal={[
         { label: t.footer.privacy, href: localeHref(locale, '/privacy') },
         { label: t.footer.cookie, href: localeHref(locale, '/cookie') },
         { label: t.footer.transparency, href: localeHref(locale, '/trasparenza') },
         {
-          label: 'whistleblowing',
+          label: 'Whistleblowing',
           href: 'https://creativehub.bolognaavvocati.it/',
           external: true,
         },
@@ -394,9 +400,12 @@ export async function SiteChrome({
       ]}
       /* le due entità operative, sintetiche (PDF modifiche 02/12): spazi
          a CREATIBO Srl, attività accademica a MPDA Aps */
+      /* rev Marco 04/12: i dati fiscali vanno a capo rispetto alla frase
+         e si separano con la barra, non col punto medio (il "\n" lo
+         rende il Footer) */
       corporate={[
-        'Creative Hub Bologna è uno spazio di coworking gestito da CREATIBO Srl Società unipersonale · P. IVA / C.F. 04062541208 · PEC creatibo@pec.it',
-        "L'attività accademica e istituzionale è gestita da MPDA Aps — Ente di Formazione Accreditato Regione ER (DGR 1931 · Codice Organismo 11128) · C.F. 91333740370 · P. IVA 03154561207 · PEC mpda@pec.it",
+        'Creative Hub Bologna è uno spazio di coworking gestito da CREATIBO Srl Società unipersonale\nP. IVA / C.F. 04062541208 | PEC creatibo@pec.it',
+        "L'attività accademica e istituzionale è gestita da MPDA Aps — Ente di Formazione Accreditato Regione ER (DGR 1931 | Codice Organismo 11128)\nC.F. 91333740370 | P. IVA 03154561207 | PEC mpda@pec.it",
       ]}
       homeHref={localeHref(locale, '/')}
     />

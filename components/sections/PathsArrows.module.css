@@ -1,0 +1,36 @@
+.arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+/* stesso disco della barra "vedi tutti i corsi": filo d'accento che si
+   riempie in hover, inchiostro nero sul pieno (regola cliente) */
+.disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(46px, 3.6vw, 56px);
+  height: clamp(46px, 3.6vw, 56px);
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--accent, var(--azzurro));
+  color: var(--accent, var(--azzurro));
+  transition:
+    background var(--dur) ease,
+    color var(--dur) ease;
+}
+
+@media (hover: hover) {
+  .disc:hover {
+    background: var(--accent, var(--azzurro));
+    color: #000000;
+  }
+}
+
+.disc:active {
+  background: var(--accent, var(--azzurro));
+  color: #000000;
+}

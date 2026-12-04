@@ -261,13 +261,27 @@ a.allBar:hover .allBarDisc {
   padding-top: clamp(40px, 6vw, 88px);
 }
 
+/* testata del nastro (rev Marco 04/12): titolo a sinistra, frecce a
+   destra in linea con l'ultima riga del titolo. Il margine di stacco
+   dalle card resta sul titolo, quindi le frecce si allineano al suo
+   piede tipografico e non al margine */
+.pathsHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  /* lo stacco dalle card sta QUI e non sul titolo: con il margine sul
+     titolo le frecce scendevano fin sotto, incollate alle foto */
+  margin-bottom: clamp(30px, 4vw, 52px);
+}
+
 /* titolone alla mock: due righe, l'ultima nell'azzurro di sezione */
 /* stessa scala del titolo hero: gigante era troppo */
 h2.pathsTitle {
   font-size: clamp(36px, 4.8vw, 72px);
   letter-spacing: -0.045em;
   line-height: 0.95;
-  margin: 2px 0 clamp(30px, 4vw, 52px);
+  margin: 2px 0 0;
 }
 
 .pathsTitleAccent {

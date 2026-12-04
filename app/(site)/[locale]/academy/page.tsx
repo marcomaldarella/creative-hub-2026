@@ -19,6 +19,7 @@ import {
 import { FluidZone } from '@/components/sections/FluidZone'
 import { PointsAccordion } from '@/components/sections/PointsAccordion'
 import { PathsSlider } from '@/components/sections/PathsSlider'
+import { PathsArrows } from '@/components/sections/PathsArrows'
 import { isLocale, localeHref } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 import { pageAlternates } from '@/lib/seo'
@@ -251,18 +252,25 @@ export default async function AcademyPage({
           <Reveal as="span" className={`mono ${styles.sectionLabel}`}>
             {kick(1, t.academy.pathsKicker)}
           </Reveal>
-          {/* titolone alla mock: ultima riga nell'azzurro di sezione */}
-          <Reveal
-            as="h2"
-            className={`display-black ${styles.pathsTitle}`}
-            delay={60}
-          >
-            {t.academy.pathsTitle[0]}
-            <br />
-            <span className={styles.pathsTitleAccent}>
-              {t.academy.pathsTitle[1]}
-            </span>
-          </Reveal>
+          {/* titolone alla mock: ultima riga nell'azzurro di sezione,
+              frecce del nastro a destra in linea con l'ultima riga */}
+          <div className={styles.pathsHead}>
+            <Reveal
+              as="h2"
+              className={`display-black ${styles.pathsTitle}`}
+              delay={60}
+            >
+              {t.academy.pathsTitle[0]}
+              <br />
+              <span className={styles.pathsTitleAccent}>
+                {t.academy.pathsTitle[1]}
+              </span>
+            </Reveal>
+            <PathsArrows
+              prevLabel={t.academy.pathsPrev}
+              nextLabel={t.academy.pathsNext}
+            />
+          </div>
           {/* scia fluida della home sopra le tre foto; il corpo testo
               sta sopra il canvas (z-index) e non si inverte */}
           <FluidZone className={styles.fluidBleed}>

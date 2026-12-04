@@ -60,7 +60,7 @@ export const siteSettings = defineType({
               name: 'label',
               title: 'Etichetta spazio',
               type: 'localeString',
-              description: 'Minuscolo, come il resto del sito: academy, studio, hub e coworking…',
+              description: 'Iniziale maiuscola: Academy, Studio, Hub e coworking…',
             }),
             defineField({
               name: 'links',
@@ -76,7 +76,7 @@ export const siteSettings = defineType({
                       name: 'label',
                       title: 'Etichetta',
                       type: 'string',
-                      description: 'Nome della piattaforma in minuscolo: instagram, facebook…',
+                      description: 'Nome della piattaforma: Instagram, Facebook, LinkedIn…',
                     }),
                     defineField({ name: 'url', title: 'URL', type: 'url' }),
                   ],

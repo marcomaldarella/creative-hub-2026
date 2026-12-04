@@ -19,6 +19,12 @@ import styles from './PathsSlider.module.css'
  * vuoto (il bug storico di questo slider su mobile).
  */
 const SPEED = 26 // px/s
+/* durata dello scatto con le frecce */
+const STEP_MS = 520
+
+/** evento con cui le frecce della testata comandano il nastro */
+export const PATHS_STEP = 'paths-step'
+export type PathsStep = CustomEvent<{ dir: 'prev' | 'next' }>
 
 export function PathsSlider({
   className,
@@ -49,11 +55,44 @@ export function PathsSlider({
     try {
       reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     } catch {}
-    if (reduced) return
 
     let x = 0
     let vel = 0
     let half = track.scrollWidth / 2
+
+    const wrapX = () => {
+      if (half > 0) x = ((x % half) + half) % half
+    }
+    const applica = () => {
+      wrapX()
+      track.style.transform = `translate3d(${-x}px,0,0)`
+    }
+    /* un passo = una card + il gap (le card hanno larghezza esplicita) */
+    const passo = () => {
+      const card = track.querySelector('a')
+      if (!card) return 320
+      const riga = card.parentElement
+      const gap = riga ? parseFloat(getComputedStyle(riga).columnGap) || 0 : 0
+      return card.getBoundingClientRect().width + gap
+    }
+
+    /* scatto comandato dalle frecce: è un'azione dell'utente, quindi
+       funziona anche con prefers-reduced-motion — lì senza interpolare */
+    let tween: { from: number; to: number; t0: number } | null = null
+    const onStep = (e: Event) => {
+      const dir = (e as PathsStep).detail?.dir === 'prev' ? -1 : 1
+      const d = dir * passo()
+      if (reduced) {
+        x += d
+        applica()
+        return
+      }
+      vel = 0
+      tween = { from: x, to: x + d, t0: performance.now() }
+    }
+    outer.addEventListener(PATHS_STEP, onStep)
+
+    if (reduced) return () => outer.removeEventListener(PATHS_STEP, onStep)
     const ro = new ResizeObserver(() => {
       half = track.scrollWidth / 2
     })
@@ -72,15 +111,19 @@ export function PathsSlider({
     let lastX = 0
     let lastT = 0
 
-    const wrap = () => {
-      if (half > 0) x = ((x % half) + half) % half
-    }
+    const wrap = wrapX
 
     const frame = (now: number) => {
       if (!running) return
       const dt = Math.min(48, now - last) / 1000
       last = now
-      if (!dragging) {
+      if (tween) {
+        /* lo scatto della freccia ha la precedenza sul nastro che
+           scorre: interpola e poi restituisce il moto all'autoplay */
+        const p = Math.min(1, (now - tween.t0) / STEP_MS)
+        x = tween.from + (tween.to - tween.from) * (1 - (1 - p) ** 3)
+        if (p >= 1) tween = null
+      } else if (!dragging) {
         x += SPEED * dt
         /* momentum del drag: scivola e si spegne */
         x -= vel * dt * 1000
@@ -108,6 +151,8 @@ export function PathsSlider({
     io.observe(outer)
 
     const down = (e: PointerEvent) => {
+      /* il dito vince sempre sullo scatto in corso */
+      tween = null
       dragging = true
       axis = null
       pointerId = e.pointerId
@@ -156,6 +201,7 @@ export function PathsSlider({
       stop()
       io.disconnect()
       ro.disconnect()
+      outer.removeEventListener(PATHS_STEP, onStep)
       outer.removeEventListener('pointerdown', down)
       outer.removeEventListener('pointermove', move)
       outer.removeEventListener('pointerup', up)
@@ -166,6 +212,7 @@ export function PathsSlider({
   return (
     <div
       ref={outerRef}
+      data-paths-slider=""
       className={`scroller-drag scroller-fade ${styles.outer}`}
       onDragStart={(e) => e.preventDefault()}
       onClickCapture={(e) => {

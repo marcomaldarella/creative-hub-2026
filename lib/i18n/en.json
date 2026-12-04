@@ -348,6 +348,8 @@
     "teachersNext": "more teachers",
     "teachersHint": "scroll to see every teacher",
     "pathsKicker": "choose your path",
+    "pathsPrev": "Previous",
+    "pathsNext": "Next",
     "pathsExplore": "explore",
     "pathsCourses": "courses",
     "pathsItems": [
@@ -1199,12 +1201,13 @@
     "address": "via del Tappezziere 4, 40138 Bologna",
     "copyright": "© 2026 creativehub — since 1999",
     "legal": "privacy · cookies · transparency",
-    "privacy": "privacy",
-    "cookie": "cookies",
-    "transparency": "transparency",
-    "colHub": "hub",
-    "colEco": "ecosystem",
-    "colSocial": "social"
+    "privacy": "Privacy",
+    "cookie": "Cookies",
+    "transparency": "Transparency",
+    "colHub": "Hub",
+    "colEco": "Ecosystem",
+    "colSocial": "Social",
+    "colLegal": "Legal"
   },
   "magazine": {
     "kicker": "News & events",

@@ -34,8 +34,11 @@ export type FooterLogoItem = {
 export type FooterProps = {
   /** intestazione della colonna social */
   socialTitle?: string;
-  /** righe indirizzo/contatti sotto il wordmark */
-  contactLines?: string[];
+  /** contatti sotto il wordmark: indirizzo su una riga (apre la mappa),
+      telefono e mail affiancati sotto, entrambi cliccabili */
+  contact?: { address?: string; phone?: string; email?: string };
+  /** se c'è, l'indirizzo apre la mappa */
+  mapHref?: string;
   /** colonne di link */
   groups?: FooterGroup[];
   /** colonna social divisa per spazio dell'hub (external: true per _blank) */
@@ -44,7 +47,9 @@ export type FooterProps = {
   social?: FooterLink[];
   /** riga bottom */
   copyright: string;
+  /** colonna legale (privacy, cookie, trasparenza, whistleblowing) */
   legal?: FooterLink[];
+  legalTitle?: string;
   /** marchi istituzionali a colori (fascia bianca sopra il bottom) */
   institutional?: FooterLogoItem[];
   /** dati societari (riga mono sotto il copyright) */
@@ -83,13 +88,15 @@ function InstMark({ logo }: { logo: FooterLogoItem }) {
 }
 
 export function Footer({
-  contactLines,
+  contact,
+  mapHref,
   groups,
   socialGroups,
   social,
   socialTitle,
   copyright,
   legal,
+  legalTitle,
   institutional,
   corporate,
   homeHref = '/',
@@ -111,29 +118,51 @@ export function Footer({
                 <FooterLogo />
               </Link>
             </div>
-            {contactLines && contactLines.length > 0 && (
+            {contact && (
               <address className={`mono ${styles.contact}`}>
-                {contactLines.map((line, i) => (
-                  <span key={i}>
-                    {line}
-                    <br />
+                {contact.address && (
+                  <span className={styles.contactLine}>
+                    {mapHref ? (
+                      <a
+                        href={mapHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.contactLink}
+                      >
+                        {contact.address}
+                      </a>
+                    ) : (
+                      contact.address
+                    )}
                   </span>
-                ))}
+                )}
+                {/* telefono e mail sulla stessa riga, cliccabili */}
+                {(contact.phone || contact.email) && (
+                  <span className={styles.contactPair}>
+                    {contact.phone && (
+                      <a
+                        href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}
+                        className={styles.contactLink}
+                      >
+                        {contact.phone}
+                      </a>
+                    )}
+                    {contact.email && (
+                      <a
+                        href={`mailto:${contact.email}`}
+                        className={styles.contactLink}
+                      >
+                        {contact.email}
+                      </a>
+                    )}
+                  </span>
+                )}
               </address>
             )}
           </div>
 
-          {groups?.map((group, i) => (
-            <div key={i} className={styles.col}>
-              {group.title && (
-                <span className={styles.colTitle}>{group.title}</span>
-              )}
-              {group.links.map((link) => (
-                <FootLink key={`${link.href}-${link.label}`} link={link} />
-              ))}
-            </div>
-          ))}
-
+          {/* rev Marco 04/12: i social sono la SECONDA colonna, subito
+              dopo il marchio */}
           {socialBlocks.length > 0 && (
             <div className={`${styles.col} ${styles.socialCol}`}>
               {socialTitle && (
@@ -147,21 +176,35 @@ export function Footer({
                     </span>
                   )}
                   <span className={styles.socialRow}>
-                    {group.links.map((link, i) => (
-                      <Fragment key={`${link.href}-${link.label}`}>
-                        {/* separatore con gli SPAZI dentro: senza, la riga
-                            è una parola sola, non va mai a capo e il suo
-                            min-content sfonda la griglia del piede */}
-                        {i > 0 && (
-                          <span aria-hidden="true" className={styles.socialSep}>
-                            {' · '}
-                          </span>
-                        )}
-                        <FootLink link={link} />
-                      </Fragment>
+                    {group.links.map((link) => (
+                      <FootLink key={`${link.href}-${link.label}`} link={link} />
                     ))}
                   </span>
                 </div>
+              ))}
+            </div>
+          )}
+
+          {groups?.map((group, i) => (
+            <div key={i} className={styles.col}>
+              {group.title && (
+                <span className={styles.colTitle}>{group.title}</span>
+              )}
+              {group.links.map((link) => (
+                <FootLink key={`${link.href}-${link.label}`} link={link} />
+              ))}
+            </div>
+          ))}
+
+          {/* privacy & co.: colonna con il suo titoletto (rev Marco
+              04/12) — prima stavano solo nella riga di chiusura */}
+          {legal && legal.length > 0 && (
+            <div className={styles.col}>
+              {legalTitle && (
+                <span className={styles.colTitle}>{legalTitle}</span>
+              )}
+              {legal.map((link) => (
+                <FootLink key={`${link.href}-${link.label}`} link={link} />
               ))}
             </div>
           )}
@@ -173,20 +216,16 @@ export function Footer({
         <div className={styles.bottom}>
           <div className={styles.bottomText}>
             <span className="mono">{copyright}</span>
-            {legal && legal.length > 0 && (
-              <span className={`mono ${styles.legal}`}>
-                {legal.map((link, i) => (
-                  <Fragment key={`${link.href}-${link.label}`}>
-                    {i > 0 && <span aria-hidden="true"> · </span>}
-                    <FootLink link={link} />
-                  </Fragment>
-                ))}
-              </span>
-            )}
             {corporate &&
               (Array.isArray(corporate) ? corporate : [corporate]).map((line) => (
                 <span key={line} className="mono">
-                  {line}
+                  {/* "\n" = capo voluto (i dati fiscali sotto la frase) */}
+                  {line.split('\n').map((riga, i) => (
+                    <Fragment key={riga}>
+                      {i > 0 && <br />}
+                      {riga}
+                    </Fragment>
+                  ))}
                 </span>
               ))}
             {institutional && institutional.length > 1 && (
