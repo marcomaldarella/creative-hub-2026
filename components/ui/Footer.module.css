@@ -14,9 +14,13 @@
      destra). Marchio e social pesano uguale — l'uno regge indirizzo e
      contatti affiancati, l'altra i quattro profili in riga — le tre
      colonne di voci sono più corte */
+  /* l'ultima colonna è larga quanto il suo contenuto: così le voci
+     legali CHIUDONO sul margine destro, in asse col "Contattaci" della
+     nav (rev Marco 04/12). Il marchio pesa di più e spinge le due
+     colonne di voci un po' più a destra */
   grid-template-columns:
-    minmax(230px, 1.15fr) repeat(2, minmax(120px, 0.8fr))
-    minmax(286px, 1.15fr) minmax(120px, 0.8fr);
+    minmax(230px, 1.5fr) repeat(2, minmax(120px, 0.78fr))
+    minmax(286px, 1.1fr) max-content;
   gap: 36px clamp(28px, 3vw, 56px);
   align-items: start;
 }
@@ -223,15 +227,16 @@
     zoom: 0.78;
   }
 
+  /* marchi vicini tra loro (rev Marco 04/12): in griglia a due celle
+     ISO ed Erasmus finivano ai due capi di colonne larghe quanto
+     Pearson, lontanissimi. In flex si affiancano con un gap vero */
   .instRow {
     order: 3;
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    justify-content: start;
-    justify-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
     align-items: center;
-    column-gap: clamp(32px, 9vw, 48px);
-    row-gap: 16px;
+    gap: 18px 26px;
     margin-top: 14px;
     zoom: 0.78;
   }
