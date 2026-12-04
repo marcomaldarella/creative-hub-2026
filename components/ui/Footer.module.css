@@ -9,12 +9,12 @@
    social, legale — colonne affiancate strette, titoli in riga */
 .cols {
   display: grid;
-  /* la colonna social (la quarta) pesa un po' di più: ci stanno quattro
-     profili in riga senza mandarli a capo */
-  grid-template-columns:
-    minmax(190px, 1fr) repeat(2, minmax(0, 0.94fr))
-    minmax(0, 1.18fr) minmax(0, 0.94fr);
-  gap: 36px clamp(20px, 2.2vw, 40px);
+  /* le colonne sono larghe QUANTO IL LORO CONTENUTO e stanno tutte
+     insieme a destra (rev Marco 04/12): a 1fr ciascuna si allargavano
+     fino a sparpagliarsi, con voci corte come "Chi siamo" in mezzo al
+     vuoto. Il marchio si prende lo spazio che avanza */
+  grid-template-columns: minmax(180px, 1fr) repeat(4, max-content);
+  gap: 36px clamp(26px, 2.8vw, 56px);
   align-items: start;
 }
 
