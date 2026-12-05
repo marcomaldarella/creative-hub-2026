@@ -1,5 +1,6 @@
 import path from "node:path";
 import type { NextConfig } from "next";
+import { redirectsWordPress } from "./lib/redirects-wp";
 
 // c'è un package-lock.json sciolto in ~ — senza root esplicita Turbopack
 // sceglierebbe la home come workspace root. __dirname non è affidabile nel
@@ -66,7 +67,9 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ]);
-    return [...merged, ...prenota, ...finanziati];
+    // vecchi URL del sito WordPress (go-live dic 2026): la mappa sta in
+    // lib/redirects-wp.ts
+    return [...merged, ...prenota, ...finanziati, ...redirectsWordPress];
   },
 };
 
