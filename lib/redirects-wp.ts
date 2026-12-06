@@ -5,13 +5,14 @@
  * (28 pagine IT + 11 EN): quelli con link esterni, backlink e posizioni su
  * Google. Vanno tenuti in piedi finché esistono, cioè per sempre.
  *
- * ⚠️ FUORI DA QUESTA MAPPA, di proposito:
- * - le pagine del negozio (/negozio, /carrello, /pagamento, /mio-account,
- *   /termini-e-condizioni-di-vendita): dipendono da dove finisce
- *   WooCommerce — restano servite dal WordPress, che al cambio DNS deve
- *   vivere su un sottodominio suo;
- * - i 49 articoli: il magazine è spento (EDITORIAL_ATTIVO) e in Sanity ci
- *   sono solo contenuti demo, quindi non c'è una destinazione 1:1.
+ * Le pagine del negozio non spariscono: il WordPress continua a vendere
+ * dal suo sottodominio (vedi docs/wp/go-live-sottodominio.sh) e i vecchi
+ * indirizzi ci puntano in 301.
+ *
+ * ⚠️ FUORI DA QUESTA MAPPA, di proposito: i 49 articoli. Il magazine è
+ * spento (EDITORIAL_ATTIVO) e in Sanity ci sono solo contenuti demo,
+ * quindi non c'è una destinazione 1:1 — da decidere se mandarli in home
+ * o lasciarli scadere.
  *
  * Il doppio ingresso con e senza barra finale non serve: Next normalizza
  * già /pagina/ in /pagina con un 308 suo.
@@ -70,7 +71,41 @@ const PAGINE_EN: Record<string, string> = {
   'news-eng': '',
 }
 
+/**
+ * Dove vive il WordPress dopo il go-live: da lì si comprano i prodotti.
+ * Se il sottodominio dovesse chiamarsi altrimenti, si cambia QUI e basta
+ * (lo usano anche le env NEXT_PUBLIC_WC_BASE / NEXT_PUBLIC_WC_SHOP_BASE).
+ */
+const SHOP = 'https://shop.bologna-creativehub.it'
+
+/* il negozio resta su WordPress: carrello, cassa, account e condizioni di
+   vendita traslocano sul sottodominio, non muoiono */
+const NEGOZIO: Record<string, string> = {
+  negozio: '/negozio/',
+  carrello: '/carrello/',
+  pagamento: '/pagamento/',
+  'mio-account': '/mio-account/',
+  'termini-e-condizioni-di-vendita': '/termini-e-condizioni-di-vendita/',
+}
+
 export const redirectsWordPress: Redirect[] = [
+  ...Object.entries(NEGOZIO).map(([slug, path]) => ({
+    source: `/${slug}`,
+    destination: `${SHOP}${path}`,
+    permanent: true,
+  })),
+  /* le schede prodotto vecchie (/prodotto/<slug>) e gli archivi per
+     categoria vivono anch'essi sul sottodominio */
+  {
+    source: '/prodotto/:slug',
+    destination: `${SHOP}/prodotto/:slug`,
+    permanent: true,
+  },
+  {
+    source: '/categoria-prodotto/:slug',
+    destination: `${SHOP}/categoria-prodotto/:slug`,
+    permanent: true,
+  },
   ...Object.entries(PAGINE_IT).map(([slug, destination]) => ({
     source: `/${slug}`,
     destination,
