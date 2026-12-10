@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
-import { FooterLogo } from './FooterLogo';
+import { FooterLogo, type FooterLogoArea } from './FooterLogo';
 import styles from './Footer.module.css';
 
 export type FooterLink = {
@@ -57,6 +57,8 @@ export type FooterProps = {
   corporate?: string | string[];
   /** href del wordmark (default '/') */
   homeHref?: string;
+  /** area della pagina: porta la targa d'area a colori nel piede */
+  logoArea?: FooterLogoArea;
 };
 
 function FootLink({ link }: { link: FooterLink }) {
@@ -100,6 +102,7 @@ export function Footer({
   institutional,
   corporate,
   homeHref = '/',
+  logoArea,
 }: FooterProps) {
   /* la colonna social è una sola, ma a blocchi: ogni spazio dell'hub ha i
      suoi profili (la lista piatta vecchia diventa un blocco senza
@@ -115,7 +118,7 @@ export function Footer({
           <div>
             <div className={styles.brandRow}>
               <Link href={homeHref} className={styles.brand}>
-                <FooterLogo />
+                <FooterLogo area={logoArea} />
               </Link>
             </div>
             {contact && (

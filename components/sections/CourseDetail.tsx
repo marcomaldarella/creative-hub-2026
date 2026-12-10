@@ -116,6 +116,14 @@ export async function CourseDetail({
      aprono a bando. La dicitura dell'operazione è quella specifica del
      corso quando c'è, altrimenti quella generica del programma */
   const finanziato = course.types?.includes('finanziato') ?? false
+  /* i corsi universitari (triennio/magistrale) non si comprano sullo
+     shop: dalla testata si scarica il piano di studi */
+  const universitario =
+    course.types?.some((x) => x === 'triennio' || x === 'magistrale') ?? false
+  const syllabusUrl = course.syllabus?.asset?.url
+    ? /* ?dl= fa scaricare il file invece di aprirlo nel viewer */
+      `${course.syllabus.asset.url}?dl=`
+    : undefined
   const DICITURE: Record<string, string> = {
     'music-data-analyst-and-strategist':
       'Operazione Rif. PA 2025-25412/RER/2, approvata con DGR n. 2030/2025 del 09/12/2025 e cofinanziata dal Fondo sociale europeo Plus (FSE+). Ente attuatore: MPDA Aps.',
@@ -162,13 +170,19 @@ export async function CourseDetail({
       { label: t.common.mode, value: l(course.mode, locale) },
     ].filter((m): m is { label: string; value: string } => Boolean(m.value)),
     heroImage: imgUrl(course.coverImage, 1600, 1200),
-    /* a bando non si vende: niente carrello, la hero porta al form */
+    /* a bando non si vende: niente carrello, la hero porta al form.
+       Sui corsi universitari il tasto scarica il piano di studi (e se il
+       PDF non c'è non compare nessun tasto: allo shop non ci vanno) */
     secondaryCta: finanziato
       ? undefined
-      : {
-          label: t.common.bookOn,
-          href: course.shopUrl ?? shopHref(settings),
-        },
+      : universitario
+        ? syllabusUrl
+          ? { label: t.common.downloadPlan, href: syllabusUrl }
+          : undefined
+        : {
+            label: t.common.bookOn,
+            href: course.shopUrl ?? shopHref(settings),
+          },
     funded: finanziato,
     year: finanziato ? '' : undefined,
     admissionsIntro: finanziato ? '' : undefined,

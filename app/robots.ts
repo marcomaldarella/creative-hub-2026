@@ -5,7 +5,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin', '/studio'], // Sanity Studio embedded (+ vecchio path)
+      /* Sanity Studio (+ il vecchio path, che oggi è un 308 su /admin).
+         '/studio$' va ancorato: '/studio' secco bloccherebbe anche
+         /studios e tutte le pagine degli studi di registrazione */
+      disallow: ['/admin', '/studio$'],
     },
     sitemap: 'https://bologna-creativehub.it/sitemap.xml',
   }

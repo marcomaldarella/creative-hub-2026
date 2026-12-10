@@ -153,6 +153,8 @@ export interface Course {
   mode?: LocaleString
   language?: LocaleString
   shopUrl?: string
+  /** piano di studi scaricabile: il PDF della testata (corsi universitari) */
+  syllabus?: { asset?: { url?: string; originalFilename?: string } }
   featured?: boolean
   types?: string[]
   skillsLede?: LocaleText

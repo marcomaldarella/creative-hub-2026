@@ -345,6 +345,14 @@ export const course = defineType({
       description: 'Se impostato, sostituisce lo shopUrl generale per il CTA di iscrizione.',
     }),
     defineField({
+      name: 'syllabus',
+      title: 'Piano di studi (PDF)',
+      type: 'file',
+      options: { accept: 'application/pdf' },
+      description:
+        'Il PDF che si scarica dalla testata del corso. Sui corsi universitari sostituisce del tutto il tasto dello shop: senza PDF la testata resta col solo "Contattaci".',
+    }),
+    defineField({
       name: 'featured',
       title: 'In evidenza',
       type: 'boolean',

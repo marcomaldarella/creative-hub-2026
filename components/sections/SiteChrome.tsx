@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Footer, Nav } from '@/components/ui'
+import { Footer, Nav, type FooterLogoArea } from '@/components/ui'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 import { localeHref, type Locale } from '@/lib/i18n/config'
 import { getSiteSettings } from '@/lib/sanity/queries'
@@ -80,6 +80,23 @@ function floodOf(path: string): string | undefined {
     (b) => path === b || path.startsWith(`${b}/`)
   )
   return base ? FLOOD_SECTIONS[base] : undefined
+}
+
+/* targa del footer: le tre aree hanno il loro logo dedicato a colori
+   (PDF "Logo creative hub def", dic 2026), le altre pagine la targa
+   generale in monocromia */
+const FOOTER_AREE: Record<string, FooterLogoArea> = {
+  '/academy': 'academy',
+  '/studios': 'studio',
+  '/coworking': 'cowork',
+  '/prenota/ufficio': 'cowork',
+}
+
+function areaOf(path: string): FooterLogoArea | undefined {
+  const base = Object.keys(FOOTER_AREE).find(
+    (b) => path === b || path.startsWith(`${b}/`)
+  )
+  return base ? FOOTER_AREE[base] : undefined
 }
 
 /**
@@ -343,6 +360,8 @@ export async function SiteChrome({
 
   const footer = (
     <Footer
+      /* ogni area si chiude con la sua targa a colori */
+      logoArea={areaOf(path)}
       contact={{
         address: indirizzo,
         phone: settings?.phone,

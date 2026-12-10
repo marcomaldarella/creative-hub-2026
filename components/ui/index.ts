@@ -11,6 +11,8 @@ export type { LogoMarkProps } from './LogoMark';
 
 export { Footer } from './Footer';
 export type { FooterProps, FooterGroup, FooterLink } from './Footer';
+export { FooterLogo } from './FooterLogo';
+export type { FooterLogoProps, FooterLogoArea } from './FooterLogo';
 
 export { Button } from './Button';
 export type { ButtonProps } from './Button';

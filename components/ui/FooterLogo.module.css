@@ -1,14 +1,22 @@
 .logo {
   display: block;
-  /* 25/11: il viewBox ora è tagliato sulle lettere (prima includeva
-     l'aria della targa): 25.5px rende il lettering alla stessa misura
-     ottica dei vecchi 40px */
-  height: 25.5px;
-  width: auto;
+  /* la targa è quadrata: pesa come il blocco dei contatti sotto */
+  height: 72px;
+  width: 72px;
 }
 
-/* lettere nel colore di sezione (--giant dal wrapper del footer sulle
-   pagine flood, altrove l'azzurro brand) */
-.glyph {
-  fill: var(--giant, var(--azzurro));
+/* targa generale (niente area dedicata): maschera monocroma nel colore
+   di sezione — --giant dal wrapper del footer, bianco in home, azzurro
+   brand altrove. Le lettere sono buchi: si vede il nero del footer */
+.mono {
+  background: var(--giant, var(--azzurro));
+  -webkit-mask: url('/img/logo/plate-hub.svg') center / contain no-repeat;
+  mask: url('/img/logo/plate-hub.svg') center / contain no-repeat;
+}
+
+@media (max-width: 760px) {
+  .logo {
+    height: 64px;
+    width: 64px;
+  }
 }

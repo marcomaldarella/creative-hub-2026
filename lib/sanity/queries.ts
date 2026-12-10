@@ -22,6 +22,7 @@ const courseFields = groq`
   _id, _type, title, slug, summary, body, coverImage, gallery,
   duration, durationShort, startDate, applicationDeadline,
   level, mode, language, shopUrl, featured, types,
+  syllabus{ asset->{ url, originalFilename } },
   editionStatus, order,
   skillsLede, skills, structureIntro, structure, admissionsKeys, admissions,
   enrollment, selectionLede, selection, networkLede, network, faq,

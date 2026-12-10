@@ -1,17 +1,19 @@
 .logo {
   display: block;
-  /* solo il lettering "Creativehub" (niente Bologna/riga): l'altezza
-     insegue l'ascendente del testo 15px delle voci menu a destra */
-  height: 11.5px;
-  aspect-ratio: 1684.556 / 239.181;
+  /* lockup nuovo (dic 2026): "the creative hub" + striscia Bologna, senza
+     cornice e senza le tre righe academy/rec.studio/co-work (quelle
+     vivono sulle targhe d'area nei footer). Maschera: le lettere di
+     BOLOGNA sono buchi, così la barra ci si vede attraverso */
+  height: 34px;
+  aspect-ratio: 298.09 / 140.129;
   background: currentColor;
-  -webkit-mask: url('/img/logo-wordmark.svg') center / contain no-repeat;
-  mask: url('/img/logo-wordmark.svg') center / contain no-repeat;
+  -webkit-mask: url('/img/logo/lockup.svg') center / contain no-repeat;
+  mask: url('/img/logo/lockup.svg') center / contain no-repeat;
 }
 
-/* barra mobile più leggera, come il vecchio wordmark */
+/* barra mobile più leggera */
 @media (max-width: 760px) {
   .logo {
-    height: 10.5px;
+    height: 30px;
   }
 }
