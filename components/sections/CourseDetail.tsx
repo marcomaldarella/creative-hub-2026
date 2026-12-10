@@ -58,21 +58,32 @@ export async function courseDetailMetadata(
   basePath: string,
 ): Promise<Metadata> {
   const course = await getCourseBySlug(slug)
-  /* lezioni su misura: title e description sono prescritti dai mockup
-     (cluster Search Console), non derivati dal titolo del corso */
-  const seo = course?.types?.includes('custom') ? lessonSeo(locale, slug) : null
-  if (seo) {
-    return {
-      title: seo.title,
-      description: seo.description,
-      alternates: pageAlternates(locale, `${basePath}/${slug}`),
-    }
-  }
   const title = l(course?.title, locale)
-  const description = l(course?.summary, locale)
-  return title
-    ? { title, description, alternates: pageAlternates(locale, `${basePath}/${slug}`) }
-    : {}
+  if (!title) return {}
+  /* lezioni su misura: title e description sono prescritti dai mockup
+     (cluster Search Console), non derivati dal titolo del corso — ma il
+     campo Sanity, se compilato, viene prima di tutto */
+  const seo = course?.types?.includes('custom') ? lessonSeo(locale, slug) : null
+  /* Title SEO compilato = title della pagina per intero, senza il
+     "— creativehub" del template (specifiche SEO 10/12): il marchio sta
+     già dentro il testo scritto, ripeterlo fa un doppio marchio */
+  const seoTitle = l(course?.seoTitle, locale) ?? seo?.title
+  const description =
+    l(course?.metaDescription, locale) ??
+    seo?.description ??
+    l(course?.summary, locale)
+  const og = imgUrl(course?.coverImage, 1200, 630)
+  return {
+    title: seoTitle ? { absolute: seoTitle } : title,
+    description,
+    alternates: pageAlternates(locale, `${basePath}/${slug}`),
+    openGraph: {
+      title: seoTitle ?? title,
+      description,
+      type: 'website',
+      ...(og ? { images: [{ url: og, width: 1200, height: 630 }] } : {}),
+    },
+  }
 }
 
 export async function CourseDetail({
@@ -145,12 +156,24 @@ export async function CourseDetail({
     return out.length ? out : undefined
   }
 
+  /* occhiello: dice che TIPO di corso è, non la categoria musicale
+     (specifiche SEO 10/12 — prima diceva "Academy · Suono"). Il campo
+     Sanity, se compilato, vince su tutto */
+  const occhiello =
+    l(course.eyebrow, locale) ??
+    (finanziato
+      ? t.common.eyebrowFunded
+      : course.types?.includes('magistrale')
+        ? t.common.eyebrowMaster
+        : universitario
+          ? t.common.eyebrowUni
+          : `Academy · ${l(course.category?.title, locale) ?? t.academy.kicker}`)
+
   const html = buildCourseHtml({
-    eyebrow: finanziato
-      ? t.avvisami.courseEyebrow
-      : `Academy · ${l(course.category?.title, locale) ?? t.academy.kicker}`,
+    eyebrow: occhiello,
     title,
-    sub: l(course.summary, locale) ?? '',
+    h1Sub: l(course.h1Sub, locale) ?? undefined,
+    sub: l(course.subtitle, locale) ?? l(course.summary, locale) ?? '',
     courseLine: [title, l(course.level, locale)].filter(Boolean).join(' — '),
     meta: [
       /* il dato che apre la testata del mockup finanziati: il corso è

@@ -102,7 +102,7 @@
     "viewAll": "view all",
     "all": "All",
     "bookOn": "book on the shop",
-    "downloadPlan": "download the study plan",
+    "downloadPlan": "Download the course sheet",
     "backTo": "Back to",
     "teachers": "teachers",
     "courses": "courses",
@@ -114,7 +114,11 @@
     "language": "language",
     "mode": "mode",
     "category": "category",
-    "search": "search this section…"
+    "search": "search this section…",
+    "eyebrowUni": "Academy · University course",
+    "eyebrowMaster": "Academy · Master",
+    "eyebrowCustom": "Academy · Tailored lessons",
+    "eyebrowFunded": "Academy · Free advanced training"
   },
   "home": {
     "seoH1": "Creativehub — academy, recording studio and coworking in Bologna",
@@ -1241,8 +1245,8 @@
       "eyebrow": "university courses"
     },
     "formazioneFinanziata": {
-      "title": "Training funded by the Region.",
-      "lede": "Courses co-funded by the Emilia-Romagna Region: requirements, timing and how to apply.",
+      "title": "Free advanced training courses in Bologna.",
+      "lede": "Funded by the Emilia-Romagna Region and the European Social Fund: sound, music, data and 3D, taught by people working in the field.",
       "points": [
         "Free: funded by the Emilia-Romagna Region and ESF+",
         "From 2.5 months to 2 years: short specialisations and IFTS courses",
@@ -1255,7 +1259,9 @@
         "logosAlt": "Cohesion Italy 21-27 Emilia-Romagna · Co-funded by the European Union · Italian Republic · Emilia-Romagna Region",
         "text": "Courses co-financed by the European Social Fund Plus (ESF+) under the ESF+ 2021-2027 Regional Programme of the Emilia-Romagna Region. Implementing body: MPDA Aps, via del Tappezziere 4, Bologna."
       },
-      "eyebrow": "funded training"
+      "eyebrow": "funded training",
+      "metaTitle": "Free advanced training courses in Bologna | Creative Hub Academy",
+      "metaDesc": "Free advanced training courses in Bologna in sound, music, data and 3D, funded by the Emilia-Romagna Region and the ESF+."
     },
     "stagePlacement": {
       "title": "Internships and work in music.\nBoth during and after the course.",
@@ -1346,7 +1352,9 @@
           "text": "Before choosing a package, take a free trial lesson with your teacher. It helps understand where you start from, what you want to reach and whether the method works for you. On site in Bologna or online, from wherever you prefer."
         }
       ],
-      "eyebrow": "custom courses"
+      "eyebrow": "custom courses",
+      "metaTitle": "Music lessons in Bologna for adults and teenagers | Creative Hub",
+      "metaDesc": "Singing, guitar, bass, piano, drums, DJing and production: one-to-one lessons in Bologna, evenings too. First lesson free."
     },
     "openDay": {
       "title": "Come and see.\nBring your parents too.",
@@ -1777,8 +1785,8 @@
         "meta": [
           "3 years",
           "twenty places",
-          "October 2026",
-          "Bologna and online"
+          "February 2027",
+          "on site, in Bologna"
         ]
       },
       "music-technology": {
@@ -1790,8 +1798,8 @@
         "meta": [
           "3 years",
           "twenty places",
-          "October 2026",
-          "Bologna and online"
+          "October 2027",
+          "on site, in Bologna"
         ]
       },
       "popular-music-performance-songwriting": {
@@ -1803,8 +1811,8 @@
         "meta": [
           "3 years",
           "twenty places",
-          "October 2026",
-          "Bologna and online"
+          "February 2027",
+          "on site, in Bologna"
         ]
       },
       "creative-musicianship": {
@@ -1825,8 +1833,8 @@
         "meta": [
           "3 years",
           "twenty places",
-          "October 2026",
-          "Bologna and online"
+          "October 2027",
+          "on site, in Bologna"
         ]
       },
       "film-production": {
@@ -1838,8 +1846,8 @@
         "meta": [
           "3 years",
           "twenty places",
-          "October 2026",
-          "Bologna and online"
+          "October 2027",
+          "on site, in Bologna"
         ]
       },
       "music-business": {
@@ -1851,8 +1859,8 @@
         "meta": [
           "3 years",
           "twenty places",
-          "October 2026",
-          "Bologna and online"
+          "October 2027",
+          "on site, in Bologna"
         ]
       },
       "professional-production-sound-design": {
@@ -1863,8 +1871,8 @@
         "desc": "Advanced production and sound design: from the artistic project to the master, with the studio's equipment.",
         "meta": [
           "2 years",
-          "October 2026",
-          "Bologna and online"
+          "October 2027",
+          "on site, in Bologna"
         ]
       },
       "professional-arrangement-composition": {
@@ -1875,8 +1883,8 @@
         "desc": "Arrangement and composition at a professional level, for records, stage and screen.",
         "meta": [
           "2 years",
-          "October 2026",
-          "Bologna and online"
+          "October 2027",
+          "on site, in Bologna"
         ]
       },
       "musical-direction-planning-leadership": {
@@ -1887,8 +1895,8 @@
         "desc": "From performer to director: leading an ensemble, planning a production, running a team.",
         "meta": [
           "2 years",
-          "October 2026",
-          "Bologna and online"
+          "October 2027",
+          "on site, in Bologna"
         ]
       }
     },
@@ -3894,8 +3902,8 @@
     "sendRequest": "Send the request"
   },
   "finanziata": {
-    "title": "Free advanced training courses.",
-    "lede": "Professional training for the cultural and creative industries: sound, music, data and 3D. Industry teachers, a few weeks or a few months, zero cost for you.",
+    "title": "Free advanced training courses in Bologna.",
+    "lede": "Funded by the Emilia-Romagna Region and the European Social Fund: sound, music, data and 3D, taught by people working in the field.",
     "heroCta": "Tell me about the next call",
     "band": {
       "text": "There are no open enrolments today. Music Data Analyst & Strategist is running: leave your contact details for the next edition.",
@@ -3984,8 +3992,8 @@
       }
     ],
     "seo": {
-      "title": "Free courses funded by the Emilia-Romagna Region | Creative Hub Academy",
-      "description": "Free professional courses in Bologna in sound, music, data and 3D, funded by the Emilia-Romagna Region and ESF+."
+      "title": "Free advanced training courses in Bologna | Creative Hub Academy",
+      "description": "Free advanced training courses in Bologna in sound, music, data and 3D, funded by the Emilia-Romagna Region and the ESF+."
     },
     "scheda": {
       "heroCta": "Tell me about the next edition",

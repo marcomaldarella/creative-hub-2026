@@ -36,7 +36,9 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {}
   const t = getDictionary(locale)
   return {
-    title: t.finanziata.seo.title,
+    /* il title scritto per la ricerca ha già il marchio in fondo: il
+       suffisso del template lo raddoppierebbe */
+    title: { absolute: t.finanziata.seo.title },
     description: t.finanziata.seo.description,
     alternates: pageAlternates(locale, PATH),
   }

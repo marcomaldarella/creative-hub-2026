@@ -71,7 +71,12 @@ export const css = `
   .eyebrow{font-size:13px;font-weight:600;margin-bottom:18px;font-family:var(--font-body),system-ui,sans-serif;
     color:color-mix(in srgb,var(--ink) 68%,transparent);}
   h1.hero-h1{font-size:clamp(34px,4vw,54px);line-height:.96;font-weight:700;margin:0 0 22px;letter-spacing:-.02em;}
-  .hero-sub{font-size:19px;font-weight:500;line-height:1.26;margin:0 0 40px;max-width:420px;}
+  /* riga per la ricerca DENTRO l'h1 (specifiche SEO 10/12): un terzo
+     scarso del nome e peso medio, così Google legge le due righe come
+     un titolo solo ma in pagina il nome resta il protagonista */
+  .h1-sub{display:block;font-size:.34em;line-height:1.12;font-weight:600;
+    letter-spacing:-.01em;margin-top:.42em;max-width:16em;}
+  .hero-sub{font-size:19px;font-weight:500;line-height:1.26;margin:0 0 28px;max-width:420px;}
   /* info corso: TABELLA a 2 colonne (reference v4) — riga sopra, riga
      sotto ogni cella e divisore verticale al centro; le celle della
      stessa riga condividono l'altezza, quindi i fili sono continui */
@@ -936,6 +941,11 @@ export const html = `
     <div class="eyebrow" contenteditable="true">Academy · Bachelor of Arts</div>
     <h1 class="hero-h1" contenteditable="true">Corso universitario di produzione musicale a Bologna.</h1>
     <p class="hero-sub" contenteditable="true">Diventa produttore musicale con il Bachelor of Arts in Urban Music Production.</p>
+
+    <div class="hero-cta">
+      <button class="pill pill-ink" data-contact data-origine="hero" data-intento="info"><span contenteditable="true">Contattaci</span></button>
+      <button class="pill pill-outline pill-reveal"><span contenteditable="true">Scarica scheda corso</span><svg class="dl" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6"/></svg></button>
+    </div>
   </div>
 
   <div class="hero-info">
@@ -971,11 +981,7 @@ export const html = `
         <div class="sub" contenteditable="true">Borse di studio disponibili</div>
       </div>
     </div>
-
-    <div class="hero-cta">
-      <button class="pill pill-ink" data-contact data-origine="hero" data-intento="info"><span contenteditable="true">Contattaci</span></button>
-      <button class="pill pill-outline pill-reveal"><span contenteditable="true">Scarica il piano di studi</span><svg class="dl" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6"/></svg></button>
-    </div>
+    <!--/meta-->
   </div>
   <div class="hero-right"><video data-src-wide="/video/creative-hub-8s-02-1920x1080.mp4" data-src-portrait="/video/creative-hub-8s-02-1080x1920.mp4" poster="/mockup-corso/img/akai.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
 </div>
@@ -1257,7 +1263,7 @@ export const html = `
   <ol class="steps" aria-label="come si entra">
     <li><span class="n">01</span><h3 contenteditable="true">Candidati online</h3><p contenteditable="true">Compili il modulo con i tuoi dati. Ti ricontattiamo per fissare il colloquio.</p></li>
     <li><span class="n">02</span><h3 contenteditable="true">Colloquio individuale</h3><p contenteditable="true">Parliamo di te, di cosa ascolti e di cosa vuoi produrre. Puoi venire anche con i tuoi genitori.</p></li>
-    <li><span class="n">03</span><h3 contenteditable="true">Conferma il posto</h3><p contenteditable="true">Ti iscrivi e inizi a ottobre 2026 in via del Tappezziere, a Bologna.</p></li>
+    <li><span class="n">03</span><h3 contenteditable="true">Conferma il posto</h3><p contenteditable="true">Ti iscrivi e inizi in via del Tappezziere, a Bologna.</p></li>
   </ol>
   <div class="fees-row">
     <div class="fees-head">
@@ -1462,6 +1468,8 @@ export const html = `
 export type CourseHtmlData = {
   eyebrow: string;
   title: string;
+  /** seconda riga dentro l'h1, scritta per la ricerca */
+  h1Sub?: string;
   sub: string;
   /* riga della subnav sticky: "Titolo — Livello" */
   courseLine: string;
@@ -1617,9 +1625,13 @@ export function buildCourseHtml(d: CourseHtmlData): string {
   let h = html;
 
   h = h.replace('Academy · Bachelor of Arts', e(d.eyebrow));
+  /* il nome del corso resta il titolo grande; la riga per la ricerca va
+     DENTRO lo stesso h1, non in un tag separato sotto */
   h = h.replace(
     'Corso universitario di produzione musicale a Bologna.',
-    e(d.title),
+    d.h1Sub
+      ? `${e(d.title)}<span class="h1-sub">${e(d.h1Sub)}</span>`
+      : e(d.title),
   );
   h = h.replace(
     'Diventa produttore musicale con il Bachelor of Arts in Urban Music Production.',
@@ -1637,8 +1649,8 @@ export function buildCourseHtml(d: CourseHtmlData): string {
     )
     .join('\n      ');
   h = h.replace(
-    /<div class="meta-grid">[\s\S]*?<div class="hero-cta">/,
-    `<div class="meta-grid">\n      ${metaHtml}\n    </div>\n\n    <div class="hero-cta">`,
+    /<div class="meta-grid">[\s\S]*?<!--\/meta-->/,
+    `<div class="meta-grid">\n      ${metaHtml}\n    </div>\n    <!--/meta-->`,
   );
 
   /* sulle schede a bando il bottone della hero non apre la modale

@@ -40,8 +40,12 @@ export async function generateMetadata({
     }
     return {
       /* l'h1 può andare a capo (il \n spezza il titolo in pagina): nel
-         <title> il ritorno a capo non ci va mai */
-      title: copy.metaTitle ?? copy.title.replace(/\s*\n\s*/g, ' '),
+         <title> il ritorno a capo non ci va mai. Il title scritto per la
+         ricerca vale per intero: il marchio ce l'ha già dentro, il
+         suffisso del template lo raddoppierebbe */
+      title: copy.metaTitle
+        ? { absolute: copy.metaTitle }
+        : copy.title.replace(/\s*\n\s*/g, ' '),
       description: copy.metaDesc ?? copy.lede,
       alternates: pageAlternates(locale, `/academy/${slug}`),
     }

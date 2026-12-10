@@ -21,7 +21,7 @@
     "pagesNext": "pagine successive",
     "sub": {
       "academy": {
-        "desc": "Corsi di laurea, master e alta formazione in musica, sound, multimedia e visual. E corsi custom — per strumento, per codice, per skill — su tempi tuoi.",
+        "desc": "Corsi universitari, master e alta formazione in musica, sound, multimedia e visual. E corsi custom — per strumento, per codice, per skill — su tempi tuoi.",
         "items": [
           "Corsi universitari",
           "Corsi su misura",
@@ -102,7 +102,7 @@
     "viewAll": "vedi tutti",
     "all": "Tutti",
     "bookOn": "prenota sullo shop",
-    "downloadPlan": "scarica il piano di studi",
+    "downloadPlan": "Scarica scheda corso",
     "backTo": "Torna a",
     "teachers": "docenti",
     "courses": "corsi",
@@ -114,7 +114,11 @@
     "language": "lingua",
     "mode": "modalità",
     "category": "categoria",
-    "search": "cerca nella sezione…"
+    "search": "cerca nella sezione…",
+    "eyebrowUni": "Academy · Corso universitario",
+    "eyebrowMaster": "Academy · Master",
+    "eyebrowCustom": "Academy · Lezioni su misura",
+    "eyebrowFunded": "Academy · Alta formazione gratuita"
   },
   "home": {
     "seoH1": "Creativehub — academy, studio di registrazione e coworking a Bologna",
@@ -1242,8 +1246,8 @@
       "eyebrow": "corsi universitari"
     },
     "formazioneFinanziata": {
-      "title": "Corsi gratuiti finanziati dalla Regione Emilia-Romagna.",
-      "lede": "Formazione professionale per le industrie culturali e creative: suono, musica, dati e 3D. Docenti del settore, poche settimane o pochi mesi, zero costi per te.",
+      "title": "Corsi di alta formazione gratuiti a Bologna.",
+      "lede": "Finanziati dalla Regione Emilia-Romagna e dal Fondo sociale europeo: suono, musica, dati e 3D, con docenti del settore.",
       "points": [
         "Gratuiti: finanziati da Regione Emilia-Romagna e FSE+",
         "Da 2,5 mesi a 2 anni: specializzazioni brevi e corsi IFTS",
@@ -1256,7 +1260,9 @@
         "logosAlt": "Coesione Italia 21-27 Emilia-Romagna · Cofinanziato dall'Unione europea · Repubblica Italiana · Regione Emilia-Romagna",
         "text": "Corsi cofinanziati dal Fondo sociale europeo Plus (FSE+) nell'ambito del Programma Regionale FSE+ 2021-2027 della Regione Emilia-Romagna. Ente attuatore: MPDA Aps, via del Tappezziere 4, Bologna."
       },
-      "eyebrow": "formazione finanziata"
+      "eyebrow": "formazione finanziata",
+      "metaTitle": "Corsi di alta formazione gratuiti a Bologna | Creative Hub Academy",
+      "metaDesc": "Corsi di alta formazione gratuiti a Bologna in suono, musica, dati e 3D, finanziati dalla Regione Emilia-Romagna e dal FSE+."
     },
     "stagePlacement": {
       "title": "Stage e lavoro nella musica.\nSia durante che dopo il corso.",
@@ -1347,7 +1353,9 @@
           "text": "Prima di scegliere un pacchetto, fai una lezione di prova gratuita con il tuo insegnante. Serve a capire da dove parti, cosa vuoi raggiungere e se il metodo fa per te. Puoi farla in sede a Bologna oppure online, da dove preferisci."
         }
       ],
-      "eyebrow": "corsi custom"
+      "eyebrow": "corsi custom",
+      "metaTitle": "Lezioni di musica a Bologna per adulti e ragazzi | Creative Hub",
+      "metaDesc": "Canto, chitarra, basso, pianoforte, batteria, DJ e produzione: lezioni individuali a Bologna, anche serali. Prima lezione gratuita."
     },
     "openDay": {
       "title": "Open day a Bologna.\nVieni a vedere, anche con i tuoi.",
@@ -1778,8 +1786,8 @@
         "meta": [
           "3 anni",
           "venti posti",
-          "ottobre 2026",
-          "Bologna e online"
+          "febbraio 2027",
+          "in sede, a Bologna"
         ]
       },
       "music-technology": {
@@ -1787,12 +1795,12 @@
         "area": "suono",
         "areaLabel": "tecnico del suono",
         "tag": "bachelor",
-        "desc": "Corso universitario per tecnico del suono. Registrazione, mix e produzione a livello professionale.",
+        "desc": "Corso universitario per tecnico del suono. Strumenti audio e metodi di produzione per registrare e mixare con standard professionali.",
         "meta": [
           "3 anni",
           "venti posti",
-          "ottobre 2026",
-          "Bologna e online"
+          "ottobre 2027",
+          "in sede, a Bologna"
         ]
       },
       "popular-music-performance-songwriting": {
@@ -1800,12 +1808,12 @@
         "area": "musica",
         "areaLabel": "performance e scrittura",
         "tag": "bachelor",
-        "desc": "Performance e scrittura di canzoni: dal palco alla stesura del brano, con produzioni reali e docenti che lavorano nell'industria.",
+        "desc": "Corso universitario di performance e songwriting. Esibizione dal vivo e scrittura di brani, con produzioni reali.",
         "meta": [
           "3 anni",
           "venti posti",
-          "ottobre 2026",
-          "Bologna e online"
+          "febbraio 2027",
+          "in sede, a Bologna"
         ]
       },
       "creative-musicianship": {
@@ -1813,7 +1821,7 @@
         "area": "musica",
         "areaLabel": "canto e strumento",
         "tag": "bachelor",
-        "desc": "Corso universitario di canto e strumento, con lezioni individuali settimanali e musica d'insieme. Scegli da dove partire:",
+        "desc": "Corso universitario di canto e strumento. Voce e quasi tutti gli strumenti, con una lezione individuale a settimana e pratica di gruppo.",
         "instruments": [
           "canto",
           "chitarra",
@@ -1826,8 +1834,8 @@
         "meta": [
           "3 anni",
           "venti posti",
-          "ottobre 2026",
-          "Bologna e online"
+          "ottobre 2027",
+          "in sede, a Bologna"
         ]
       },
       "film-production": {
@@ -1835,12 +1843,12 @@
         "area": "visual",
         "areaLabel": "cine audiovisivo",
         "tag": "bachelor",
-        "desc": "Corso universitario di produzione cinematografica e videomaking. Regia, ripresa, montaggio e post-produzione.",
+        "desc": "Corso universitario di cinema. Regia, riprese, montaggio e post-produzione, dalla sceneggiatura al film finito.",
         "meta": [
           "3 anni",
           "venti posti",
-          "ottobre 2026",
-          "Bologna e online"
+          "ottobre 2027",
+          "in sede, a Bologna"
         ]
       },
       "music-business": {
@@ -1848,12 +1856,12 @@
         "area": "business",
         "areaLabel": "industria musicale",
         "tag": "bachelor",
-        "desc": "Il mestiere dietro la musica: management, editoria, distribuzione, live e diritti.",
+        "desc": "Corso universitario di business musicale. Gestione artisti, edizioni, distribuzione, concerti e tutela dei diritti.",
         "meta": [
           "3 anni",
           "venti posti",
-          "ottobre 2026",
-          "Bologna e online"
+          "ottobre 2027",
+          "in sede, a Bologna"
         ]
       },
       "professional-production-sound-design": {
@@ -1861,11 +1869,11 @@
         "area": "suono",
         "areaLabel": "produzione",
         "tag": "master degree",
-        "desc": "Produzione e sound design avanzati: dal progetto artistico al master, con la strumentazione dello studio.",
+        "desc": "Master in produzione musicale e sound design. Produzione avanzata e progettazione sonora, dalla fase artistica al master.",
         "meta": [
           "2 anni",
-          "ottobre 2026",
-          "Bologna e online"
+          "ottobre 2027",
+          "in sede, a Bologna"
         ]
       },
       "professional-arrangement-composition": {
@@ -1873,11 +1881,11 @@
         "area": "musica",
         "areaLabel": "composizione",
         "tag": "master degree",
-        "desc": "Arrangiamento e composizione a livello professionale, per disco, scena e immagine.",
+        "desc": "Master in arrangiamento e composizione. Scrittura per dischi, spettacoli e produzioni audiovisive.",
         "meta": [
           "2 anni",
-          "ottobre 2026",
-          "Bologna e online"
+          "ottobre 2027",
+          "in sede, a Bologna"
         ]
       },
       "musical-direction-planning-leadership": {
@@ -1885,11 +1893,11 @@
         "area": "musica",
         "areaLabel": "direzione",
         "tag": "master degree",
-        "desc": "Da esecutore a direzione: guidare una formazione, progettare una produzione, condurre un team.",
+        "desc": "Master in direzione musicale. Da esecutore a guida di un ensemble, con la progettazione di produzioni e la gestione di un team.",
         "meta": [
           "2 anni",
-          "ottobre 2026",
-          "Bologna e online"
+          "ottobre 2027",
+          "in sede, a Bologna"
         ]
       }
     },
@@ -3920,8 +3928,8 @@
     "sendRequest": "Invia la richiesta"
   },
   "finanziata": {
-    "title": "Corsi gratuiti di alta formazione.",
-    "lede": "Formazione professionale per le industrie culturali e creative: suono, musica, dati e 3D. Docenti del settore, poche settimane o pochi mesi, zero costi per te.",
+    "title": "Corsi di alta formazione gratuiti a Bologna.",
+    "lede": "Finanziati dalla Regione Emilia-Romagna e dal Fondo sociale europeo: suono, musica, dati e 3D, con docenti del settore.",
     "heroCta": "Avvisami al prossimo bando",
     "band": {
       "text": "Oggi non ci sono iscrizioni aperte. Music Data Analyst & Strategist è in svolgimento: lascia il contatto per la prossima edizione.",
@@ -4010,8 +4018,8 @@
       }
     ],
     "seo": {
-      "title": "Corsi gratuiti finanziati Regione Emilia-Romagna | Creative Hub Academy",
-      "description": "Corsi professionali gratuiti a Bologna in suono, musica, dati e 3D, finanziati da Regione Emilia-Romagna e FSE+."
+      "title": "Corsi di alta formazione gratuiti a Bologna | Creative Hub Academy",
+      "description": "Corsi di alta formazione gratuiti a Bologna in suono, musica, dati e 3D, finanziati dalla Regione Emilia-Romagna e dal FSE+."
     },
     "scheda": {
       "heroCta": "Avvisami alla prossima edizione",

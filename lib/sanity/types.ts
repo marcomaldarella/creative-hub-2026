@@ -155,6 +155,14 @@ export interface Course {
   shopUrl?: string
   /** piano di studi scaricabile: il PDF della testata (corsi universitari) */
   syllabus?: { asset?: { url?: string; originalFilename?: string } }
+  /* testi scritti per la ricerca (PDF "Testi SEO pagine corso") */
+  seoTitle?: LocaleString
+  metaDescription?: LocaleText
+  eyebrow?: LocaleString
+  /** seconda riga dentro l'H1, sotto il nome del corso */
+  h1Sub?: LocaleString
+  /** paragrafo della testata; senza, vale il sommario */
+  subtitle?: LocaleText
   featured?: boolean
   types?: string[]
   skillsLede?: LocaleText

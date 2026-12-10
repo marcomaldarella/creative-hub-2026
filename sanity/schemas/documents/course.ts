@@ -25,6 +25,13 @@ export const course = defineType({
         'Contenuti delle sezioni della pagina corso (competenze, struttura, ammissioni, FAQ). Le sezioni lasciate vuote mostrano la copy di default.',
       options: { collapsible: true, collapsed: true },
     },
+    {
+      name: 'seo',
+      title: 'Testi per la ricerca',
+      description:
+        'Title, descrizione e occhiello scritti per Google (documento "Testi SEO pagine corso"). Lasciati vuoti, la pagina se li costruisce da sola dal titolo del corso.',
+      options: { collapsible: true, collapsed: true },
+    },
   ],
   fields: [
     defineField({
@@ -73,7 +80,52 @@ export const course = defineType({
     defineField({
       name: 'summary',
       title: 'Sommario',
+      description:
+        'La descrizione nelle griglie corsi. Comincia dalla parola chiave, es. "Corso universitario di produzione musicale. Beatmaking, sound design e mix…".',
       type: 'localeText',
+    }),
+    /* ————— testi scritti per la ricerca (PDF "Testi SEO pagine corso",
+       10/12/2026). Tutti facoltativi: senza, la pagina usa i fallback
+       di prima (titolo del corso, sommario, categoria) ————— */
+    defineField({
+      name: 'seoTitle',
+      title: 'Title SEO',
+      type: 'localeString',
+      description:
+        'Il <title> della pagina. Se compilato sostituisce per intero quello automatico: niente "— creativehub" aggiunto in fondo. Es. "Corso universitario di produzione musicale a Bologna | Urban Music Production".',
+      fieldset: 'seo',
+    }),
+    defineField({
+      name: 'metaDescription',
+      title: 'Meta description',
+      type: 'localeText',
+      description: 'Massimo 155 caratteri, mai uguale fra due pagine.',
+      validation: (rule) => rule.max(300),
+      fieldset: 'seo',
+    }),
+    defineField({
+      name: 'eyebrow',
+      title: 'Occhiello',
+      type: 'localeString',
+      description:
+        '"Academy · " seguito dal tipo di corso: Corso universitario, Master, Lezioni su misura, Alta formazione gratuita. Vuoto = calcolato dal tipo di corso.',
+      fieldset: 'seo',
+    }),
+    defineField({
+      name: 'h1Sub',
+      title: "Riga SEO dell'H1",
+      type: 'localeString',
+      description:
+        'Seconda riga dentro il titolo grande, sotto il nome del corso: "Corso universitario di produzione musicale a Bologna". Solo se compilata.',
+      fieldset: 'seo',
+    }),
+    defineField({
+      name: 'subtitle',
+      title: 'Sottotitolo',
+      type: 'localeText',
+      description:
+        "Il paragrafo sotto il titolo, in testata. Vuoto = si usa il sommario.",
+      fieldset: 'seo',
     }),
     defineField({
       name: 'body',
