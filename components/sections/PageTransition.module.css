@@ -38,7 +38,7 @@
 
 .logoSvg {
   display: block;
-  width: clamp(210px, 24vw, 320px);
+  width: clamp(178px, 20vw, 272px);
   height: auto;
   /* il viewBox fa da maschera alle lettere che salgono: niente deve
      uscire dal quadro */

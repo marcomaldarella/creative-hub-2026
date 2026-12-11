@@ -31,6 +31,14 @@ const reduced = () => {
 
 /* sezione = primo segmento del path, locale escluso: /academy/corsi e
    /en/academy sono entrambi "academy", la home è '' */
+/* le tre unità che hanno una targa dedicata nel manuale del marchio:
+   la tendina ci arriva già colorata, con la sua voce in testata */
+const AREE: Record<string, { key: string; colore: string }> = {
+  academy: { key: 'academy', colore: '#31A7FF' },
+  studios: { key: 'studio', colore: '#FF6800' },
+  coworking: { key: 'cowork', colore: '#D5FF00' },
+}
+
 const sectionOf = (url?: string | null) => {
   if (!url) return null
   let path = url
@@ -65,6 +73,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         glifi: [] as SVGPathElement[],
         cornice: null as SVGPathElement | null,
         voci: [] as SVGGElement[],
+        aree: [] as SVGGElement[],
       }
     const q = (sel: string) => Array.from(veil.querySelectorAll<HTMLElement>(sel))
     return {
@@ -73,6 +82,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       glifi: Array.from(veil.querySelectorAll<SVGPathElement>('[data-logo-path]')),
       cornice: veil.querySelector<SVGPathElement>('[data-logo-frame]'),
       voci: Array.from(veil.querySelectorAll<SVGGElement>('[data-logo-voce]')),
+      aree: Array.from(veil.querySelectorAll<SVGGElement>('[data-logo-area]')),
     }
   }
 
@@ -100,7 +110,24 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
           return () => tl.kill()
         }
         setActive(true)
-        const { stripes, logo, glifi, cornice, voci } = parts()
+        const { stripes, logo, glifi, cornice, voci, aree } = parts()
+        /* dove stiamo andando: se è una delle tre unità, il marchio si
+           tinge del colore dell'area — sempre a contorno, mai pieno —
+           e in testata va la voce singola al posto delle tre righe */
+        const area = b ? AREE[b] : undefined
+        const testata = area
+          ? aree.filter((g) => g.dataset.logoArea === area.key)
+          : voci
+        gsap.set([...voci, ...aree], { display: 'none' })
+        gsap.set(testata, { display: '' })
+        /* la variabile va TOLTA sul marchio generale, non svuotata:
+           gsap.set con '' la lascerebbe sporca del colore del viaggio
+           prima (cornice azzurra andando su Contattaci dopo Academy) */
+        if (logo) {
+          if (area) logo.style.setProperty('--targa', area.colore)
+          else logo.style.removeProperty('--targa')
+        }
+        gsap.set(logo, { color: area?.colore ?? '#fafafa' })
         const tl = gsap.timeline({ onComplete: next })
         /* y: 0 obbligatorio — il translateY(100%) del CSS arriva a GSAP
            già risolto in pixel (900px) e verrebbe tenuto come offset fisso
@@ -128,20 +155,32 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
             { y: 0, duration: 0.32, ease: 'power3.out', stagger: 0.016 },
             '<'
           )
-          /* 2 — la cornice si disegna tutt'intorno. pathLength="1" sul
-             path: il tratto va da 1 a 0 senza misurare il perimetro */
+          /* 2 — la cornice si disegna tutt'intorno mentre si allarga di
+             un filo sul nome. pathLength="1" sul path: il tratto va da
+             1 a 0 senza doverne misurare il perimetro */
           if (cornice) {
             tl.fromTo(
               cornice,
-              { strokeDasharray: 1, strokeDashoffset: 1 },
-              { strokeDashoffset: 0, duration: 0.36, ease: 'power2.inOut' },
+              {
+                strokeDasharray: 1,
+                strokeDashoffset: 1,
+                scale: 0.94,
+                transformOrigin: '50% 50%',
+              },
+              {
+                strokeDashoffset: 0,
+                scale: 1,
+                duration: 0.38,
+                ease: 'power2.inOut',
+              },
               '-=0.08'
             )
           }
-          /* 3 — academy, rec.studio, co-work: una riga dopo l'altra */
-          if (voci.length) {
+          /* 3 — la testata: le tre righe del marchio generale una dopo
+             l'altra, o la voce sola dell'area */
+          if (testata.length) {
             tl.fromTo(
-              voci,
+              testata,
               { yPercent: 60, autoAlpha: 0 },
               {
                 yPercent: 0,

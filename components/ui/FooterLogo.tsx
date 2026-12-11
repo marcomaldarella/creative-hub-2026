@@ -10,17 +10,18 @@ export type FooterLogoProps = {
 };
 
 const AREE: Record<FooterLogoArea, { file: string; alt: string }> = {
-  academy: { file: 'plate-academy', alt: 'The Creative Hub Bologna · Academy' },
-  studio: { file: 'plate-studio', alt: 'The Creative Hub Bologna · Rec.Studio' },
-  cowork: { file: 'plate-cowork', alt: 'The Creative Hub Bologna · Co-work' },
+  academy: { file: 'outline-academy', alt: 'The Creative Hub Bologna · Academy' },
+  studio: { file: 'outline-studio', alt: 'The Creative Hub Bologna · Rec.Studio' },
+  cowork: { file: 'outline-cowork', alt: 'The Creative Hub Bologna · Co-work' },
 };
 
 /**
  * Targa del footer. Nelle tre sezioni con un'area dedicata (academy,
- * studi di registrazione, coworking) va il logo d'area A COLORI, uno per
- * footer; altrove resta la targa generale (academy/rec.studio/co-work su
- * tre righe) in monocromia, che prende il colore della sezione — --giant,
- * lo stesso del wordmark gigante, bianco in home, altrove azzurro brand.
+ * studi di registrazione, coworking) va il logo d'area nel suo colore
+ * ma SEMPRE a contorno — la targa piena del manuale non si usa mai sul
+ * sito (regola 11/12). Altrove resta la targa generale su tre righe in
+ * monocromia, che prende il colore della sezione — --giant, lo stesso
+ * del wordmark gigante, bianco in home, altrove azzurro brand.
  */
 export function FooterLogo({ className, area }: FooterLogoProps) {
   const cls = className ? `${styles.logo} ${className}` : styles.logo;
