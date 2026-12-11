@@ -82,7 +82,7 @@ export function TransitionLogo({ className }: { className?: string }) {
         data-logo-frame
         fill="none"
         stroke="var(--targa, currentColor)"
-        strokeWidth="2"
+        strokeWidth="2.8"
         pathLength="1"
         d="M 828.566 375.328 L 795.332 408.566 L 795.332 704.672 L 1091.445 704.672 L 1124.668 671.449 L 1124.668 638.359 L 1091.445 671.578 L 940.426 671.578 L 940.426 638.051 L 1091.445 638.051 L 1091.445 638.043 L 1124.668 604.832 L 1124.668 375.328 Z"
       />

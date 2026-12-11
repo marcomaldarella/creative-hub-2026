@@ -155,23 +155,26 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
             { y: 0, duration: 0.32, ease: 'power3.out', stagger: 0.016 },
             '<'
           )
-          /* 2 — la cornice si disegna tutt'intorno mentre si allarga di
-             un filo sul nome. pathLength="1" sul path: il tratto va da
-             1 a 0 senza doverne misurare il perimetro */
+          /* 2 — la cornice si disegna in DUE rami che partono insieme
+             dall'angolo in alto a sinistra (il punto di partenza del
+             path) e corrono lungo i due lati fino a incontrarsi
+             all'estremità opposta. Con pathLength="1" il pattern
+             dasharray "L gap L 1" interpolato da GSAP fa esattamente
+             questo senza misurare il perimetro: a metà strada i tratti
+             visibili sono [0, 0.25] e [0.75, 1]. */
           if (cornice) {
             tl.fromTo(
               cornice,
               {
-                strokeDasharray: 1,
-                strokeDashoffset: 1,
+                strokeDasharray: '0 1 0 1',
                 scale: 0.94,
                 transformOrigin: '50% 50%',
               },
               {
-                strokeDashoffset: 0,
+                strokeDasharray: '0.5 0 0.5 1',
                 scale: 1,
-                duration: 0.62,
-                ease: 'power2.inOut',
+                duration: 0.7,
+                ease: 'power1.inOut',
               },
               '-=0.08'
             )
