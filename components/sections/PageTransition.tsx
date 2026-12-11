@@ -15,9 +15,11 @@ import styles from './PageTransition.module.css'
  * Regola iOS: il velo fixed è display:none quando inattivo (un overlay
  * fixed lasciato nel layer tree ammazza lo scroll in Safari mobile).
  */
-/* il logotipo nuovo è un SVG inline con un path per glifo: i path
-   salgono dal basso e il viewBox dell'svg fa da maschera (quello che
-   sta sotto il bordo inferiore è clippato di suo) */
+/* Sulla tendina nera il marchio si monta in tre tempi (dic 2026): le
+   lettere di "the creative hub" salgono dal basso in stagger — il
+   viewBox dell'svg fa da maschera, sotto il bordo sono già clippate —
+   poi la cornice della targa si disegna tutt'intorno, infine salgono
+   academy, rec.studio e co-work, una riga dopo l'altra. */
 
 const reduced = () => {
   try {
@@ -61,14 +63,16 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         stripes: [] as HTMLElement[],
         logo: null as HTMLElement | null,
         glifi: [] as SVGPathElement[],
-        riga: null as SVGPathElement | null,
+        cornice: null as SVGPathElement | null,
+        voci: [] as SVGGElement[],
       }
     const q = (sel: string) => Array.from(veil.querySelectorAll<HTMLElement>(sel))
     return {
       stripes: q('[data-stripe]'),
       logo: veil.querySelector<HTMLElement>('[data-logo]'),
       glifi: Array.from(veil.querySelectorAll<SVGPathElement>('[data-logo-path]')),
-      riga: veil.querySelector<SVGPathElement>('[data-logo-line]'),
+      cornice: veil.querySelector<SVGPathElement>('[data-logo-frame]'),
+      voci: Array.from(veil.querySelectorAll<SVGGElement>('[data-logo-voce]')),
     }
   }
 
@@ -96,7 +100,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
           return () => tl.kill()
         }
         setActive(true)
-        const { stripes, logo, glifi, riga } = parts()
+        const { stripes, logo, glifi, cornice, voci } = parts()
         const tl = gsap.timeline({ onComplete: next })
         /* y: 0 obbligatorio — il translateY(100%) del CSS arriva a GSAP
            già risolto in pixel (900px) e verrebbe tenuto come offset fisso
@@ -112,24 +116,41 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
           }
         )
         if (logo) {
-          /* i glifi del logotipo salgono in stagger da sotto il viewBox
-             (y in unità svg: 440 > altezza 430.477 = fuori quadro, il
-             viewBox clippa). Il contenitore appare secco (set, no fade) */
+          /* il marchio si monta in tre tempi: prima il nome, poi la
+             cornice che gli si chiude intorno, infine le tre voci.
+             Il contenitore appare secco (set, no fade) */
           tl.set(logo, { autoAlpha: 1 }, '-=0.15')
+          /* 1 — le lettere salgono da sotto il bordo del viewBox, che
+             le clippa: 150 unità svg bastano a tenerle fuori quadro */
           tl.fromTo(
             glifi,
-            { y: 440 },
-            { y: 0, duration: 0.34, ease: 'power3.out', stagger: 0.024 },
+            { y: 150 },
+            { y: 0, duration: 0.32, ease: 'power3.out', stagger: 0.016 },
             '<'
           )
-          if (riga) {
-            /* la sottolineatura cresce verso sinistra: scaleX ancorata
-               al bordo destro del proprio bbox */
+          /* 2 — la cornice si disegna tutt'intorno. pathLength="1" sul
+             path: il tratto va da 1 a 0 senza misurare il perimetro */
+          if (cornice) {
             tl.fromTo(
-              riga,
-              { scaleX: 0, transformOrigin: '100% 50%' },
-              { scaleX: 1, duration: 0.45, ease: 'power3.inOut' },
-              '-=0.25'
+              cornice,
+              { strokeDasharray: 1, strokeDashoffset: 1 },
+              { strokeDashoffset: 0, duration: 0.36, ease: 'power2.inOut' },
+              '-=0.08'
+            )
+          }
+          /* 3 — academy, rec.studio, co-work: una riga dopo l'altra */
+          if (voci.length) {
+            tl.fromTo(
+              voci,
+              { yPercent: 60, autoAlpha: 0 },
+              {
+                yPercent: 0,
+                autoAlpha: 1,
+                duration: 0.22,
+                ease: 'power2.out',
+                stagger: 0.05,
+              },
+              '-=0.1'
             )
           }
         }
