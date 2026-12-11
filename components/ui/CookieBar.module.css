@@ -48,6 +48,12 @@
   max-width: 92ch;
 }
 
+/* privacy e cookie policy vanno a capo: riga propria sotto il testo */
+.links {
+  display: block;
+  margin-top: 3px;
+}
+
 .link {
   color: #fafafa;
   text-decoration: underline;

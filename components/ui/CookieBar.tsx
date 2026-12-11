@@ -52,14 +52,17 @@ export function CookieBar({ labels, privacyHref, cookieHref }: CookieBarProps) {
     <div className={styles.bar} role="region" aria-label="cookie">
       <div className={styles.in}>
         <p className={styles.text}>
-          {labels.text}{' '}
-          <Link href={privacyHref} className={styles.link}>
-            {labels.privacy}
-          </Link>
-          {' · '}
-          <Link href={cookieHref} className={styles.link}>
-            {labels.cookie}
-          </Link>
+          {labels.text}
+          {/* i link su una riga propria, sotto il testo */}
+          <span className={styles.links}>
+            <Link href={privacyHref} className={styles.link}>
+              {labels.privacy}
+            </Link>
+            {' · '}
+            <Link href={cookieHref} className={styles.link}>
+              {labels.cookie}
+            </Link>
+          </span>
         </p>
         <button type="button" className={styles.ok} onClick={accept}>
           {labels.ok}
