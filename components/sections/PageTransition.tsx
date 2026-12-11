@@ -170,7 +170,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
               {
                 strokeDashoffset: 0,
                 scale: 1,
-                duration: 0.38,
+                duration: 0.62,
                 ease: 'power2.inOut',
               },
               '-=0.08'
@@ -189,7 +189,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
                 ease: 'power2.out',
                 stagger: 0.05,
               },
-              '-=0.1'
+              '-=0.14'
             )
           }
         }
