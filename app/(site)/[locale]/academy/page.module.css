@@ -301,6 +301,11 @@ h2.pathsTitle {
    il padding-right fa da giunto del loop */
 .pathsGrid {
   display: flex;
+  /* niente stretch: su iOS Safari l'aspect-ratio dentro item flex
+     stretchati collassa o sfasa le altezze (card disallineate in
+     verticale, overlay a mezza foto) — le card partono dall'alto e
+     l'altezza la detta solo il 4:5 della foto */
+  align-items: flex-start;
   gap: 14px;
   padding-right: 14px;
 }
@@ -357,6 +362,9 @@ a.pathCard {
 .pathPhotoBox {
   position: relative;
   overflow: hidden;
+  /* width esplicita: su Safari l'aspect-ratio da solo, dentro una
+     colonna flex, non basta a fissare la scatola */
+  width: 100%;
   aspect-ratio: 4 / 5;
   isolation: isolate;
 }
