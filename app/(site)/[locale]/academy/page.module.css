@@ -362,11 +362,20 @@ a.pathCard {
 .pathPhotoBox {
   position: relative;
   overflow: hidden;
-  /* width esplicita: su Safari l'aspect-ratio da solo, dentro una
-     colonna flex, non basta a fissare la scatola */
   width: 100%;
-  aspect-ratio: 4 / 5;
   isolation: isolate;
+}
+
+/* il 4:5 col padding-hack, NON con aspect-ratio: su iOS Safari
+   aspect-ratio su una scatola che contiene solo un <video> senza
+   metadata (preload none) dentro il track flex continua a sfasare
+   la misura — l'overlay si allargava oltre la card (visto dal
+   cliente anche dopo il fix dell'11/12). Il padding % si risolve
+   sulla larghezza del contenitore: regge su ogni WebKit */
+.pathPhotoBox::before {
+  content: '';
+  display: block;
+  padding-top: 125%;
 }
 
 /* scrim di lettura al piede, sopra il video e sotto i testi */
@@ -393,8 +402,11 @@ a.pathCard {
 }
 
 /* vale sia per il video (BgVideo) sia per il suo poster: object-fit
-   copre il taglio 4:5 in entrambi i casi */
+   copre il taglio 4:5 in entrambi i casi. Assoluto perché l'altezza
+   della scatola la fa il ::before, non più il contenuto */
 .pathPhoto {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
