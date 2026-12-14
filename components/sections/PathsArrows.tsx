@@ -10,7 +10,7 @@ import styles from './PathsArrows.module.css'
  * d'accento che si riempie in hover.
  *
  * Comandano il nastro per evento sul nodo del PathsSlider: la testata
- * sta nel wrap e il nastro è full-bleed dentro la FluidZone, quindi i
+ * sta nel wrap e il nastro è full-bleed, quindi i
  * due non possono condividere uno stato React senza rivoltare il
  * layout della sezione.
  */

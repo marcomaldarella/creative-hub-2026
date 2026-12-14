@@ -288,15 +288,6 @@ h2.pathsTitle {
   color: var(--accent);
 }
 
-/* il canvas della scia copre il box della zona (inset 0): la zona
-   si prende anche i gutter del wrap — e li ridà come padding, così
-   il layout non si muove — perché lo slider sotto è full-bleed e la
-   scia non deve tagliarsi ai bordi del viewport */
-.fluidBleed {
-  margin-inline: calc(var(--pad) * -1);
-  padding-inline: var(--pad);
-}
-
 /* nastro infinito a ogni misura (PathsSlider): card a misura fissa,
    il padding-right fa da giunto del loop */
 .pathsGrid {

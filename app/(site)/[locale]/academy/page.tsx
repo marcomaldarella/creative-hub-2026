@@ -16,7 +16,6 @@ import {
   ExploreField,
   type ExploreCard,
 } from '@/components/sections/ExploreField'
-import { FluidZone } from '@/components/sections/FluidZone'
 import { PointsAccordion } from '@/components/sections/PointsAccordion'
 import { PathsSlider } from '@/components/sections/PathsSlider'
 import { PathsArrows } from '@/components/sections/PathsArrows'
@@ -271,9 +270,10 @@ export default async function AcademyPage({
               nextLabel={t.academy.pathsNext}
             />
           </div>
-          {/* scia fluida della home sopra le tre foto; il corpo testo
-              sta sopra il canvas (z-index) e non si inverte */}
-          <FluidZone className={styles.fluidBleed}>
+          {/* niente scia fluida qui: la sezione sta nella colata nera
+              e in difference l'inchiostro azzurro non si annulla mai —
+              restava un blob pieno sui tagli tra le card (bug segnalato
+              dal cliente, 14/12) */}
           <RevealGroup>
           {/* su mobile il CSS trasforma la griglia in slider snap:
               PathsSlider aggiunge solo l'autoplay ogni 7s */}
@@ -330,7 +330,6 @@ export default async function AcademyPage({
             })}
           </PathsSlider>
           </RevealGroup>
-          </FluidZone>
         </section>
         {/* ————— la colata nera continua: 02, Rule e poi l'offerta
             (che è nera di suo) — l'azzurro torna dopo ————— */}
