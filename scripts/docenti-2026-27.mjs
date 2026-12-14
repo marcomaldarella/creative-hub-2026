@@ -1,13 +1,16 @@
 /**
- * Docenti 2026/27 dal PDF del cliente "BIO + CV - docenti 2026 2027" —
+ * Docenti 2026/27 dal PDF del cliente "BIO + CV - docenti 2026 2027",
+ * aggiornato col CSV "Qualifiche docenti 2026 2027" (14/12) —
  * idempotente.
  *
- * Fa tre cose, solo sui 21 docenti del PDF e sui 7 corsi che il PDF copre:
- * 1. RUOLO: il campo `role` torna a essere un ruolo (it+en), non la
- *    colonna "insegna nei Corsi" che un giro precedente ci aveva
- *    riversato dentro. I ruoli sono ricavati dalle bio del PDF.
- *    Zilocchi, Belli e Duranti nel PDF non hanno bio ("da chiedere"):
- *    il loro ruolo NON si tocca.
+ * Fa quattro cose, solo sui 21 docenti del PDF e sui 7 corsi che copre:
+ * 1. RUOLO: il campo `role` (it+en) viene dalla colonna "Qualifica sul
+ *    sito" del CSV — testo del cliente, verbatim (l'inglese è nostro).
+ *    Copre anche Zilocchi, Belli e Duranti (qualifica "ricavata dai
+ *    corsi, da verificare" ma da mostrare).
+ * 1b. NOME: per Daniela Galli e Luca Jacoboni il CSV chiede di mostrare
+ *    anche il nome d'arte → "Daniela Galli (Dhany)", "Luca Jacoboni
+ *    (Fosco17)".
  * 2. CORSI: gli array `teachers` dei corsi nominati dal PDF vengono
  *    riscritti nell'ordine delle righe del documento. Mappa dei nomi:
  *    Production → urban-music-production, Music Technology →
@@ -51,19 +54,23 @@ const client = createClient({
   useCdn: false,
 })
 
-/* ruoli dei docenti 2026/27, ricavati dalle bio del PDF */
+/* qualifiche 2026/27 dalla colonna "Qualifica sul sito" del CSV */
 const RUOLI = {
   'cristiano-santini': {
-    it: 'Producer e sound engineer, Morphing Studio',
-    en: 'Producer and sound engineer, Morphing Studio',
+    it: 'Producer e sound engineer',
+    en: 'Producer and sound engineer',
+  },
+  'nicolo-zilocchi': {
+    it: 'Producer e tecnico del suono',
+    en: 'Producer and sound technician',
   },
   'martina-torreggiani': {
-    it: 'Cantante, cantautrice e docente di canto',
-    en: 'Singer, songwriter and vocal teacher',
+    it: 'Cantante e cantautrice',
+    en: 'Singer and songwriter',
   },
   'stefania-martin': {
-    it: 'Cantante e vocalist, docente di canto pop-rock',
-    en: 'Singer and vocalist, pop-rock vocal teacher',
+    it: 'Cantante e vocalist',
+    en: 'Singer and vocalist',
   },
   'daniela-galli': {
     it: 'Cantante e autrice',
@@ -74,28 +81,32 @@ const RUOLI = {
     en: 'Communications and music business',
   },
   'simone-giubbilei': {
-    it: 'Batterista e musicista',
-    en: 'Drummer and musician',
+    it: 'Batterista',
+    en: 'Drummer',
   },
   'michele-suzzi': {
     it: 'Producer e sound engineer',
     en: 'Producer and sound engineer',
   },
   'giacomo-golfieri': {
-    it: 'Manager e A&R',
-    en: 'Manager and A&R',
+    it: 'Artist manager e A&R',
+    en: 'Artist manager and A&R',
   },
   'matteo-cavallari': {
     it: 'Producer e autore',
     en: 'Producer and songwriter',
   },
   'emanuele-boselli': {
-    it: 'Bassista, educational director',
-    en: 'Bass player, educational director',
+    it: 'Bassista e turnista',
+    en: 'Bass player and session musician',
+  },
+  'andrea-belli': {
+    it: 'Musicista e performer',
+    en: 'Musician and performer',
   },
   'gianmaria-le-metre': {
-    it: "Avvocato, diritto d'autore e proprietà intellettuale",
-    en: 'Lawyer, copyright and intellectual property',
+    it: "Avvocato, diritto d'autore",
+    en: 'Lawyer, copyright',
   },
   'matteo-caselli': {
     it: 'Sound designer per videogiochi',
@@ -106,29 +117,39 @@ const RUOLI = {
     en: 'Singer-songwriter and producer',
   },
   'gaia-banfi': {
-    it: 'Cantautrice, musicista e produttrice',
-    en: 'Singer-songwriter, musician and producer',
+    it: 'Cantautrice e produttrice',
+    en: 'Singer-songwriter and producer',
   },
   'paolo-torelli': {
     it: 'Chitarrista e autore',
     en: 'Guitarist and songwriter',
   },
+  'lorenzo-duranti': {
+    it: 'Musicista e performer',
+    en: 'Musician and performer',
+  },
   'andrea-ventura': {
-    it: 'Batterista',
-    en: 'Drummer',
+    it: 'Batterista e percussionista',
+    en: 'Drummer and percussionist',
   },
   'ilaria-ciampolini': {
     it: 'Tastierista e cantante',
     en: 'Keyboard player and singer',
   },
   'andrea-tinti': {
-    it: 'Giornalista e autore',
-    en: 'Journalist and author',
+    it: 'Giornalista musicale',
+    en: 'Music journalist',
   },
 }
 
-/* senza bio nel PDF ("da chiedere"): fanno parte della lista corsi ma il
-   ruolo resta quello che c'è */
+/* nomi da mostrare col nome d'arte, come chiede il CSV */
+const NOMI = {
+  'daniela-galli': 'Daniela Galli (Dhany)',
+  'luca-jacoboni': 'Luca Jacoboni (Fosco17)',
+}
+
+/* senza bio nel PDF ("da chiedere"): la qualifica ora c'è (dal CSV,
+   "ricavata dai corsi, da verificare"), la bio resta assente */
 const SENZA_BIO = ['nicolo-zilocchi', 'andrea-belli', 'lorenzo-duranti']
 
 /* corsi → docenti, nell'ordine delle righe del PDF */
@@ -206,6 +227,7 @@ async function main() {
 
   const tx = client.transaction()
   let nRuoli = 0
+  let nNomi = 0
   let nBio = 0
 
   for (const [slug, ruolo] of Object.entries(RUOLI)) {
@@ -219,6 +241,13 @@ async function main() {
       console.log(
         `ruolo  ${doc.name}: ${JSON.stringify(vecchio.it ?? null)} → "${ruolo.it}"`
       )
+    }
+
+    const nomeNuovo = NOMI[slug]
+    if (nomeNuovo && doc.name !== nomeNuovo) {
+      patch.name = nomeNuovo
+      nNomi++
+      console.log(`nome   "${doc.name}" → "${nomeNuovo}"`)
     }
 
     /* via i marcatori markdown rimasti nel testo piatto */
@@ -267,15 +296,19 @@ async function main() {
   }
 
   if (dry) {
-    console.log(`\n[dry-run] ${nRuoli} ruoli, ${nBio} bio, ${nCorsi} corsi da aggiornare`)
+    console.log(
+      `\n[dry-run] ${nRuoli} ruoli, ${nNomi} nomi, ${nBio} bio, ${nCorsi} corsi da aggiornare`
+    )
     return
   }
-  if (nRuoli + nBio + nCorsi === 0) {
+  if (nRuoli + nNomi + nBio + nCorsi === 0) {
     console.log('niente da fare: tutto già allineato')
     return
   }
   await tx.commit()
-  console.log(`\n✓ aggiornati ${nRuoli} ruoli, ${nBio} bio, ${nCorsi} corsi`)
+  console.log(
+    `\n✓ aggiornati ${nRuoli} ruoli, ${nNomi} nomi, ${nBio} bio, ${nCorsi} corsi`
+  )
 }
 
 main().catch((e) => {
