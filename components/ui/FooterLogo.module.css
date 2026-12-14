@@ -7,11 +7,13 @@
 
 /* targa generale (niente area dedicata): maschera monocroma nel colore
    di sezione — --giant dal wrapper del footer, bianco in home, azzurro
-   brand altrove. Le lettere sono buchi: si vede il nero del footer */
+   brand altrove. SEMPRE la versione a contorno (regola 11/12: la targa
+   piena non si pubblica mai): cornice a filo + lettering + striscia con
+   BOLOGNA in negativo, da "Risorsa 2" del cliente via skia-pathops */
 .mono {
   background: var(--giant, var(--azzurro));
-  -webkit-mask: url('/img/logo/plate-hub.svg') center / contain no-repeat;
-  mask: url('/img/logo/plate-hub.svg') center / contain no-repeat;
+  -webkit-mask: url('/img/logo/outline-hub.svg') center / contain no-repeat;
+  mask: url('/img/logo/outline-hub.svg') center / contain no-repeat;
 }
 
 @media (max-width: 760px) {
