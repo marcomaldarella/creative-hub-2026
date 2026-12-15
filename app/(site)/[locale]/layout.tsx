@@ -52,13 +52,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'creativehub — bologna',
-    images: [{ url: '/og.png', width: 1200, height: 630 }],
+    /* ?v= : gli scraper social tengono in cache l'immagine per URL —
+       al cambio di artwork basta alzare la versione */
+    images: [{ url: '/og.png?v=2', width: 1200, height: 630 }],
     locale: 'it_IT',
     alternateLocale: 'en_GB',
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/og.png'],
+    images: ['/og.png?v=2'],
   },
   /* NIENTE alternates qui: canonical e hreflang sono per-pagina
      (lib/seo.ts pageAlternates) — un canonical globale '/' canonicalizzava
