@@ -1989,7 +1989,10 @@ ${interessi}
      sezione — hairline compreso — non viene renderizzata. Lo Zilocchi
      demo resta solo nel mockup, dove d.teachers non arriva */
   if (d.teachers) {
-    const reali = d.teachers.filter((t) => t.role || t.cred).slice(0, 4);
+    /* niente .slice(0,4) (15/12): la lista la cura il cliente nel suo
+       foglio e dev'essere pubblicata intera — la .teachgrid è a 4
+       colonne (2 sotto i 900px) e manda a capo da sola */
+    const reali = d.teachers.filter((t) => t.role || t.cred);
     if (reali.length) {
       const cards = reali.map(
         (t, i) => `    <article class="teach${i === 0 ? ' lead' : ''}">

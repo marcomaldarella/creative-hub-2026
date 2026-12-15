@@ -260,10 +260,13 @@ export async function CourseDetail({
     faq: entries(course.faq),
     /* griglia docenti: il primo collegato in Sanity è il course leader;
        il template pubblica solo docenti con ruolo o bio reali e, se non
-       ne resta nessuno, non renderizza la sezione */
+       ne resta nessuno, non renderizza la sezione.
+       NIENTE taglio a 4 (15/12): il cliente cura la lista completa nel
+       suo foglio (Production ne ha 8, Popular e Creative Musicianship
+       11) e vedendone solo quattro pensava che gli aggiornamenti non
+       fossero arrivati. La griglia è a 4 colonne e va a capo da sola. */
     teachers: (course.teachers ?? [])
       .filter((tch) => tch?.name)
-      .slice(0, 4)
       .map((tch) => ({
         name: tch.name as string,
         role: l(tch.role, locale) ?? '',
