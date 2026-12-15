@@ -380,21 +380,43 @@ img { max-width: 100%; height: auto; display: block; }
   scroll-snap-align: start;
 }
 
+/* La sfumatura ai tagli è un VELO DIPINTO, non una mask (15/12).
+   Con `mask-image` sul contenitore, un figlio che si trasforma in
+   hover (le foto delle card fanno scale) viene promosso a layer di
+   composizione a sé e su WebKit — e sul Chromium di Opera — esce
+   dalla maschera: ricompariva il bordo netto della card al posto
+   della sfumatura (segnalato più volte dal cliente). Due gradienti
+   dipinti sopra non toccano la composizione dei figli: stesso
+   risultato visivo, nessun bordo, su ogni motore.
+   Il colore è quello del fondo su cui sta il nastro: `--fade-col`
+   si può sovrascrivere dove la fascia non usa --bg.
+   NB: il `position: relative` sta nei moduli dei componenti, non qui,
+   per non sovrascrivere chi è già posizionato (la topbar della nav è
+   absolute). */
 .scroller-fade {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 var(--scroller-fade),
-    #000 calc(100% - var(--scroller-fade)),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 var(--scroller-fade),
-    #000 calc(100% - var(--scroller-fade)),
-    transparent
-  );
+  --fade-col: var(--bg);
+}
+
+.scroller-fade::before,
+.scroller-fade::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--scroller-fade);
+  pointer-events: none;
+  /* sopra le card (il corpo testo dei percorsi sta a 6) */
+  z-index: 8;
+}
+
+.scroller-fade::before {
+  left: 0;
+  background: linear-gradient(to right, var(--fade-col), transparent);
+}
+
+.scroller-fade::after {
+  right: 0;
+  background: linear-gradient(to left, var(--fade-col), transparent);
 }
 
 .scroller-fade-end {

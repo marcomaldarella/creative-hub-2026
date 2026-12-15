@@ -7,6 +7,8 @@
 
 /* involucro fermo: porta la sfumatura condivisa (.scroller-fade) */
 .mask {
+  /* ancoraggio dei veli dipinti di .scroller-fade */
+  position: relative;
   overflow: hidden;
 }
 
@@ -72,6 +74,14 @@
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     -ms-overflow-style: none;
+  }
+
+  /* qui il nastro diventa uno scroller vero: i veli di .scroller-fade
+     sono assoluti e scorrerebbero INSIEME al contenuto, restando a
+     metà lista. Meglio nessuna sfumatura che una che scivola */
+  .mask::before,
+  .mask::after {
+    display: none;
   }
 
   .mask::-webkit-scrollbar {

@@ -8,6 +8,9 @@
    qui, sul contenitore fermo, non sul track che trasla. */
 .outer {
   display: block;
+  /* ancoraggio dei due veli di `.scroller-fade` (gradienti dipinti,
+     non più una mask: vedi globals.css) */
+  position: relative;
   overflow: hidden;
   margin-inline: calc(var(--pad) * -1);
 }
