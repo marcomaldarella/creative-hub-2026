@@ -18,33 +18,15 @@ import { localeHref, type Locale } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 import {
   getAllCourses,
-  getAllTeachers,
   getSectionImages,
 } from '@/lib/sanity/queries'
 import { l } from '@/lib/sanity/l'
 import { urlFor } from '@/lib/sanity/image'
 import styles from './UniScreen.module.css'
 
-/* i dieci nomi scelti nel layout del cliente, nell'ordine del mock;
-   le foto arrivano dai documenti teacher già in Sanity */
-const TEACHER_IDS = [
-  'teacher-gaia-banfi' /* al posto di Angela Madonia, eliminata 25/11 */,
-  'teacher-stefania-martin',
-  'teacher-cristiano-santini',
-  'teacher-teo-ciavarella',
-  'teacher-giampaolo-ascolese',
-  'teacher-paolo-valli',
-  'teacher-daniele-vinco',
-  'teacher-antonello-giorgi',
-  'teacher-andrea-marco-ricci',
-  'teacher-giovanni-hoffer',
-]
-
-/* ruoli noti dal layout del cliente (in Sanity sono ancora vuoti) */
-const TEACHER_ROLES: Record<string, { it: string; en: string }> = {
-  'teacher-gaia-banfi': { it: 'canto', en: 'voice' },
-  'teacher-stefania-martin': { it: 'canto', en: 'voice' },
-}
+/* niente più lista fissa dal mock: i docenti arrivano dai corsi in
+   Sanity, che la segreteria tiene allineati al CSV "Qualifiche docenti".
+   Chi esce dai corsi sparisce da qui da solo, e il ruolo è quello vero. */
 
 /**
  * Landing corsi universitari — la disposizione mandata dal cliente
@@ -56,9 +38,8 @@ export async function UniScreen({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
   const u = t.uni
 
-  const [courses, teachers, comuni] = await Promise.all([
+  const [courses, comuni] = await Promise.all([
     getAllCourses(),
-    getAllTeachers(),
     getSectionImages('comuni'),
   ])
   /* foto finale sostituibile dal CMS (doc "comuni", slot condiviso);
@@ -97,10 +78,17 @@ export async function UniScreen({ locale }: { locale: Locale }) {
     }
   )
 
-  const faculty = TEACHER_IDS.flatMap((id) => {
-    const tch = teachers.find((x) => x._id === id)
-    return tch ? [tch] : []
-  })
+  /* i docenti della sezione = l'unione dei docenti dei corsi in pagina,
+     senza doppioni, nell'ordine corso per corso */
+  const visti = new Set<string>()
+  const faculty = Object.keys(u.cards)
+    .map((slug) => courses.find((x) => x.slug?.current === slug))
+    .flatMap((course) => course?.teachers ?? [])
+    .filter((tch) => {
+      if (!tch?._id || visti.has(tch._id)) return false
+      visti.add(tch._id)
+      return true
+    })
 
   /* le storie degli ex studenti: online solo quelle vere. Finché il
      cliente non manda frasi e nomi l'elenco è vuoto e i segnaposto
@@ -289,10 +277,9 @@ export async function UniScreen({ locale }: { locale: Locale }) {
                   alt={tch.name ?? ''}
                 />
                 <span className={styles.docName}>{tch.name}</span>
-                {(TEACHER_ROLES[tch._id]?.[locale] ??
-                  l(tch.role, locale)) && (
+                {l(tch.role, locale) && (
                   <span className={`mono ${styles.docRole}`}>
-                    {TEACHER_ROLES[tch._id]?.[locale] ?? l(tch.role, locale)}
+                    {l(tch.role, locale)}
                   </span>
                 )}
               </Reveal>
