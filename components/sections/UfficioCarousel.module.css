@@ -39,8 +39,11 @@
   align-items: flex-end;
   gap: 10px;
   padding: 14px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  /* niente gradient sopra la foto (ricetta 15/12): la didascalia si
+     legge con l'ombra, il velo si sfilava di un pixel come negli
+     altri slider */
   color: #fff;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.65);
 }
 
 .cap {

@@ -47,6 +47,11 @@ a.card {
   isolation: isolate;
   color: #ffffff;
   transform: translateZ(0);
+  /* il buio della card lo fa il nero sotto la foto in opacità: niente
+     più brightness né veli sopra (ricetta 15/12, vale per tutti gli
+     slider: su WebKit qualunque layer sopra il media si sfila di un
+     pixel quando il track è su posizioni subpixel) */
+  background: #000;
 }
 
 .cardImg {
@@ -58,11 +63,15 @@ a.card {
   /* a riposo il campo è SPENTO di suo: foto quasi in bianco e nero e
      scure, senza bisogno che il mouse entri. L'hover accende una card
      per volta (richiesta cliente) */
-  filter: grayscale(0.7) saturate(0.85) brightness(0.4);
+  filter: grayscale(0.7) saturate(0.85);
+  /* la scurezza è l'opacità sul nero della card, non più brightness:
+     il buio e la foto vivono nello stesso layer, nessun bordo */
+  opacity: 0.4;
   transform: scale(1.03);
   transition:
     transform 0.6s var(--ease-out),
-    filter 0.35s ease;
+    filter 0.35s ease,
+    opacity 0.35s ease;
 }
 
 /* il mouse "illumina" la card: colore pieno e un filo oltre il
@@ -70,6 +79,7 @@ a.card {
 a.card:hover .cardImg {
   transform: scale(1.08);
   filter: grayscale(0) saturate(1.06) brightness(1.08);
+  opacity: 1;
 }
 
 /* mentre una card è accesa, il resto del campo si spegne: quasi
@@ -86,7 +96,8 @@ a.card {
 }
 
 .field:has(a.card:hover) a.card:not(:hover) .cardImg {
-  filter: grayscale(0.92) brightness(0.36);
+  filter: grayscale(0.92);
+  opacity: 0.36;
 }
 
 .field:has(a.card:hover) a.card:not(:hover) .cardBody,
@@ -94,26 +105,16 @@ a.card {
   opacity: 0;
 }
 
-/* solo lo scrim di lettura al piede: più alto e con più stop — il
-   testo regge anche su foto chiare, la parte alta resta pulita */
+/* NIENTE più scrim (15/12): il velo in gradient sopra la foto era la
+   fonte del pixel che affiorava ai bordi durante lo scorrimento —
+   l'inset -1px non bastava su WebKit/Opera. Il buio lo fa l'opacità
+   della foto sul nero della card; .glass resta solo come portatore
+   della hairline di hover */
 .glass {
   position: absolute;
-  /* 1px oltre i bordi: durante lo scorrimento (posizioni subpixel) il
-     velo restava un pixel corto e il bordo della foto affiorava — lo
-     sbordo lo clippa l'overflow della card */
-  inset: -1px;
+  inset: 0;
   z-index: 2;
   pointer-events: none;
-  background:
-    linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.82) 0%,
-      rgba(0, 0, 0, 0.6) 16%,
-      rgba(0, 0, 0, 0.34) 36%,
-      rgba(0, 0, 0, 0.12) 52%,
-      rgba(0, 0, 0, 0) 66%
-    ),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0) 18%);
   transition: box-shadow var(--dur) ease;
 }
 
@@ -167,6 +168,9 @@ a.card:hover .glass {
   right: 18px;
   bottom: 13px;
   z-index: 3;
+  /* il velo di lettura non c'è più: l'ombra tiene il testo anche
+     sulla card accesa in hover */
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
   gap: 6px;

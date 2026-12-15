@@ -87,6 +87,9 @@
     transform var(--scroller-slide) var(--ease-out),
     opacity 0.5s ease,
     box-shadow 0.5s ease;
+  /* ricetta 15/12 (vale per tutti gli slider): il buio lo fa il nero
+     sotto la clip in opacità, niente veli sopra il media */
+  background: #000;
 }
 
 .slideOn {
@@ -108,17 +111,18 @@ video.img {
   object-fit: cover;
   transform: translateX(var(--par, 0%)) scale(1.12);
   transition: transform var(--scroller-slide) var(--ease-out);
+  /* la scurezza di lettura sta NELLA clip (opacità sul nero della
+     slide): su WebKit/Opera il velo sopra si sfilava di un pixel alle
+     posizioni subpixel del track — l'inset -1px del 28/10 non bastava */
+  opacity: 0.78;
 }
 
-/* velo per la leggibilità del testo */
+/* il velo non dipinge più niente: resta il nodo per non toccare il
+   markup, il buio è nell'opacità della clip */
 .shade {
   position: absolute;
-  /* 1px oltre i bordi: alle posizioni subpixel il velo lasciava
-     una lamella di foto scoperta (fix 28/10, come ExploreField) */
-  inset: -1px;
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, transparent 30%),
-    linear-gradient(180deg, transparent 34%, rgba(0, 0, 0, 0.78) 100%);
+  inset: 0;
+  pointer-events: none;
 }
 
 .body {
@@ -129,6 +133,8 @@ video.img {
   flex-direction: column;
   gap: 10px;
   color: #fff;
+  /* senza più il velo sotto, la lettura la tiene l'ombra */
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.55);
 }
 
 .kicker {
