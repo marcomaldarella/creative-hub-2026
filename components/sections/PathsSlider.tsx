@@ -213,7 +213,7 @@ export function PathsSlider({
     <div
       ref={outerRef}
       data-paths-slider=""
-      className={`scroller-drag scroller-fade ${styles.outer}`}
+      className={`scroller-drag ${styles.outer}`}
       onDragStart={(e) => e.preventDefault()}
       onClickCapture={(e) => {
         if (movedRef.current) e.preventDefault()

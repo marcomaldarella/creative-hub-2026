@@ -535,6 +535,10 @@ export const css = `
   .teachgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
     gap:clamp(14px,1.6vw,22px);}
   .teach .ph{aspect-ratio:4/5;overflow:hidden;background:var(--ink-2);}
+  /* docente senza ritratto: monogramma al centro invece del vuoto */
+  .teach .ph.noph{display:flex;align-items:center;justify-content:center;}
+  .teach .ph.noph span{font-size:clamp(34px,4.4vw,56px);font-weight:700;
+    letter-spacing:-.04em;line-height:1;color:var(--txt-2);opacity:.55;}
   .teach.lead .ph{outline:1.5px solid var(--blue);outline-offset:-1.5px;}
   .teach h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:14px 0 2px;}
   .teach .trole{font-size:12.5px;color:var(--blue);margin:0 0 8px;}
@@ -1996,7 +2000,22 @@ ${interessi}
     if (reali.length) {
       const cards = reali.map(
         (t, i) => `    <article class="teach${i === 0 ? ' lead' : ''}">
-      <div class="ph">${t.img ? `<img src="${e(t.img)}" alt="${e(t.name)}">` : ''}</div>
+      <div class="ph${t.img ? '' : ' noph'}">${
+          t.img
+            ? `<img src="${e(t.img)}" alt="${e(t.name)}">`
+            : /* mai un riquadro vuoto: senza ritratto il posto lo tiene
+                 il monogramma del docente, che legge come una scelta e
+                 non come un'immagine che non ha caricato */
+              `<span aria-hidden="true">${e(
+                t.name
+                  .replace(/\(.*?\)/g, '')
+                  .trim()
+                  .split(/\s+/)
+                  .slice(0, 2)
+                  .map((p) => p[0] ?? '')
+                  .join(''),
+              )}</span>`
+        }</div>
       <h3>${e(t.name)}</h3>${t.role ? `\n      <div class="trole">${e(t.role)}</div>` : ''}${t.cred ? `\n      <p class="tcred">${e(t.cred)}</p>` : ''}
     </article>`,
       );

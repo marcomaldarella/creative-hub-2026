@@ -355,6 +355,10 @@ a.pathCard {
   overflow: hidden;
   width: 100%;
   isolation: isolate;
+  /* il fondo che "scurisce" la clip: il video sopra viaggia a opacità
+     ridotta e il nero affiora da sotto — niente scrim da tenere in
+     ordine di impilamento */
+  background: #000;
 }
 
 /* il 4:5 col padding-hack, NON con aspect-ratio: su iOS Safari
@@ -369,20 +373,12 @@ a.pathCard {
   padding-top: 125%;
 }
 
-/* scrim di lettura al piede, sopra il video e sotto i testi */
-.pathPhotoBox::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.72),
-    rgba(0, 0, 0, 0.12) 46%,
-    rgba(0, 0, 0, 0.1) 100%
-  );
-}
+/* NIENTE scrim sovrapposto (15/12, richiesta Marco): il velo era un
+   ::after sopra il video e su Safari/Opera la card in hover lo
+   perdeva — il video, promosso a layer, ci passava sopra e la card
+   diventava lattiginosa rispetto alle altre. Ora la lettura la fa
+   l'OPACITÀ della clip sul fondo nero della scatola: la scurezza è
+   parte del layer del video stesso e non può sfilarsi */
 
 .pathNum {
   position: absolute;
@@ -402,8 +398,13 @@ a.pathCard {
   height: 100%;
   object-fit: cover;
   display: block;
+  /* la clip scurita per opacità sul nero della scatola: a riposo
+     spenta quanto bastava allo scrim di prima, in hover si accende */
+  opacity: 0.62;
   /* stesso hover del bento in home e delle card slider */
-  transition: transform 0.6s var(--ease-out);
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0.35s ease;
   /* LAYER STABILE (15/12): su Safari un <video> che riceve un
      transform solo in hover viene promosso a layer di composizione nel
      momento dell'hover e demoto all'uscita — è lì che sfarfalla, con
@@ -419,6 +420,7 @@ a.pathCard:hover .pathPhoto {
   /* il translateZ resta: senza, l'hover tornerebbe a cambiare il tipo
      di layer a ogni passaggio del mouse */
   transform: scale(1.03) translateZ(0);
+  opacity: 0.84;
 }
 
 /* tutto il contenuto vive al piede della foto */
@@ -476,14 +478,10 @@ a.pathCard:focus-visible .pathReveal {
   opacity: 1;
 }
 
-/* in hover lo scrim si scurisce per reggere anche il testo piccolo */
-a.pathCard:hover .pathPhotoBox::after {
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.86),
-    rgba(0, 0, 0, 0.26) 52%,
-    rgba(0, 0, 0, 0.1) 100%
-  );
+/* il testo piccolo non ha più lo scrim sotto: un'ombra morbida tiene
+   la lettura anche sulla clip accesa in hover */
+.pathOverlay {
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.55);
 }
 
 /* su touch non esiste hover: tutto sempre visibile dentro la card */
