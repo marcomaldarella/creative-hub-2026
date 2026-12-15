@@ -114,6 +114,36 @@ export function HeroSlider({
     })
   }, [active])
 
+  /* Le annotazioni svaniscono appena si scrolla: la barra di nav è
+     fissa e di vetro, quindi scorrendo le coordinate le passavano
+     DIETRO e si leggevano sopra "Contattaci" e il cambio lingua
+     (segnalato dal cliente, 15/12). La corsa è 30px e NON di più: il
+     contatto con la barra comincia dopo ~38px di scroll (misurato, è
+     il caso peggiore a 1440×760), quindi a quel punto devono essere
+     già a zero — con 80px si leggevano ancora al 25% sopra
+     "Contattaci". Il valore va su una custom property del contenitore:
+     il CSS fa il resto, qui nessun layout viene letto a ogni evento. */
+  const CORSA = 30
+  useEffect(() => {
+    const host = heroRef.current
+    if (!host) return
+    let raf = 0
+    const applica = () => {
+      raf = 0
+      const op = Math.max(0, 1 - window.scrollY / CORSA)
+      host.style.setProperty('--annot-op', op.toFixed(3))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(applica)
+    }
+    applica()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
   /* si parte con l'Academy del set centrale agganciata a sinistra */
   useEffect(() => {
     const el = trackRef.current

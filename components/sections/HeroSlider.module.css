@@ -78,6 +78,13 @@
   padding: clamp(20px, 3vh, 34px) var(--pad) 0;
   position: relative;
   z-index: 3;
+  /* svanisce allo scroll: la nav è fissa e di vetro, le coordinate ci
+     passavano dietro finendo sopra "Contattaci". --annot-op lo scrive
+     il JS del componente; senza JS resta 1, cioè il comportamento di
+     sempre */
+  opacity: var(--annot-op, 1);
+  /* niente transition: deve seguire il dito, non inseguirlo */
+  will-change: opacity;
 }
 
 .annot span {
