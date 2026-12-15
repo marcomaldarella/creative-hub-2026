@@ -4,7 +4,7 @@ import { getDictionary } from './i18n/dictionaries'
 import type { Topic, TopicBase } from './topics'
 
 /** dominio del sito live: serve negli @id assoluti dello structured data */
-export const SITE_URL = 'https://bologna-creativehub.it'
+export const SITE_URL = 'https://thecreativehub-bologna.com'
 
 /* canonical + hreflang PER PAGINA. Il layout non definisce più alternates
    globali: con un canonical fisso '/' tutto il sito si canonicalizzava

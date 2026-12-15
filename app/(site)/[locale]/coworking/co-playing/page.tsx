@@ -55,7 +55,7 @@ export default async function CoPlayingPage({
       '@type': 'ListItem',
       position: i + 1,
       name: p.name,
-      url: `https://bologna-creativehub.it${localeHref(locale, `/prenota/${p.slug}`)}`,
+      url: `https://thecreativehub-bologna.com${localeHref(locale, `/prenota/${p.slug}`)}`,
     })),
   }
 

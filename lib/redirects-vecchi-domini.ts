@@ -24,7 +24,7 @@ type Rule = {
 export const redirectsVecchiDomini: Rule[] = [
   {
     "source": "/",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -35,7 +35,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/corsi-universitari",
-    "destination": "https://bologna-creativehub.it/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -46,7 +46,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/popular-music-performance-and-songwriting",
-    "destination": "https://bologna-creativehub.it/academy/popular-music-performance-songwriting",
+    "destination": "https://thecreativehub-bologna.com/academy/popular-music-performance-songwriting",
     "statusCode": 301,
     "has": [
       {
@@ -57,7 +57,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/urban-music-production",
-    "destination": "https://bologna-creativehub.it/academy/urban-music-production",
+    "destination": "https://thecreativehub-bologna.com/academy/urban-music-production",
     "statusCode": 301,
     "has": [
       {
@@ -68,7 +68,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/music-technology",
-    "destination": "https://bologna-creativehub.it/academy/music-technology",
+    "destination": "https://thecreativehub-bologna.com/academy/music-technology",
     "statusCode": 301,
     "has": [
       {
@@ -79,7 +79,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/film-production",
-    "destination": "https://bologna-creativehub.it/academy/film-production",
+    "destination": "https://thecreativehub-bologna.com/academy/film-production",
     "statusCode": 301,
     "has": [
       {
@@ -90,7 +90,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/music-business",
-    "destination": "https://bologna-creativehub.it/academy/music-business",
+    "destination": "https://thecreativehub-bologna.com/academy/music-business",
     "statusCode": 301,
     "has": [
       {
@@ -101,7 +101,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/discipline-delle-arti-della-musica-e-dello-spettacolo",
-    "destination": "https://bologna-creativehub.it/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -112,7 +112,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/creative-musicianship-archi",
-    "destination": "https://bologna-creativehub.it/academy/creative-musicianship",
+    "destination": "https://thecreativehub-bologna.com/academy/creative-musicianship",
     "statusCode": 301,
     "has": [
       {
@@ -123,7 +123,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/creative-musicianship-basso",
-    "destination": "https://bologna-creativehub.it/academy/creative-musicianship",
+    "destination": "https://thecreativehub-bologna.com/academy/creative-musicianship",
     "statusCode": 301,
     "has": [
       {
@@ -134,7 +134,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/creative-musicianship-batteria-e-percussioni",
-    "destination": "https://bologna-creativehub.it/academy/creative-musicianship",
+    "destination": "https://thecreativehub-bologna.com/academy/creative-musicianship",
     "statusCode": 301,
     "has": [
       {
@@ -145,7 +145,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/creative-musicianship-chitarra",
-    "destination": "https://bologna-creativehub.it/academy/creative-musicianship",
+    "destination": "https://thecreativehub-bologna.com/academy/creative-musicianship",
     "statusCode": 301,
     "has": [
       {
@@ -156,7 +156,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/creative-musicianship-fiati",
-    "destination": "https://bologna-creativehub.it/academy/creative-musicianship",
+    "destination": "https://thecreativehub-bologna.com/academy/creative-musicianship",
     "statusCode": 301,
     "has": [
       {
@@ -167,7 +167,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/creative-musicianship-pianoforte-e-tastiere",
-    "destination": "https://bologna-creativehub.it/academy/creative-musicianship",
+    "destination": "https://thecreativehub-bologna.com/academy/creative-musicianship",
     "statusCode": 301,
     "has": [
       {
@@ -178,7 +178,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/creative-musicianship-canto",
-    "destination": "https://bologna-creativehub.it/academy/creative-musicianship",
+    "destination": "https://thecreativehub-bologna.com/academy/creative-musicianship",
     "statusCode": 301,
     "has": [
       {
@@ -189,7 +189,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/musical-direction-planning-and-leadership",
-    "destination": "https://bologna-creativehub.it/academy/musical-direction-planning-leadership",
+    "destination": "https://thecreativehub-bologna.com/academy/musical-direction-planning-leadership",
     "statusCode": 301,
     "has": [
       {
@@ -200,7 +200,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/professional-arrangement-and-composition",
-    "destination": "https://bologna-creativehub.it/academy/professional-arrangement-composition",
+    "destination": "https://thecreativehub-bologna.com/academy/professional-arrangement-composition",
     "statusCode": 301,
     "has": [
       {
@@ -211,7 +211,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/professional-production-and-sound-design",
-    "destination": "https://bologna-creativehub.it/academy/professional-production-sound-design",
+    "destination": "https://thecreativehub-bologna.com/academy/professional-production-sound-design",
     "statusCode": 301,
     "has": [
       {
@@ -222,7 +222,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/corsi-brevi-e-lezioni-individuali",
-    "destination": "https://bologna-creativehub.it/academy/corsi-custom",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-custom",
     "statusCode": 301,
     "has": [
       {
@@ -233,7 +233,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/canto",
-    "destination": "https://bologna-creativehub.it/academy/corso-custom-canto",
+    "destination": "https://thecreativehub-bologna.com/academy/corso-custom-canto",
     "statusCode": 301,
     "has": [
       {
@@ -244,7 +244,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/formazione-emilia-romagna",
-    "destination": "https://bologna-creativehub.it/academy/formazione-finanziata",
+    "destination": "https://thecreativehub-bologna.com/academy/formazione-finanziata",
     "statusCode": 301,
     "has": [
       {
@@ -255,7 +255,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/digital-composer-and-producer",
-    "destination": "https://bologna-creativehub.it/academy/formazione-finanziata/digital-composer-and-producer",
+    "destination": "https://thecreativehub-bologna.com/academy/formazione-finanziata/digital-composer-and-producer",
     "statusCode": 301,
     "has": [
       {
@@ -266,7 +266,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/songwriter-and-vocal-artist",
-    "destination": "https://bologna-creativehub.it/academy/formazione-finanziata/songwriter-and-vocal-artist",
+    "destination": "https://thecreativehub-bologna.com/academy/formazione-finanziata/songwriter-and-vocal-artist",
     "statusCode": 301,
     "has": [
       {
@@ -277,7 +277,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/produzione-audio-spaziale-e-suoni-immersivi",
-    "destination": "https://bologna-creativehub.it/academy/formazione-finanziata/produzione-audio-spaziale-e-suoni-immersivi",
+    "destination": "https://thecreativehub-bologna.com/academy/formazione-finanziata/produzione-audio-spaziale-e-suoni-immersivi",
     "statusCode": 301,
     "has": [
       {
@@ -288,7 +288,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/tecnico-modellatore-3d",
-    "destination": "https://bologna-creativehub.it/academy/formazione-finanziata/tecnico-modellatore-3d",
+    "destination": "https://thecreativehub-bologna.com/academy/formazione-finanziata/tecnico-modellatore-3d",
     "statusCode": 301,
     "has": [
       {
@@ -299,7 +299,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/multimedia-sound-designer",
-    "destination": "https://bologna-creativehub.it/academy/formazione-finanziata/multimedia-sound-designer",
+    "destination": "https://thecreativehub-bologna.com/academy/formazione-finanziata/multimedia-sound-designer",
     "statusCode": 301,
     "has": [
       {
@@ -310,7 +310,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/music-data-analyst-and-strategist",
-    "destination": "https://bologna-creativehub.it/academy/formazione-finanziata/music-data-analyst-and-strategist",
+    "destination": "https://thecreativehub-bologna.com/academy/formazione-finanziata/music-data-analyst-and-strategist",
     "statusCode": 301,
     "has": [
       {
@@ -321,7 +321,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/sistemi-di-suono-immersivo",
-    "destination": "https://bologna-creativehub.it/academy/formazione-finanziata/sound-design-immersivo",
+    "destination": "https://thecreativehub-bologna.com/academy/formazione-finanziata/sound-design-immersivo",
     "statusCode": 301,
     "has": [
       {
@@ -332,7 +332,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/open-day",
-    "destination": "https://bologna-creativehub.it/academy/open-day",
+    "destination": "https://thecreativehub-bologna.com/academy/open-day",
     "statusCode": 301,
     "has": [
       {
@@ -343,7 +343,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/open-day-custom",
-    "destination": "https://bologna-creativehub.it/academy/open-day",
+    "destination": "https://thecreativehub-bologna.com/academy/open-day",
     "statusCode": 301,
     "has": [
       {
@@ -354,7 +354,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/career-service",
-    "destination": "https://bologna-creativehub.it/academy/stage-placement",
+    "destination": "https://thecreativehub-bologna.com/academy/stage-placement",
     "statusCode": 301,
     "has": [
       {
@@ -365,7 +365,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/stage",
-    "destination": "https://bologna-creativehub.it/academy/stage-placement",
+    "destination": "https://thecreativehub-bologna.com/academy/stage-placement",
     "statusCode": 301,
     "has": [
       {
@@ -376,7 +376,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/servizi-agli-studenti",
-    "destination": "https://bologna-creativehub.it/academy/servizi-studenti",
+    "destination": "https://thecreativehub-bologna.com/academy/servizi-studenti",
     "statusCode": 301,
     "has": [
       {
@@ -387,7 +387,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/borse-di-studio",
-    "destination": "https://bologna-creativehub.it/academy/servizi-studenti",
+    "destination": "https://thecreativehub-bologna.com/academy/servizi-studenti",
     "statusCode": 301,
     "has": [
       {
@@ -398,7 +398,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/erasmus",
-    "destination": "https://bologna-creativehub.it/academy/servizi-studenti",
+    "destination": "https://thecreativehub-bologna.com/academy/servizi-studenti",
     "statusCode": 301,
     "has": [
       {
@@ -409,7 +409,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/international",
-    "destination": "https://bologna-creativehub.it/en/academy",
+    "destination": "https://thecreativehub-bologna.com/en/academy",
     "statusCode": 301,
     "has": [
       {
@@ -420,7 +420,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/testimonianze",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -431,7 +431,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/centro-estivo",
-    "destination": "https://bologna-creativehub.it/academy/corsi-custom",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-custom",
     "statusCode": 301,
     "has": [
       {
@@ -442,7 +442,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/governance",
-    "destination": "https://bologna-creativehub.it/chi-siamo/governance",
+    "destination": "https://thecreativehub-bologna.com/chi-siamo/governance",
     "statusCode": 301,
     "has": [
       {
@@ -453,7 +453,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/contatti",
-    "destination": "https://bologna-creativehub.it/chi-siamo",
+    "destination": "https://thecreativehub-bologna.com/chi-siamo",
     "statusCode": 301,
     "has": [
       {
@@ -464,7 +464,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/",
-    "destination": "https://bologna-creativehub.it/academy/corsi-custom",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-custom",
     "statusCode": 301,
     "has": [
       {
@@ -475,7 +475,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/chitarra",
-    "destination": "https://bologna-creativehub.it/academy/corso-custom-chitarra",
+    "destination": "https://thecreativehub-bologna.com/academy/corso-custom-chitarra",
     "statusCode": 301,
     "has": [
       {
@@ -486,7 +486,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/basso",
-    "destination": "https://bologna-creativehub.it/academy/corso-custom-basso",
+    "destination": "https://thecreativehub-bologna.com/academy/corso-custom-basso",
     "statusCode": 301,
     "has": [
       {
@@ -497,7 +497,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/pianoforte-e-tastiere",
-    "destination": "https://bologna-creativehub.it/academy/corso-custom-pianoforte-tastiere",
+    "destination": "https://thecreativehub-bologna.com/academy/corso-custom-pianoforte-tastiere",
     "statusCode": 301,
     "has": [
       {
@@ -508,7 +508,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/batteria",
-    "destination": "https://bologna-creativehub.it/academy/corso-custom-batteria-percussioni",
+    "destination": "https://thecreativehub-bologna.com/academy/corso-custom-batteria-percussioni",
     "statusCode": 301,
     "has": [
       {
@@ -519,7 +519,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/production",
-    "destination": "https://bologna-creativehub.it/academy/corso-custom-produzione-musicale",
+    "destination": "https://thecreativehub-bologna.com/academy/corso-custom-produzione-musicale",
     "statusCode": 301,
     "has": [
       {
@@ -530,7 +530,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/",
-    "destination": "https://bologna-creativehub.it/studios",
+    "destination": "https://thecreativehub-bologna.com/studios",
     "statusCode": 301,
     "has": [
       {
@@ -541,7 +541,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/chi-siamo",
-    "destination": "https://bologna-creativehub.it/studios",
+    "destination": "https://thecreativehub-bologna.com/studios",
     "statusCode": 301,
     "has": [
       {
@@ -552,7 +552,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/contatti",
-    "destination": "https://bologna-creativehub.it/studios",
+    "destination": "https://thecreativehub-bologna.com/studios",
     "statusCode": 301,
     "has": [
       {
@@ -563,7 +563,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -574,7 +574,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/batteria-per-adulti",
-    "destination": "https://bologna-creativehub.it/academy/corso-custom-batteria-percussioni",
+    "destination": "https://thecreativehub-bologna.com/academy/corso-custom-batteria-percussioni",
     "statusCode": 301,
     "has": [
       {
@@ -585,7 +585,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/archi-per-adulti",
-    "destination": "https://bologna-creativehub.it/academy/corsi-custom",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-custom",
     "statusCode": 301,
     "has": [
       {
@@ -596,7 +596,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/fiati-per-adulti",
-    "destination": "https://bologna-creativehub.it/academy/corsi-custom",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-custom",
     "statusCode": 301,
     "has": [
       {
@@ -607,7 +607,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/courses/:path*",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1173,7 +1173,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/",
-    "destination": "https://bologna-creativehub.it/en/academy",
+    "destination": "https://thecreativehub-bologna.com/en/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1184,7 +1184,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/about-us",
-    "destination": "https://bologna-creativehub.it/en/chi-siamo",
+    "destination": "https://thecreativehub-bologna.com/en/chi-siamo",
     "statusCode": 301,
     "has": [
       {
@@ -1195,7 +1195,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/welcome",
-    "destination": "https://bologna-creativehub.it/en/academy",
+    "destination": "https://thecreativehub-bologna.com/en/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1206,7 +1206,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/why-choose-us",
-    "destination": "https://bologna-creativehub.it/en/academy",
+    "destination": "https://thecreativehub-bologna.com/en/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1217,7 +1217,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/courses",
-    "destination": "https://bologna-creativehub.it/en/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/en/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -1228,7 +1228,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/undergraduate",
-    "destination": "https://bologna-creativehub.it/en/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/en/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -1239,7 +1239,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/postgraduate",
-    "destination": "https://bologna-creativehub.it/en/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/en/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -1250,7 +1250,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/diploma",
-    "destination": "https://bologna-creativehub.it/en/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/en/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -1261,7 +1261,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/international-qualifications",
-    "destination": "https://bologna-creativehub.it/en/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/en/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -1272,7 +1272,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/faculty",
-    "destination": "https://bologna-creativehub.it/en/academy",
+    "destination": "https://thecreativehub-bologna.com/en/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1283,7 +1283,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/facilities",
-    "destination": "https://bologna-creativehub.it/en/academy",
+    "destination": "https://thecreativehub-bologna.com/en/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1294,7 +1294,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/visiting-artists",
-    "destination": "https://bologna-creativehub.it/en/academy",
+    "destination": "https://thecreativehub-bologna.com/en/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1305,7 +1305,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/team",
-    "destination": "https://bologna-creativehub.it/en/chi-siamo",
+    "destination": "https://thecreativehub-bologna.com/en/chi-siamo",
     "statusCode": 301,
     "has": [
       {
@@ -1316,7 +1316,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/contact",
-    "destination": "https://bologna-creativehub.it/en/chi-siamo",
+    "destination": "https://thecreativehub-bologna.com/en/chi-siamo",
     "statusCode": 301,
     "has": [
       {
@@ -1327,7 +1327,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/alumni-success-stories",
-    "destination": "https://bologna-creativehub.it/en/academy/stage-placement",
+    "destination": "https://thecreativehub-bologna.com/en/academy/stage-placement",
     "statusCode": 301,
     "has": [
       {
@@ -1338,7 +1338,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/artist-development-center",
-    "destination": "https://bologna-creativehub.it/en/academy/stage-placement",
+    "destination": "https://thecreativehub-bologna.com/en/academy/stage-placement",
     "statusCode": 301,
     "has": [
       {
@@ -1349,7 +1349,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/student-services",
-    "destination": "https://bologna-creativehub.it/en/academy/servizi-studenti",
+    "destination": "https://thecreativehub-bologna.com/en/academy/servizi-studenti",
     "statusCode": 301,
     "has": [
       {
@@ -1360,7 +1360,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/scolarship",
-    "destination": "https://bologna-creativehub.it/en/academy/servizi-studenti",
+    "destination": "https://thecreativehub-bologna.com/en/academy/servizi-studenti",
     "statusCode": 301,
     "has": [
       {
@@ -1371,7 +1371,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/erasmus",
-    "destination": "https://bologna-creativehub.it/en/academy/servizi-studenti",
+    "destination": "https://thecreativehub-bologna.com/en/academy/servizi-studenti",
     "statusCode": 301,
     "has": [
       {
@@ -1382,7 +1382,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/living-in-bologna-housing-and-visa",
-    "destination": "https://bologna-creativehub.it/en/academy/servizi-studenti",
+    "destination": "https://thecreativehub-bologna.com/en/academy/servizi-studenti",
     "statusCode": 301,
     "has": [
       {
@@ -1393,7 +1393,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/privacy-policy",
-    "destination": "https://bologna-creativehub.it/en/privacy",
+    "destination": "https://thecreativehub-bologna.com/en/privacy",
     "statusCode": 301,
     "has": [
       {
@@ -1404,7 +1404,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/cookie-policy",
-    "destination": "https://bologna-creativehub.it/en/cookie",
+    "destination": "https://thecreativehub-bologna.com/en/cookie",
     "statusCode": 301,
     "has": [
       {
@@ -1415,7 +1415,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/home-ita",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1426,7 +1426,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/benvenuti-nellaccademia",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1437,7 +1437,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/perche-sceglierci",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1448,7 +1448,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/chi-siamo",
-    "destination": "https://bologna-creativehub.it/chi-siamo",
+    "destination": "https://thecreativehub-bologna.com/chi-siamo",
     "statusCode": 301,
     "has": [
       {
@@ -1459,7 +1459,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/il-team",
-    "destination": "https://bologna-creativehub.it/chi-siamo",
+    "destination": "https://thecreativehub-bologna.com/chi-siamo",
     "statusCode": 301,
     "has": [
       {
@@ -1470,7 +1470,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/contatti",
-    "destination": "https://bologna-creativehub.it/chi-siamo",
+    "destination": "https://thecreativehub-bologna.com/chi-siamo",
     "statusCode": 301,
     "has": [
       {
@@ -1481,7 +1481,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/corsi",
-    "destination": "https://bologna-creativehub.it/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -1492,7 +1492,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/percorsi-universitari",
-    "destination": "https://bologna-creativehub.it/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -1503,7 +1503,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/post-laurea",
-    "destination": "https://bologna-creativehub.it/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -1514,7 +1514,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/diplomi",
-    "destination": "https://bologna-creativehub.it/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -1525,7 +1525,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/qualifiche-internazionali",
-    "destination": "https://bologna-creativehub.it/academy/corsi-universitari",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-universitari",
     "statusCode": 301,
     "has": [
       {
@@ -1536,7 +1536,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/facolta",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1547,7 +1547,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/la-struttura",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1558,7 +1558,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/artisti-ospiti",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1569,7 +1569,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/storie-di-successo",
-    "destination": "https://bologna-creativehub.it/academy/stage-placement",
+    "destination": "https://thecreativehub-bologna.com/academy/stage-placement",
     "statusCode": 301,
     "has": [
       {
@@ -1580,7 +1580,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/centro-sviluppo-artisti",
-    "destination": "https://bologna-creativehub.it/academy/stage-placement",
+    "destination": "https://thecreativehub-bologna.com/academy/stage-placement",
     "statusCode": 301,
     "has": [
       {
@@ -1591,7 +1591,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/servizi-per-studenti",
-    "destination": "https://bologna-creativehub.it/academy/servizi-studenti",
+    "destination": "https://thecreativehub-bologna.com/academy/servizi-studenti",
     "statusCode": 301,
     "has": [
       {
@@ -1602,7 +1602,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/borse-di-studio",
-    "destination": "https://bologna-creativehub.it/academy/servizi-studenti",
+    "destination": "https://thecreativehub-bologna.com/academy/servizi-studenti",
     "statusCode": 301,
     "has": [
       {
@@ -1613,7 +1613,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/esperienza-erasmus",
-    "destination": "https://bologna-creativehub.it/academy/servizi-studenti",
+    "destination": "https://thecreativehub-bologna.com/academy/servizi-studenti",
     "statusCode": 301,
     "has": [
       {
@@ -1624,7 +1624,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/it/vivere-a-bologna",
-    "destination": "https://bologna-creativehub.it/academy/servizi-studenti",
+    "destination": "https://thecreativehub-bologna.com/academy/servizi-studenti",
     "statusCode": 301,
     "has": [
       {
@@ -1635,7 +1635,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1646,7 +1646,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/:path*",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1657,7 +1657,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/:path*",
-    "destination": "https://bologna-creativehub.it/academy/corsi-custom",
+    "destination": "https://thecreativehub-bologna.com/academy/corsi-custom",
     "statusCode": 301,
     "has": [
       {
@@ -1668,7 +1668,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/:path*",
-    "destination": "https://bologna-creativehub.it/studios",
+    "destination": "https://thecreativehub-bologna.com/studios",
     "statusCode": 301,
     "has": [
       {
@@ -1679,7 +1679,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/:path*",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1690,7 +1690,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/:path*",
-    "destination": "https://bologna-creativehub.it/en/academy",
+    "destination": "https://thecreativehub-bologna.com/en/academy",
     "statusCode": 301,
     "has": [
       {
@@ -1701,7 +1701,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/:path*",
-    "destination": "https://bologna-creativehub.it/academy",
+    "destination": "https://thecreativehub-bologna.com/academy",
     "statusCode": 301,
     "has": [
       {

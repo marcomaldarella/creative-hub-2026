@@ -4,7 +4,7 @@ import { TOPIC_PATHS } from '@/lib/topics'
 import { getBookableProducts } from '@/lib/woocommerce'
 import { EDITORIAL_ATTIVO } from '@/lib/flags'
 
-const BASE = 'https://bologna-creativehub.it'
+const BASE = 'https://thecreativehub-bologna.com'
 
 const SECTIONS = [
   '',

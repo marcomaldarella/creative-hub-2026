@@ -42,7 +42,7 @@ const swiss = Zalando_Sans({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://bologna-creativehub.it'),
+  metadataBase: new URL('https://thecreativehub-bologna.com'),
   title: {
     default: 'creativehub — bologna',
     template: '%s — creativehub',
@@ -78,7 +78,7 @@ const ORG_JSONLD = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
   name: 'Creative Hub Bologna',
-  url: 'https://bologna-creativehub.it',
+  url: 'https://thecreativehub-bologna.com',
   email: 'hello@bologna-creativehub.it',
   telephone: '+39 051 6313706',
   foundingDate: '1999',

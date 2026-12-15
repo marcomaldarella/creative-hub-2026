@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
          /studios e tutte le pagine degli studi di registrazione */
       disallow: ['/admin', '/studio$'],
     },
-    sitemap: 'https://bologna-creativehub.it/sitemap.xml',
+    sitemap: 'https://thecreativehub-bologna.com/sitemap.xml',
   }
 }
