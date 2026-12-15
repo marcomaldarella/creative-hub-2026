@@ -152,7 +152,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
           tl.fromTo(
             glifi,
             { y: 150 },
-            { y: 0, duration: 0.32, ease: 'power3.out', stagger: 0.016 },
+            /* rev Marco 15/12: montaggio più rapido — lettere e
+               stagger accorciati di un terzo */
+            { y: 0, duration: 0.24, ease: 'power3.out', stagger: 0.011 },
             '<'
           )
           /* 2 — la cornice si disegna in DUE rami che partono insieme
@@ -173,10 +175,10 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
               {
                 strokeDasharray: '0.5 0 0.5 1',
                 scale: 1,
-                duration: 0.7,
+                duration: 0.46,
                 ease: 'power1.inOut',
               },
-              '-=0.08'
+              '-=0.1'
             )
           }
           /* 3 — la testata: le tre righe del marchio generale una dopo
@@ -188,11 +190,11 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
               {
                 yPercent: 0,
                 autoAlpha: 1,
-                duration: 0.22,
+                duration: 0.18,
                 ease: 'power2.out',
-                stagger: 0.05,
+                stagger: 0.035,
               },
-              '-=0.14'
+              '-=0.16'
             )
           }
         }
