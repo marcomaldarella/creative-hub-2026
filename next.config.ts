@@ -1,6 +1,7 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 import { redirectsWordPress } from "./lib/redirects-wp";
+import { redirectsVecchiDomini } from "./lib/redirects-vecchi-domini";
 
 // c'è un package-lock.json sciolto in ~ — senza root esplicita Turbopack
 // sceglierebbe la home come workspace root. __dirname non è affidabile nel
@@ -68,8 +69,16 @@ const nextConfig: NextConfig = {
       },
     ]);
     // vecchi URL del sito WordPress (go-live dic 2026): la mappa sta in
-    // lib/redirects-wp.ts
-    return [...merged, ...prenota, ...finanziati, ...redirectsWordPress];
+    // lib/redirects-wp.ts. Il file del cliente (redirects-vecchi-domini)
+    // viene PRIMA: a parità di source la sua destinazione vince, e porta
+    // anche le regole host per i 6 vecchi domini.
+    return [
+      ...merged,
+      ...prenota,
+      ...finanziati,
+      ...redirectsVecchiDomini,
+      ...redirectsWordPress,
+    ];
   },
 };
 
