@@ -198,7 +198,11 @@ async function saveToSanity(
 ): Promise<void> {
   const token = process.env.SANITY_WRITE_TOKEN
   if (!token) return
+  /* _id con un PUNTO: Sanity tratta questi documenti come privati e il
+     client anonimo non li vede, anche se il dataset è pubblico. Qui
+     dentro ci sono nome, email e telefono di chi scrive. */
   const doc = {
+    _id: `formSubmission.${crypto.randomUUID()}`,
     _type: 'formSubmission',
     form,
     name: (fields.nome ?? fields.name ?? '').trim(),
