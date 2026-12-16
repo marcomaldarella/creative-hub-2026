@@ -2502,6 +2502,13 @@
     ],
     "navPrev": "sezione precedente",
     "navNext": "sezione successiva",
+    "galleryKicker": "le lezioni, per immagini",
+    "galleryTitle": "Dentro l'aula.",
+    "galleryAlt": "Le lezioni di {corso} al Creative Hub — foto {n}",
+    "galleryNavLabel": "foto",
+    "galleryPrev": "foto precedenti",
+    "galleryNext": "altre foto",
+    "galleryHint": "scorri per vedere tutte le foto",
     "teachersNav": {
       "prev": "insegnante precedente",
       "next": "insegnante successivo",

@@ -12,6 +12,7 @@ import {
   LessonPrefill,
   type LessonVariant,
 } from '@/components/sections/LessonForm'
+import { PhotoStrip } from '@/components/sections/PhotoStrip'
 import { PointsAccordion } from '@/components/sections/PointsAccordion'
 import { courseHref } from '@/lib/courses'
 import {
@@ -126,6 +127,19 @@ export function LessonScreen({
     video: tc.videoUrl ?? '',
   }))
 
+  /* la galleria del corso caricata in Sanity: il nastro foto della
+     pagina (prima non compariva da nessuna parte) */
+  const galleryPhotos = (course.gallery ?? [])
+    .filter((g) => g?.asset)
+    .map((g, i) => ({
+      src: urlFor(g).width(1600).height(1200).fit('crop').auto('format').url(),
+      width: 1600,
+      height: 1200,
+      alt: t.lesson.galleryAlt
+        .replace('{corso}', l(course.title, locale) ?? '')
+        .replace('{n}', String(i + 1)),
+    }))
+
   const slugNow = course.slug?.current ?? ''
   const facesTpl =
     (t.lesson.facesBySlug as Record<string, string>)[slugNow] ??
@@ -207,6 +221,7 @@ export function LessonScreen({
     metodo.length > 0 && { id: 'metodo', label: t.lesson.metodoKicker },
     teachers.length > 0 && { id: 'docenti', label: t.lesson.teachersKicker },
     audience.length > 0 && { id: 'per-chi', label: t.lesson.audience.kicker },
+    galleryPhotos.length > 0 && { id: 'foto', label: t.lesson.galleryNavLabel },
     skills.length > 0 && { id: 'impari', label: t.lesson.skillsKicker },
     modi.length > 0 && { id: 'modi', label: t.lesson.modiKicker },
     come.length > 0 && { id: 'come', label: t.lesson.comeKicker },
@@ -475,6 +490,28 @@ export function LessonScreen({
                   </div>
                 ))}
               </RevealGroup>
+            </section>
+          </>
+        )}
+
+        {/* ————— le lezioni, per immagini: la galleria del corso ————— */}
+        {galleryPhotos.length > 0 && (
+          <>
+            <Rule
+              left={String(++n).padStart(2, '0')}
+              right={t.lesson.galleryKicker}
+            />
+            <section id="foto" className={styles.sez}>
+              <PhotoStrip
+                kicker={kick(n, t.lesson.galleryKicker)}
+                title={t.lesson.galleryTitle}
+                labels={{
+                  prev: t.lesson.galleryPrev,
+                  next: t.lesson.galleryNext,
+                  hint: t.lesson.galleryHint,
+                }}
+                photos={galleryPhotos}
+              />
             </section>
           </>
         )}

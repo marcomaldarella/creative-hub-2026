@@ -2501,6 +2501,13 @@
     ],
     "navPrev": "previous section",
     "navNext": "next section",
+    "galleryKicker": "the lessons, in pictures",
+    "galleryTitle": "Inside the room.",
+    "galleryAlt": "{corso} lessons at Creative Hub — photo {n}",
+    "galleryNavLabel": "photos",
+    "galleryPrev": "previous photos",
+    "galleryNext": "more photos",
+    "galleryHint": "scroll to see every photo",
     "teachersNav": {
       "prev": "previous teacher",
       "next": "next teacher",

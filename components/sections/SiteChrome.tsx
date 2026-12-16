@@ -176,7 +176,7 @@ export async function SiteChrome({
          scrivanie (box podcasting/production/drum, palco): il cliente non
          trovava da dove si prenota un box (feedback 8/11) */
       anchors: [
-        'coworking',
+        null,
         'co-playing',
         '/coworking/prenota',
         'sale-eventi',
