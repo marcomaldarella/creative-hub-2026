@@ -5,6 +5,10 @@
  * (28 pagine IT + 11 EN): quelli con link esterni, backlink e posizioni su
  * Google. Vanno tenuti in piedi finché esistono, cioè per sempre.
  *
+ * Aggiunta 17/12/2026: anche gli URL della generazione PRECEDENTE del
+ * sito, ricavati dalle catture Wayback 2021–2023 passandole tutte contro
+ * il dominio nuovo e tenendo quelle che facevano 404.
+ *
  * Le pagine del negozio non spariscono: il WordPress continua a vendere
  * dal suo sottodominio (vedi docs/wp/go-live-sottodominio.sh) e i vecchi
  * indirizzi ci puntano in 301.
@@ -53,6 +57,13 @@ const PAGINE_IT: Record<string, string> = {
   'il-digital-badge-presentazione-interna': '/',
   /* il magazine è spento: le news tornano in home */
   news: '/',
+  /* GENERAZIONE PRECEDENTE del sito (catture Wayback 2021–2023, già
+     fuori dalla sitemap WP del 05/12/2026): Google le ha quasi
+     certamente lasciate cadere, ma sono tre righe e tolgono un 404 a
+     chi atterra da un link o da un backlink vecchio */
+  about: '/chi-siamo',
+  community: '/coworking',
+  'note-legali': '/privacy',
 }
 
 /** vecchio slug WP in inglese → percorso nuovo (il prefisso /en lo
@@ -69,6 +80,22 @@ const PAGINE_EN: Record<string, string> = {
   calls: '/innovazione/bandi',
   'book-now-eng': '/coworking/prenota',
   'news-eng': '',
+  /* generazione precedente, come sopra: il WP inglese di allora aveva
+     slug senza il suffisso -eng */
+  home_en: '',
+  about_eng: '/chi-siamo',
+  community_eng: '/coworking',
+  spaces: '/coworking',
+  learning: '/academy',
+  booking: '/coworking/prenota',
+  /* archivi per categoria del WP inglese. Bandi e corsi hanno un erede
+     vero; eventi e news no, perché l'editorial è spento, quindi tornano
+     in home come /en/news-eng */
+  'category/calls': '/innovazione/bandi',
+  'category/courses': '/academy',
+  'category/eventi-en': '',
+  'category/events-en': '',
+  'category/news-en': '',
 }
 
 /**
@@ -104,6 +131,13 @@ export const redirectsWordPress: Redirect[] = [
   {
     source: '/categoria-prodotto/:slug',
     destination: `${SHOP}/categoria-prodotto/:slug`,
+    permanent: true,
+  },
+  /* le sottopagine dell'account (password dimenticata, ordini, indirizzi)
+     non le prende la regola secca /mio-account del negozio */
+  {
+    source: '/mio-account/:slug*',
+    destination: `${SHOP}/mio-account/:slug*`,
     permanent: true,
   },
   ...Object.entries(PAGINE_IT).map(([slug, destination]) => ({
