@@ -8,6 +8,15 @@
  * shop.bologna-creativehub.it: ci sono ordini, account e prenotazioni
  * veri che devono continuare a funzionare.
  *
+ * SECONDA CORREZIONE (17/12/2026), dopo una segnalazione dal vivo: 62
+ * regole — i vecchi URL delle news — portavano dentro /magazine, che è
+ * spento e contiene ancora articoli demo con firme inventate. Chi
+ * cliccava un vecchio risultato su Google (es. «wow presenta bruno
+ * germano») atterrava su una pagina categoria praticamente vuota. Ora
+ * ognuna punta alla sezione viva che le somiglia: gli eventi b2b e di
+ * sistema a /innovazione, corsi e masterclass a /academy, indici e feed
+ * in home. La lingua la conserva il prefisso /en.
+ *
  * Le regole con `has` host scattano solo quando quel dominio è
  * agganciato al progetto Vercel; fino ad allora sono inerti.
  * I catch-all dei vecchi domini stanno in fondo, come nel file del
@@ -653,7 +662,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/news",
-    "destination": "/magazine",
+    "destination": "/",
     "statusCode": 301
   },
   {
@@ -718,17 +727,17 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/evento-inaugurazione-creative-hub",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/",
     "statusCode": 301
   },
   {
     "source": "/programma-dellevento",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/",
     "statusCode": 301
   },
   {
     "source": "/inaugurazione-studio-di-registrazione",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/studios",
     "statusCode": 301
   },
   {
@@ -753,17 +762,17 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/category/news",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/",
     "statusCode": 301
   },
   {
     "source": "/category/eventi",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/",
     "statusCode": 301
   },
   {
     "source": "/category/events",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/",
     "statusCode": 301
   },
   {
@@ -783,7 +792,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/feed",
-    "destination": "/magazine",
+    "destination": "/",
     "statusCode": 301
   },
   {
@@ -848,172 +857,172 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/one-day-more-un-giorno-in-piu",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/academy",
     "statusCode": 301
   },
   {
     "source": "/battiti-creativi-2022-23",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/academy",
     "statusCode": 301
   },
   {
     "source": "/grande-evento-inaugurale-chb",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/",
     "statusCode": 301
   },
   {
     "source": "/creative-industries-b2b-meeting-28-ottobre",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/investor-day-dellarete-in-er",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/creative-industries-b2b-meeting-13-gennaio",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/creative-industries-b2b-meeting-17-marzo",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/creative-hub-bologna-partecipa-al-primo-creators-day",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/",
     "statusCode": 301
   },
   {
     "source": "/wow-presenta-andrea-campi",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/academy",
     "statusCode": 301
   },
   {
     "source": "/wow-presenta-federico-pepe",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/academy",
     "statusCode": 301
   },
   {
     "source": "/wow-presenta-bruno-germano",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/academy",
     "statusCode": 301
   },
   {
     "source": "/bologna-tech-week-talk-sviluppo-tecnologico-e-nuovi-modelli-di-business-nelle-icc",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/techstyle-hub-digitalizzazione-di-ambienti-per-un-metaverso-a-misura-di-fashion-show-e-spettacolo-dal-vivo",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/metaverso-per-le-imprese-culturali-e-creative",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/soundcheck-incontri-b2b-prossima-data-30-ottobre-2024",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/soundcheck-incontri-b2b-per-le-creative-industries-4-dicembre-2024",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/ecommerce-ideas-a-cura-di-maria-luisa-durso-9-dicembre-2024",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/fantamusica-presentazione-a-cura-di-bubble-11-dicembre-2024",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/mntf-music-and-new-technologies-forum",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/game-in-bo",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/evento-tailoring-the-future-arte-e-tecnologia-per-lindustria-del-fashion",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/evento-we-make-the-future-per-linnovazione-digitale-e-tecnologica",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/evento-r2b",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/evento-h2-now",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/evento-tecnologie-critiche-e-space-economy",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/evento-terre-rare-sono-davvero-cosi-rare",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/evento-dalla-realta-virtuale-allai-nuove-opportunita-per-la-trasformazione-digitale-con-er2digit",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/evento-pitch-day-idee-in-scena-nuove-opportunita",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/pact-for-skills",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/evento-la-citta-del-domani-tecnologie-e-strategie-per-una-mobilita-che-cambia",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
     "source": "/wow-alessandro-ceccarelli-al-creative-hub-bologna",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/academy",
     "statusCode": 301
   },
   {
     "source": "/creative-hub-bologna-in-sanremo-talk-about-the-sync",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/academy",
     "statusCode": 301
   },
   {
     "source": "/santoianni-in-tour-al-creative-hub-di-bologna",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/academy",
     "statusCode": 301
   },
   {
     "source": "/innovazione-culturale-icc-e-nuovi-approcci-digitali",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/innovazione",
     "statusCode": 301
   },
   {
@@ -1033,7 +1042,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/en/news-eng",
-    "destination": "/magazine",
+    "destination": "/en",
     "statusCode": 301
   },
   {
@@ -1073,92 +1082,92 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/en/via-al-progetto-digital-corner-grazie-al-finanziamento-del-mise-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/innovazione",
     "statusCode": 301
   },
   {
     "source": "/en/comunicare-sul-web-con-gli-strumenti-del-digital-marketing-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/academy",
     "statusCode": 301
   },
   {
     "source": "/en/la-promozione-live-e-discografica-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/academy",
     "statusCode": 301
   },
   {
     "source": "/en/modellazione-3d-e-realta-virtuale-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/academy",
     "statusCode": 301
   },
   {
     "source": "/en/one-day-more-un-giorno-in-piu-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/academy",
     "statusCode": 301
   },
   {
     "source": "/en/metropolitan-sound-experiences",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/academy",
     "statusCode": 301
   },
   {
     "source": "/en/musica-e-libraries-per-immagini",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/academy",
     "statusCode": 301
   },
   {
     "source": "/en/creative-industries-b2b-meeting",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/innovazione",
     "statusCode": 301
   },
   {
     "source": "/en/grande-evento-inaugurale-chb-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en",
     "statusCode": 301
   },
   {
     "source": "/en/battiti-creativi-2022-23-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/academy",
     "statusCode": 301
   },
   {
     "source": "/en/creative-industries-b2b-meeting-28-ottobre-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/innovazione",
     "statusCode": 301
   },
   {
     "source": "/en/investor-day-della-rete-in-er",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/innovazione",
     "statusCode": 301
   },
   {
     "source": "/en/creative-industries-b2b-meeting-13-gennaio-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/innovazione",
     "statusCode": 301
   },
   {
     "source": "/en/chb-entra-nelle-casa-delle-tecnologie-emergenti-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/innovazione/cte-cobo",
     "statusCode": 301
   },
   {
     "source": "/en/cherry-un-bando-tira-laltro-e-arsoluta-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/innovazione/bandi",
     "statusCode": 301
   },
   {
     "source": "/en/creative-industries-b2b-meeting-17-marzo-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/innovazione",
     "statusCode": 301
   },
   {
     "source": "/en/corso-linkedin-e-personal-branding-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en/academy",
     "statusCode": 301
   },
   {
     "source": "/en/creative-hub-bologna-partecipa-al-primo-creators-day-2",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en",
     "statusCode": 301
   },
   {
@@ -1168,7 +1177,7 @@ export const redirectsVecchiDomini: Rule[] = [
   },
   {
     "source": "/en/category/events",
-    "destination": "/magazine/categoria/eventi-news",
+    "destination": "/en",
     "statusCode": 301
   },
   {

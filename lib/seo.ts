@@ -1,10 +1,29 @@
 import type { Metadata } from 'next'
+import { EDITORIAL_ATTIVO } from './flags'
 import { localeHref, type Locale } from './i18n/config'
 import { getDictionary } from './i18n/dictionaries'
 import type { Topic, TopicBase } from './topics'
 
 /** dominio del sito live: serve negli @id assoluti dello structured data */
 export const SITE_URL = 'https://thecreativehub-bologna.com'
+
+/**
+ * Il noindex del magazine, da spargere nelle sue tre route.
+ *
+ * lib/flags prometteva già che una sezione spenta "dice ai motori di non
+ * indicizzarla", ma per l'editorial il meta non è mai esistito: la
+ * sezione era solo fuori da menu e sitemap, e intanto restava
+ * indicizzabile. Non è un dettaglio, perché 62 regole di redirect del
+ * file cliente ci portano dentro i vecchi URL delle news — Google ha
+ * decine di porte d'ingresso su articoli ancora demo, con firme
+ * inventate.
+ *
+ * `follow: true` di proposito: la pagina non va in indice ma i suoi link
+ * verso le sezioni vive vanno seguiti.
+ */
+export const robotsEditorial: Pick<Metadata, 'robots'> = EDITORIAL_ATTIVO
+  ? {}
+  : { robots: { index: false, follow: true } }
 
 /* canonical + hreflang PER PAGINA. Il layout non definisce più alternates
    globali: con un canonical fisso '/' tutto il sito si canonicalizzava

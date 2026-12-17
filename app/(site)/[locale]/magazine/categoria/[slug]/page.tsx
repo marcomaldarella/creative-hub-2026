@@ -6,7 +6,7 @@ import { CategoryBar } from '@/components/magazine/CategoryBar'
 import { SiteChrome } from '@/components/sections/SiteChrome'
 import { isLocale, localeHref } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionaries'
-import { pageAlternates } from '@/lib/seo'
+import { pageAlternates, robotsEditorial } from '@/lib/seo'
 import { l } from '@/lib/sanity/l'
 import { getAllCategories, getArticlesByCategory } from '@/lib/sanity/queries'
 import { matchesQuery } from '@/lib/search'
@@ -31,6 +31,7 @@ export async function generateMetadata({
     title: title ? `${title} — ${t.magazine.metaTitle}` : t.magazine.metaTitle,
     description: t.magazine.metaDescription,
     alternates: pageAlternates(locale, `/magazine/categoria/${slug}`),
+    ...robotsEditorial,
   }
 }
 
