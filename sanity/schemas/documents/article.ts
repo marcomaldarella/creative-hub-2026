@@ -66,7 +66,23 @@ export const article = defineType({
       by: [{ field: 'publishedAt', direction: 'desc' }],
     },
   ],
+  /* in lista: la copertina come miniatura e la data sotto il titolo.
+     Il sottotitolo era `author.name`, rimasto vuoto da quando gli
+     autori finti del seed sono stati cancellati; la data invece serve
+     davvero, perché gli articoli recuperati dal vecchio sito coprono
+     quattro anni e si distinguono solo per quella. */
   preview: {
-    select: { title: 'title.it', subtitle: 'author.name', media: 'coverImage' },
+    select: { title: 'title.it', data: 'publishedAt', media: 'coverImage' },
+    prepare: ({ title, data, media }) => ({
+      title,
+      subtitle: data
+        ? new Date(data).toLocaleDateString('it-IT', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          })
+        : 'senza data',
+      media,
+    }),
   },
 })

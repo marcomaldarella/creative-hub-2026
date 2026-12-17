@@ -65,7 +65,88 @@ export const structure: StructureResolver = (S) =>
           S.list()
             .title('Magazine')
             .items([
-              S.documentTypeListItem('article').title('Articoli'),
+              S.listItem()
+                .title('Tutti gli articoli')
+                .id('articoli-tutti')
+                .child(
+                  S.documentList()
+                    .title('Tutti gli articoli')
+                    .filter('_type == "article"')
+                    .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }])
+                ),
+              S.listItem()
+                .title('Per categoria')
+                .id('articoli-per-categoria')
+                /* la lista delle categorie è quella vera dei documenti,
+                   non un elenco scritto a mano: se ne aggiungi una dallo
+                   studio compare qui da sola */
+                .child(
+                  S.documentTypeList('category')
+                    .title('Per categoria')
+                    .child((categoryId) =>
+                      S.documentList()
+                        .title('Articoli della categoria')
+                        .filter('_type == "article" && $categoryId in categories[]._ref')
+                        .params({ categoryId })
+                        .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }])
+                    )
+                ),
+              S.listItem()
+                .title('Per anno')
+                .id('articoli-per-anno')
+                .child(
+                  S.list()
+                    .title('Per anno')
+                    .items(
+                      /* dall'anno del pezzo più vecchio recuperato fino a
+                         quello corrente, calcolati al volo: nessuna lista
+                         da aggiornare a gennaio */
+                      Array.from(
+                        { length: new Date().getFullYear() - 2022 + 1 },
+                        (_, i) => 2022 + i
+                      )
+                        .reverse()
+                        .map((anno) =>
+                          S.listItem()
+                            .title(String(anno))
+                            .id(`articoli-${anno}`)
+                            .child(
+                              S.documentList()
+                                .title(`Articoli ${anno}`)
+                                .filter(
+                                  '_type == "article" && publishedAt >= $da && publishedAt < $a'
+                                )
+                                .params({ da: `${anno}-01-01`, a: `${anno + 1}-01-01` })
+                                .defaultOrdering([
+                                  { field: 'publishedAt', direction: 'desc' },
+                                ])
+                            )
+                        )
+                    )
+                ),
+              S.divider(),
+              S.listItem()
+                .title('Senza copertina')
+                .id('articoli-senza-copertina')
+                /* la lista di lavoro: i pezzi recuperati dal vecchio sito
+                   che una foto non ce l'avevano. Si aprono da qui e si
+                   trascina l'immagine nel campo Copertina */
+                .child(
+                  S.documentList()
+                    .title('Senza copertina')
+                    .filter('_type == "article" && !defined(coverImage)')
+                    .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }])
+                ),
+              S.listItem()
+                .title('In evidenza')
+                .id('articoli-in-evidenza')
+                .child(
+                  S.documentList()
+                    .title('In evidenza')
+                    .filter('_type == "article" && featured == true')
+                    .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }])
+                ),
+              S.divider(),
               S.documentTypeListItem('category').title('Categorie'),
               S.documentTypeListItem('author').title('Autori'),
             ])
