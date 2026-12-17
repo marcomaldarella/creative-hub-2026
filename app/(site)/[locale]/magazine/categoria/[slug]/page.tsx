@@ -6,7 +6,7 @@ import { CategoryBar } from '@/components/magazine/CategoryBar'
 import { SiteChrome } from '@/components/sections/SiteChrome'
 import { isLocale, localeHref } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionaries'
-import { pageAlternates, robotsEditorial } from '@/lib/seo'
+import { magazineSpento, pageAlternates, robotsEditorial } from '@/lib/seo'
 import { l } from '@/lib/sanity/l'
 import { getAllCategories, getArticlesByCategory } from '@/lib/sanity/queries'
 import { matchesQuery } from '@/lib/search'
@@ -43,7 +43,7 @@ export default async function MagazineCategoryPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
   const { locale, slug } = await params
-  if (!isLocale(locale)) notFound()
+  if (!isLocale(locale) || magazineSpento) notFound()
   const t = getDictionary(locale)
   const { q } = await searchParams
   const query = typeof q === 'string' ? q : undefined

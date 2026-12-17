@@ -14,9 +14,12 @@ export const SITE_URL = 'https://thecreativehub-bologna.com'
  * indicizzarla", ma per l'editorial il meta non è mai esistito: la
  * sezione era solo fuori da menu e sitemap, e intanto restava
  * indicizzabile. Non è un dettaglio, perché 62 regole di redirect del
- * file cliente ci portano dentro i vecchi URL delle news — Google ha
- * decine di porte d'ingresso su articoli ancora demo, con firme
- * inventate.
+ * file cliente ci portavano dentro i vecchi URL delle news.
+ *
+ * Resta come seconda rete: da quando il magazine spento risponde 404
+ * (vedi `magazineSpento`) il meta non viene quasi mai servito, ma se un
+ * giorno si decidesse di riaprire le route senza riaccendere la sezione
+ * il noindex sarebbe di nuovo l'unica difesa.
  *
  * `follow: true` di proposito: la pagina non va in indice ma i suoi link
  * verso le sezioni vive vanno seguiti.
@@ -24,6 +27,21 @@ export const SITE_URL = 'https://thecreativehub-bologna.com'
 export const robotsEditorial: Pick<Metadata, 'robots'> = EDITORIAL_ATTIVO
   ? {}
   : { robots: { index: false, follow: true } }
+
+/**
+ * Col magazine spento le sue pagine non devono nemmeno aprirsi.
+ *
+ * lib/flags prevedeva che le route di una sezione spenta restassero in
+ * piedi "per chi ha il link". Reggeva finché su quel link non ci
+ * arrivava nessuno: col dominio nuovo la gente ci arrivava davvero, dai
+ * vecchi risultati Google, e trovava una pagina categoria con dentro un
+ * solo articolo demo. Una pagina vuota è peggio di un 404 — per chi
+ * legge e per Google, che su un 404 pulito toglie la URL dall'indice
+ * invece di tenersela.
+ *
+ * Si riapre da sé riaccendendo EDITORIAL_ATTIVO.
+ */
+export const magazineSpento = !EDITORIAL_ATTIVO
 
 /* canonical + hreflang PER PAGINA. Il layout non definisce più alternates
    globali: con un canonical fisso '/' tutto il sito si canonicalizzava

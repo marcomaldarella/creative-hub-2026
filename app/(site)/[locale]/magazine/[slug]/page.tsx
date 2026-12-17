@@ -13,7 +13,7 @@ import {
 import gradients from '@/components/magazine/gradients.module.css'
 import { isLocale, localeHref } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionaries'
-import { pageAlternates, robotsEditorial } from '@/lib/seo'
+import { magazineSpento, pageAlternates, robotsEditorial } from '@/lib/seo'
 import { l } from '@/lib/sanity/l'
 import { urlFor } from '@/lib/sanity/image'
 import {
@@ -71,7 +71,7 @@ async function getRelated(article: Article): Promise<Article[]> {
 
 export default async function ArticlePage({ params }: { params: Params }) {
   const { locale, slug } = await params
-  if (!isLocale(locale)) notFound()
+  if (!isLocale(locale) || magazineSpento) notFound()
   const t = getDictionary(locale)
 
   const article = await getArticleBySlug(slug)
