@@ -33,7 +33,8 @@ const PARTNERS = [
   {
     id: 'its-academy-adriano-olivetti',
     name: 'ITS Academy Adriano Olivetti',
-    url: 'https://www.itsadrianolivetti.it/',
+    /* senza url: itsadrianolivetti.it non risolve più (21/12/2026).
+       Se tornano online, rimettere l'indirizzo qui. */
   },
   {
     id: 'emilia-romagna-startup',
