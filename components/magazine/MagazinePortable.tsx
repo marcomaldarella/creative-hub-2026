@@ -50,6 +50,11 @@ function renderText(text: string): ReactNode {
 
 function renderSpan(span: PtSpan, markDefs: PtMarkDef[], key: string): ReactNode {
   let node: ReactNode = renderText(span.text ?? '')
+  /* Un solo <a> per span: negli articoli importati da WordPress capita che
+     lo stesso link arrivi come due markDef gemelli sullo stesso span (era un
+     <a> dentro un <a> nel vecchio HTML). Avvolgendoli entrambi si rigenera
+     l'annidamento, il browser lo spezza al parsing e l'hydration salta. */
+  let linked = false
 
   for (const mark of span.marks ?? []) {
     switch (mark) {
@@ -70,7 +75,8 @@ function renderSpan(span: PtSpan, markDefs: PtMarkDef[], key: string): ReactNode
         break
       default: {
         const def = markDefs.find((d) => d._key === mark)
-        if (def?._type === 'link' && typeof def.href === 'string') {
+        if (def?._type === 'link' && typeof def.href === 'string' && !linked) {
+          linked = true
           const external = /^https?:\/\//.test(def.href)
           node = (
             <a
