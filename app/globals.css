@@ -331,6 +331,16 @@ img { max-width: 100%; height: auto; display: block; }
   text-transform: uppercase;
 }
 
+/* Da mobile il titoletto scende: e' quasi sempre un breadcrumb a tre voci
+   ("-Academy · Corsi universitari · A.A. 27/28") e a 13px mangia tutta la
+   riga accanto al "torna a". (21/12) */
+@media (max-width: 860px) {
+  .titoletto {
+    font-size: 12px;
+    letter-spacing: -0.015em;
+  }
+}
+
 /* ————— SCROLLER: una sola grammatica per tutto ciò che scorre in
    orizzontale (nastri di card, file di voci nelle barre sticky, marquee
    infiniti, tabelle larghe). Utility globali come .wrap/.mono: si

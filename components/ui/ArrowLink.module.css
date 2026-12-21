@@ -12,6 +12,11 @@
      grandi e in grassetto, ovunque nel sito */
   font-size: 17px;
   font-weight: 700;
+  /* Più stretto del gap da 10 dei link normali (21/12): la freccia ↙ è
+     ruotata di 135°, la sua massa sta in basso a sinistra e il tracciato
+     SVG lascia già il 15% di vuoto per lato, quindi verso il testo lo
+     stacco si leggeva quasi doppio. */
+  gap: 6px;
 }
 
 .arrow {

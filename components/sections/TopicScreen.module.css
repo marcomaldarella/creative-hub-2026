@@ -910,19 +910,26 @@
     display: inline-flex;
     vertical-align: middle;
     margin-bottom: 0;
-    margin-right: 16px;
+    margin-right: 14px;
   }
 
+  /* Niente float (21/12). Il breadcrumb era "a filo del bordo destro"
+     (richiesta 28/10), ma quando non entrava accanto al "torna a" andava a
+     capo restando incollato a destra: sembrava rientrato di mezza pagina.
+     Da inline-flex senza float stanno sulla stessa riga quando ci stanno e,
+     quando il breadcrumb va a capo, si allinea a sinistra come tutto il
+     resto. Non basta rimpicciolire il testo: "-Academy · Corsi universitari
+     · A.A. 27/28" per stare in riga dovrebbe scendere sotto i 10px.
+     I contenitori non si toccano: in questi moduli .back a volte e' figlio
+     diretto della testata e a volte e' annidato in una griglia. */
   .back + .kicker {
     display: inline-flex;
     vertical-align: middle;
     margin-bottom: 0;
-    /* breadcrumb a filo col bordo destro del contenitore (28/10) */
-    float: right;
   }
 
   .back + .kicker + * {
-    clear: both;
+    display: block;
     margin-top: 14px;
   }
 
