@@ -26,6 +26,8 @@ const courseFields = groq`
   seoTitle, metaDescription, eyebrow, h1Sub, subtitle,
   editionStatus, order,
   skillsLede, skills, structureIntro, structure, admissionsKeys, admissions,
+  admissionsIntro, admissionsPerks, admissionsFees, admissionsPlans, admissionsBand,
+  marqueeMessages, studioCards,
   enrollment, selectionLede, selection, networkLede, network, faq,
   packages, packagesTerms,
   category->{ _id, _type, title, slug },

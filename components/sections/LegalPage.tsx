@@ -14,7 +14,7 @@ const DOCS: Record<Kind, Record<Locale, Doc>> = {
   privacy: {
     it: {
       title: 'Privacy policy',
-      updated: 'ultimo aggiornamento: luglio 2026',
+      updated: 'ultimo aggiornamento: dicembre 2026',
       sections: [
         {
           h: 'Titolare del trattamento',
@@ -44,14 +44,15 @@ const DOCS: Record<Kind, Record<Locale, Doc>> = {
         {
           h: 'Destinatari',
           p: [
-            'I dati possono essere trattati da fornitori tecnici che agiscono come responsabili del trattamento (hosting, piattaforma e-commerce per prenotazioni e acquisti, servizi email). Non vendiamo dati a terzi.',
+            'I dati possono essere trattati da fornitori tecnici che agiscono come responsabili del trattamento (hosting, piattaforma e-commerce per prenotazioni e acquisti, gestionale della segreteria didattica, servizi email). Non vendiamo dati a terzi.',
+            'Se acconsenti ai cookie di misurazione, i dati di navigazione raccolti dal pixel di Meta sono trattati anche da Meta Platforms Ireland Limited come titolare autonomo: dettagli, finalità e revoca nella cookie policy.',
           ],
         },
       ],
     },
     en: {
       title: 'Privacy policy',
-      updated: 'last updated: July 2026',
+      updated: 'last updated: December 2026',
       sections: [
         {
           h: 'Data controller',
@@ -81,7 +82,8 @@ const DOCS: Record<Kind, Record<Locale, Doc>> = {
         {
           h: 'Recipients',
           p: [
-            'Data may be processed by technical providers acting as processors (hosting, e-commerce platform for bookings and purchases, email services). We do not sell data to third parties.',
+            'Data may be processed by technical providers acting as processors (hosting, e-commerce platform for bookings and purchases, the academic office management system, email services). We do not sell data to third parties.',
+            'If you consent to measurement cookies, the browsing data collected by the Meta pixel is also processed by Meta Platforms Ireland Limited as an independent controller: details, purposes and withdrawal are in the cookie policy.',
           ],
         },
       ],
@@ -90,19 +92,28 @@ const DOCS: Record<Kind, Record<Locale, Doc>> = {
   cookie: {
     it: {
       title: 'Cookie policy',
-      updated: 'ultimo aggiornamento: luglio 2026',
+      updated: 'ultimo aggiornamento: dicembre 2026',
       sections: [
         {
           h: 'Cosa sono i cookie',
           p: [
-            'I cookie sono piccoli file di testo che i siti salvano sul tuo dispositivo. Questo sito utilizza esclusivamente cookie e tecnologie assimilate di tipo tecnico, necessari al funzionamento.',
+            'I cookie sono piccoli file di testo che i siti salvano sul tuo dispositivo. Questo sito usa cookie tecnici, necessari al funzionamento, e — soltanto se li accetti — i cookie di misurazione e profilazione del pixel di Meta. Finché non accetti, il pixel non viene nemmeno caricato: nessuna richiesta parte verso Meta.',
           ],
         },
         {
-          h: 'Cookie utilizzati da questo sito',
+          h: 'Cookie tecnici',
           p: [
-            'Preferenza tema (localStorage "theme"): ricorda la scelta light/dark. Chiusura avvisi (sessionStorage "topbar"): ricorda la chiusura della barra annunci per la sessione. Nessuno di questi identifica la persona né viene condiviso con terzi.',
-            'Il sito non utilizza cookie di profilazione né strumenti di analytics di terze parti. [da integrare se in futuro si aggiungono: elenco analitico, durata e finalità di ciascun cookie di terze parti]',
+            'Preferenza tema (localStorage "theme"): ricorda la scelta light/dark. Chiusura avvisi (sessionStorage "topbar"): ricorda la chiusura della barra annunci per la sessione. Scelta sui cookie (localStorage "cookie-ok"): ricorda se hai accettato o rifiutato, così non ti richiediamo il consenso a ogni pagina. Nessuno di questi identifica la persona né viene condiviso con terzi.',
+            'Questi strumenti sono necessari al funzionamento del sito e non richiedono consenso.',
+          ],
+        },
+        {
+          h: 'Cookie di misurazione e profilazione (Meta pixel)',
+          p: [
+            'Con il tuo consenso installiamo il pixel di Meta (Facebook e Instagram), che ci serve a capire quali annunci portano davvero a una richiesta di informazioni o a un\'iscrizione, e a mostrare gli annunci a chi ha già visitato il sito o pagine di corso. Sono trattamenti di profilazione: senza consenso non vengono attivati.',
+            'Cookie installati: "_fbp" (durata 3 mesi, identifica il browser per attribuire le conversioni) e "_fbc" (durata 3 mesi, scritto solo se arrivi da un annuncio, conserva l\'identificativo del clic). Sono cookie di prima parte, scritti sul dominio di questo sito ma letti dallo script di Meta.',
+            'Insieme all\'evento vengono inviati a Meta l\'indirizzo della pagina, il tipo di azione compiuta (visita, apertura di un form, invio di una richiesta) e, sulle schede corso, il corso a cui si riferisce. Non inviamo nome, email o telefono.',
+            'Terza parte: Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublino, che agisce come titolare autonomo per le proprie finalità pubblicitarie. Base giuridica: il tuo consenso (art. 6.1.a GDPR), revocabile in ogni momento. Il trasferimento di dati verso gli Stati Uniti avviene sulla base della decisione di adeguatezza UE-USA.',
           ],
         },
         {
@@ -112,28 +123,38 @@ const DOCS: Record<Kind, Record<Locale, Doc>> = {
           ],
         },
         {
-          h: 'Gestione',
+          h: 'Come cambiare la tua scelta',
           p: [
-            'Puoi eliminare i dati salvati in qualunque momento dalle impostazioni del browser (cancellazione dati di navigazione del sito).',
+            'Qui sotto trovi la scelta che hai fatto e puoi cambiarla con un clic: revocando il consenso cancelliamo subito i cookie di Meta già presenti e il pixel non viene più caricato.',
+            'In alternativa puoi eliminare i dati salvati dalle impostazioni del browser (cancellazione dati di navigazione del sito).',
           ],
         },
       ],
     },
     en: {
       title: 'Cookie policy',
-      updated: 'last updated: July 2026',
+      updated: 'last updated: December 2026',
       sections: [
         {
           h: 'What cookies are',
           p: [
-            'Cookies are small text files that websites store on your device. This site only uses technical cookies and similar technologies, which are necessary for it to work.',
+            'Cookies are small text files that websites store on your device. This site uses technical cookies, necessary for it to work, and — only if you accept them — the measurement and profiling cookies of the Meta pixel. Until you accept, the pixel is not even loaded: no request is sent to Meta.',
           ],
         },
         {
-          h: 'Cookies used by this site',
+          h: 'Technical cookies',
           p: [
-            'Theme preference (localStorage "theme"): remembers your light/dark choice. Notice dismissal (sessionStorage "topbar"): remembers that you closed the announcement bar for the session. Neither identifies you nor is shared with third parties.',
-            'The site uses no profiling cookies and no third-party analytics. [to be completed if added in the future: analytical list, duration and purpose of each third-party cookie]',
+            'Theme preference (localStorage "theme"): remembers your light/dark choice. Notice dismissal (sessionStorage "topbar"): remembers that you closed the announcement bar for the session. Cookie choice (localStorage "cookie-ok"): remembers whether you accepted or refused, so we don\'t ask again on every page. None of these identifies you or is shared with third parties.',
+            'These are necessary for the site to work and require no consent.',
+          ],
+        },
+        {
+          h: 'Measurement and profiling cookies (Meta pixel)',
+          p: [
+            'With your consent we install the Meta pixel (Facebook and Instagram), which we use to understand which ads actually lead to an enquiry or an enrolment, and to show ads to people who already visited the site or a course page. This is profiling: without consent it is not activated.',
+            'Cookies set: "_fbp" (3 months, identifies the browser to attribute conversions) and "_fbc" (3 months, written only if you arrive from an ad, stores the click identifier). They are first-party cookies, written on this site\'s domain but read by Meta\'s script.',
+            'Along with the event, Meta receives the page address, the type of action taken (visit, opening a form, sending a request) and, on course pages, which course it refers to. We do not send name, email or phone number.',
+            'Third party: Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublin, acting as an independent controller for its own advertising purposes. Legal basis: your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time. Transfers to the United States rely on the EU-US adequacy decision.',
           ],
         },
         {
@@ -143,9 +164,10 @@ const DOCS: Record<Kind, Record<Locale, Doc>> = {
           ],
         },
         {
-          h: 'Management',
+          h: 'How to change your choice',
           p: [
-            'You can delete stored data at any time from your browser settings (clear site data).',
+            'Below you can see the choice you made and change it with one click: withdrawing consent deletes the Meta cookies already set and stops the pixel from loading.',
+            'You can also delete stored data from your browser settings (clear site data).',
           ],
         },
       ],
@@ -208,7 +230,16 @@ export function legalMeta(locale: string, kind: Kind): Metadata {
   return { title: doc.title.toLowerCase(), robots: { index: true } }
 }
 
-export function LegalPage({ locale, kind }: { locale: Locale; kind: Kind }) {
+export function LegalPage({
+  locale,
+  kind,
+  children,
+}: {
+  locale: Locale
+  kind: Kind
+  /** coda del documento: sulla cookie policy è il pannello della scelta */
+  children?: React.ReactNode
+}) {
   const doc = DOCS[kind][locale]
   return (
     <main className={`wrap ${styles.main}`}>
@@ -224,6 +255,7 @@ export function LegalPage({ locale, kind }: { locale: Locale; kind: Kind }) {
           ))}
         </section>
       ))}
+      {children}
     </main>
   )
 }

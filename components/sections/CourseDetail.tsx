@@ -156,6 +156,56 @@ export async function CourseDetail({
     return out.length ? out : undefined
   }
 
+  /* ————— sezione Ammissioni scritta in Sanity (richiesta 23/12): sui due
+     corsi col primo anno accelerato gli importi non si mostrano e al
+     loro posto vanno testi descrittivi. Ogni blocco lasciato vuoto non
+     arriva al template, che tiene la sua copy — così le altre schede,
+     quelle con i prezzi, restano esattamente come sono ————— */
+  const linkForm = (
+    label?: string | null,
+    origin?: string,
+    fallback = 'ammissioni_voce'
+  ) => (label ? { label, origin: origin?.trim() || fallback } : undefined)
+
+  const perks = (course.admissionsPerks ?? [])
+    .map((p) => ({
+      title: l(p.title, locale) ?? '',
+      text: l(p.text, locale) ?? undefined,
+      link: linkForm(l(p.linkLabel, locale), p.linkOrigin),
+    }))
+    /* una voce senza niente da dire non occupa una riga della colonna */
+    .filter((p) => p.title || p.text || p.link)
+
+  const plans = (course.admissionsPlans ?? [])
+    .map((p) => ({
+      label: l(p.label, locale) ?? undefined,
+      big: l(p.big, locale) ?? undefined,
+      small: l(p.small, locale) ?? undefined,
+      text: l(p.text, locale) ?? undefined,
+      link: linkForm(l(p.linkLabel, locale), p.linkOrigin, 'ammissioni_rette'),
+    }))
+    .filter((p) => p.label || p.big || p.text || p.link)
+
+  /* carosello "Il tuo studio di lavoro": una card senza foto non si
+     renderizza (resterebbe un buco 4:3 nero in mezzo al nastro) */
+  const studioCards = (course.studioCards ?? [])
+    .map((c) => ({
+      img: imgUrl(c.image, 1200, 900),
+      title: l(c.title, locale) ?? '',
+      text: l(c.text, locale) ?? '',
+    }))
+    .filter((c): c is { img: string; title: string; text: string } =>
+      Boolean(c.img)
+    )
+
+  const marquee = (course.marqueeMessages ?? [])
+    .map((m) => l(m, locale) ?? '')
+    .filter(Boolean)
+
+  const feesTitle = l(course.admissionsFees?.title, locale)
+  const feesText = l(course.admissionsFees?.text, locale)
+  const bandTitle = l(course.admissionsBand?.title, locale)
+
   /* occhiello: dice che TIPO di corso è, non la categoria musicale
      (specifiche SEO 10/12 — prima diceva "Academy · Suono"). Il campo
      Sanity, se compilato, vince su tutto */
@@ -208,8 +258,31 @@ export async function CourseDetail({
           },
     funded: finanziato,
     year: finanziato ? '' : undefined,
-    admissionsIntro: finanziato ? '' : undefined,
+    /* sui corsi a bando la riga sotto il titolo e la fascia si tolgono
+       (parlano di audizioni e di posti a numero chiuso); sugli altri
+       valgono i campi Sanity, e senza quelli la copy del template */
+    admissionsIntro: finanziato
+      ? ''
+      : (l(course.admissionsIntro, locale) ?? undefined),
     admissionsNote: finanziato ? '' : undefined,
+    studioCards: studioCards.length ? studioCards : undefined,
+    /* sui corsi a bando la fascia scorrevole la sostituisce statusBand */
+    marqueeMessages: !finanziato && marquee.length ? marquee : undefined,
+    admissionsPerks: perks.length ? perks : undefined,
+    admissionsFees:
+      feesTitle || feesText
+        ? { title: feesTitle ?? undefined, text: feesText ?? undefined }
+        : undefined,
+    admissionsPlans: plans.length ? plans : undefined,
+    /* la fascia vive sul titolo: senza quello non c'è niente da scrivere
+       in grande, e il testo piccolo da solo non regge la fascia */
+    admissionsBand:
+      !finanziato && bandTitle
+        ? {
+            title: bandTitle,
+            text: l(course.admissionsBand?.text, locale) ?? undefined,
+          }
+        : undefined,
     statusBand: finanziato ? { text: t.avvisami.closedBand } : undefined,
     panoramica: paragraphs(l(course.body, locale)),
     panImage: imgUrl(gallery[0] ?? course.coverImage, 1200, 800),
@@ -314,7 +387,7 @@ export async function CourseDetail({
       {/* l'h1 vero del template vive nello shadow DOM dello shell:
           per crawler e screen reader serve un h1 nel light DOM */}
       <h1 className="sr-only">{title}</h1>
-      <CourseTemplateShell css={css} html={html} />
+      <CourseTemplateShell css={css} html={html} course={{ slug, title }} />
     </SiteChrome>
   )
 }

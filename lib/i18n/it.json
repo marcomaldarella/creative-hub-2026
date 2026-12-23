@@ -1,9 +1,10 @@
 {
   "cookieBar": {
-    "text": "Questo sito usa solo cookie tecnici: niente profilazione, niente tracciamento di terze parti.",
+    "text": "Usiamo cookie tecnici, necessari al funzionamento del sito, e — solo se lo accetti — i cookie di Meta che ci dicono quali annunci portano a iscrizioni. Puoi rifiutare: il sito funziona lo stesso, e puoi cambiare idea quando vuoi dalla cookie policy.",
     "privacy": "Privacy policy",
     "cookie": "Cookie policy",
-    "ok": "Ok"
+    "ok": "Accetta",
+    "reject": "Rifiuta"
   },
   "nav": {
     "academy": "Academy",

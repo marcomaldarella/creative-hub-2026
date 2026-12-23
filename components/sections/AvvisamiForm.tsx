@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import type { Dictionary } from '@/lib/i18n/dictionaries'
+import { trackLead } from '@/lib/tracking'
 import styles from './AvvisamiForm.module.css'
 
 export type AvvisamiLabels = Dictionary['avvisami']
@@ -69,6 +70,7 @@ export function AvvisamiForm({
         }),
       })
       if (!res.ok) throw new Error(String(res.status))
+      trackLead({ origine: 'avvisami', intento: 'avvisami' })
       setStatus('ok')
     } catch {
       setStatus('error')

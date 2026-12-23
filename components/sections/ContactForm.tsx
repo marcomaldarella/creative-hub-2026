@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { usePathname } from 'next/navigation'
+import { trackLead } from '@/lib/tracking'
 import styles from './ContactForm.module.css'
 
 export type ContactFormLabels = {
@@ -99,6 +100,8 @@ export function ContactForm({
         }),
       })
       const data = (await res.json()) as { ok?: boolean }
+      /* conversione: solo se il backend ha davvero preso la richiesta */
+      if (data.ok) trackLead({ origine: 'contatti', intento: topic })
       setStatus(data.ok ? 'sent' : 'error')
     } catch {
       setStatus('error')

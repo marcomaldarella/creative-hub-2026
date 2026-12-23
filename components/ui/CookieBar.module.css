@@ -65,9 +65,36 @@
   color: var(--azzurro);
 }
 
+.actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* il rifiuto è una pill di pari misura, solo contornata: stessa
+   riconoscibilità, niente gerarchia che spinga all'accettazione */
+.reject {
+  padding: 8px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #3a3a3a;
+  background: transparent;
+  color: #fafafa;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.reject:hover {
+  border-color: #5a5a5a;
+  background: rgba(255, 255, 255, 0.04);
+}
+
 /* l'ok è la pill bianca delle fasce scure */
 .ok {
-  flex-shrink: 0;
   padding: 8px 22px;
   border-radius: var(--radius-pill);
   background: #ffffff;

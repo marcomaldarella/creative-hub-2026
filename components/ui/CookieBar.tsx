@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { consentState, setConsent } from '@/lib/tracking'
 import styles from './CookieBar.module.css'
 
 export type CookieBarProps = {
@@ -10,19 +11,22 @@ export type CookieBarProps = {
     privacy: string
     cookie: string
     ok: string
+    reject: string
   }
   privacyHref: string
   cookieHref: string
 }
 
-const KEY = 'cookie-ok'
-
 /**
  * Barra cookie a tutta larghezza in fondo al viewport, alla vercel:
  * superficie scura appena più chiara del nero, filo sottile sopra,
- * testo a sinistra e azioni a destra. Il consenso vive in localStorage;
- * finché non serve (o dopo l'ok) il componente NON è montato — regola
- * iOS: mai lasciare overlay fixed inattivi nel layer tree.
+ * testo a sinistra e azioni a destra.
+ *
+ * Da quando c'è il pixel Meta la scelta è VERA: accetta o rifiuta, con
+ * lo stesso peso visivo del rifiuto (un "ok" solo non è consenso, e il
+ * pixel è profilazione). La scelta vive in localStorage; finché non
+ * serve (o dopo la scelta) il componente NON è montato — regola iOS:
+ * mai lasciare overlay fixed inattivi nel layer tree.
  */
 export function CookieBar({ labels, privacyHref, cookieHref }: CookieBarProps) {
   /* parte nascosta anche al primo paint (SSR non conosce localStorage):
@@ -30,21 +34,19 @@ export function CookieBar({ labels, privacyHref, cookieHref }: CookieBarProps) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    try {
-      if (localStorage.getItem(KEY) !== '1') setOpen(true)
-    } catch {
-      /* niente storage: la barra resta chiusa, il sito funziona uguale */
-    }
+    /* si riapre solo a chi non ha ancora scelto: un rifiuto è una
+       scelta, e riproporre la barra a ogni pagina sarebbe insistere */
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (consentState() === 'unset') setOpen(true)
   }, [])
 
   if (!open) return null
 
-  const accept = () => {
-    try {
-      localStorage.setItem(KEY, '1')
-    } catch {
-      /* senza storage vale per la pagina */
-    }
+  /* il pixel Meta ascolta l'evento che parte da setConsent: così si
+     accende su questo clic e non alla pagina dopo (e con esso il
+     PageView della pagina su cui l'utente è atterrato dalla campagna) */
+  const choose = (ok: boolean) => {
+    setConsent(ok)
     setOpen(false)
   }
 
@@ -64,9 +66,22 @@ export function CookieBar({ labels, privacyHref, cookieHref }: CookieBarProps) {
             </Link>
           </span>
         </p>
-        <button type="button" className={styles.ok} onClick={accept}>
-          {labels.ok}
-        </button>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.reject}
+            onClick={() => choose(false)}
+          >
+            {labels.reject}
+          </button>
+          <button
+            type="button"
+            className={styles.ok}
+            onClick={() => choose(true)}
+          >
+            {labels.ok}
+          </button>
+        </div>
       </div>
     </div>
   )

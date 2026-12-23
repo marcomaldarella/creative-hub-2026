@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import type { Dictionary } from '@/lib/i18n/dictionaries'
+import { trackLead } from '@/lib/tracking'
 import styles from './OpenDayForm.module.css'
 
 export type OpenDayFormLabels = Dictionary['openDay']['book']['form']
@@ -86,6 +87,9 @@ export function OpenDayForm({
         }),
       })
       const data = (await res.json()) as { ok?: boolean }
+      /* l'iscrizione all'open day è una conversione piena: la campagna
+         Academy ottimizza su questa */
+      if (data.ok) trackLead({ origine: 'open_day', intento: 'open_day' })
       setStatus(data.ok ? 'sent' : 'error')
     } catch {
       setStatus('error')

@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation'
 import { Arrow, Button } from '@/components/ui'
 import type { Locale } from '@/lib/i18n/config'
 import type { Dictionary } from '@/lib/i18n/dictionaries'
+import { track } from '@/lib/tracking'
 import styles from './BookingFlow.module.css'
 
 type Labels = Dictionary['prenota']['flow']
@@ -207,7 +208,19 @@ export function BookingFlow({
                   {labels.back}
                 </span>
               </Button>
-              <Button href={shopUrl} external={/^https?:/.test(shopUrl)}>
+              <Button
+                href={shopUrl}
+                external={/^https?:/.test(shopUrl)}
+                /* l'acquisto si chiude su WooCommerce, fuori dal sito:
+                   il click va segnato da qui o non lo vede nessuno */
+                onClick={() =>
+                  track('click_shop', {
+                    origine: 'prenota',
+                    intento: 'acquisto',
+                    spazio: selItem?.id ?? '',
+                  })
+                }
+              >
                 {labels.shopCta}
               </Button>
             </div>
@@ -234,6 +247,13 @@ export function BookingFlow({
             href={shopUrl}
             target={/^https?:/.test(shopUrl) ? '_blank' : undefined}
             rel={/^https?:/.test(shopUrl) ? 'noopener noreferrer' : undefined}
+            onClick={() =>
+              track('click_shop', {
+                origine: 'riepilogo',
+                intento: 'acquisto',
+                spazio: selItem?.id ?? '',
+              })
+            }
           >
             {labels.payOnline}
             <Arrow dir="ne" size={11} />

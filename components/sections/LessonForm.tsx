@@ -10,6 +10,7 @@ import {
 import Link from 'next/link'
 import { Arrow } from '@/components/ui'
 import type { Dictionary } from '@/lib/i18n/dictionaries'
+import { trackLead } from '@/lib/tracking'
 import styles from './LessonForm.module.css'
 
 export type LessonFormLabels = Dictionary['lesson']['form']
@@ -208,6 +209,7 @@ export function LessonForm({
       })
       const data = (await res.json()) as { ok?: boolean }
       if (data.ok) {
+        trackLead({ origine: 'lezioni', intento: variant })
         setStatus('sent')
         setStep(3)
       } else {

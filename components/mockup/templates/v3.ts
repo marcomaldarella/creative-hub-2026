@@ -435,6 +435,9 @@ export const css = `
   .linkbtn{background:none;border:none;padding:0;color:var(--blue);font-size:13px;
     text-decoration:underline;text-underline-offset:3px;text-align:left;}
   .linkbtn:hover{color:var(--white);}
+  /* link facoltativo dentro un riquadro prezzo: sta sotto la descrizione
+     e vuole il suo respiro (nel perk il margine ce l'ha già lo span) */
+  .plan .linkbtn{display:inline-block;margin-top:10px;}
   /* segnaposto in attesa di dati dal cliente */
   .todo{color:var(--blue);}
   .adm-band{background:var(--blue);color:var(--ink);display:flex;justify-content:space-between;
@@ -1547,6 +1550,39 @@ export type CourseHtmlData = {
   admissionsIntro?: string;
   /* riga finale delle ammissioni: requisito + eventuale bottone */
   admissionsNote?: string;
+  /* ————— sezione Ammissioni scritta dal cliente (23/12): sui corsi col
+     primo anno accelerato gli importi non si mostrano e al loro posto
+     vanno testi descrittivi, quindi ogni blocco è rimpiazzabile. Quello
+     che resta vuoto tiene la copy del template ————— */
+  /* elenco a destra: ogni voce ha testo, oppure un link che apre il form
+     contatti (lo stile di "Chiedi quali sono disponibili"), o entrambi */
+  admissionsPerks?: {
+    title: string;
+    text?: string;
+    link?: { label: string; origin: string };
+  }[];
+  /* blocco "Rette e agevolazioni" a sinistra dei riquadri */
+  admissionsFees?: { title?: string; text?: string };
+  /* i riquadri accanto: `big` è TESTO, non un numero — ci sta "Tasso
+     zero" come ci sta "392€" */
+  admissionsPlans?: {
+    label?: string;
+    big?: string;
+    small?: string;
+    text?: string;
+    link?: { label: string; origin: string };
+  }[];
+  /* fascia azzurra: riga grande e riga piccola. Il bottone "Candidati
+     ora" resta dov'è (a differenza di admissionsNote, che la rifà tutta
+     e lo toglie: quella serve ai corsi a bando) */
+  admissionsBand?: { title: string; text?: string };
+  /* messaggi del marquee sotto la hero (il default annuncia l'A.A.
+     27/28: su un ingresso di febbraio direbbe la cosa sbagliata) */
+  marqueeMessages?: string[];
+  /* carosello "Il tuo studio di lavoro": foto, titolo e testo per card.
+     Senza, restano le quattro del template (regia, sala live, cabine,
+     aule), che sono file nel repo e uguali su ogni scheda */
+  studioCards?: { img: string; title: string; text: string }[];
   /* etichetta anno accademico nella hero; stringa vuota = non si stampa */
   year?: string;
   /* "Avvisami alla prossima edizione": le iscrizioni ai corsi finanziati
@@ -1820,6 +1856,109 @@ export function buildCourseHtml(d: CourseHtmlData): string {
         `<p class="adm-intro"${rest ? ' style="margin-bottom:14px"' : ''}>${e(paras[0])}</p>${rest ? `\n  ${rest}` : ''}`,
       );
     }
+  }
+
+  /* link che apre il popup contatti: sono i data-attribute a farlo —
+     l'origine viaggia con la richiesta (segreteria + eventi campagna) */
+  const linkForm = (label: string, origin: string) =>
+    `<button class="linkbtn" data-contact data-origine="${e(origin)}" data-intento="info">${e(label)}</button>`;
+
+  /* elenco a destra delle ammissioni */
+  if (d.admissionsPerks?.length) {
+    const voci = d.admissionsPerks
+      .map((p) => {
+        const corpo = [
+          p.text ? `<span>${e(p.text)}</span>` : '',
+          p.link ? `<span>${linkForm(p.link.label, p.link.origin)}</span>` : '',
+        ].join('');
+        return `      <div class="perk"><b>${e(p.title)}</b>${corpo}</div>`;
+      })
+      .join('\n');
+    h = h.replace(
+      /<aside class="perks">[\s\S]*?<\/aside>/,
+      `<aside class="perks">\n${voci}\n    </aside>`,
+    );
+  }
+
+  /* "Rette e agevolazioni": titolo e riga di spiegazione */
+  if (d.admissionsFees) {
+    const { title, text } = d.admissionsFees;
+    h = h.replace(
+      /<div class="fees-head">[\s\S]*?<\/div>/,
+      `<div class="fees-head">\n      ${title ? `<h3>${e(title)}</h3>` : ''}${
+        text ? `\n      <p>${e(text)}</p>` : ''
+      }\n    </div>`,
+    );
+  }
+
+  /* i riquadri. Nel template ne stanno due: si rimpiazza il primo con
+     tutti quelli del corso e si cancella il secondo, così il numero lo
+     decide il contenuto e non il markup */
+  if (d.admissionsPlans?.length) {
+    const box = (p: NonNullable<CourseHtmlData['admissionsPlans']>[number]) =>
+      `<div class="plan">${p.label ? `<span class="n">${e(p.label)}</span>` : ''}${
+        p.big
+          ? `<p class="price">${e(p.big)}${p.small ? `<small>${e(p.small)}</small>` : ''}</p>`
+          : ''
+      }${parasHtml(p.text ?? '')}${
+        p.link ? linkForm(p.link.label, p.link.origin) : ''
+      }</div>`;
+    let primo = true;
+    h = h.replace(/<div class="plan">[\s\S]*?<\/div>/g, () => {
+      if (!primo) return '';
+      primo = false;
+      return d.admissionsPlans!.map(box).join('\n    ');
+    });
+  }
+
+  /* carosello dello studio. ⚠️ il carosello è data-loop: le card vere
+     vanno seguite dai loro CLONI (aria-hidden + data-clone), è su quelli
+     che lo scorrimento infinito si ricuce — la shell conta le card vere
+     con :not([data-clone]) */
+  if (d.studioCards?.length) {
+    const card = (
+      c: NonNullable<CourseHtmlData['studioCards']>[number],
+      clone: boolean,
+    ) =>
+      `    <div class="fac-card"${clone ? ' aria-hidden="true" data-clone' : ''}>\n` +
+      `      <div class="img"><img src="${e(c.img)}" alt="${clone ? '' : e(c.title)}"></div>\n` +
+      `      <div class="txt"><h3>${e(c.title)}</h3><p>${e(c.text)}</p></div>\n` +
+      `    </div>`;
+    const cards = [
+      ...d.studioCards.map((c) => card(c, false)),
+      ...d.studioCards.map((c) => card(c, true)),
+    ].join('\n');
+    h = h.replace(
+      /<div class="carousel" id="facCarousel" data-loop>[\s\S]*?\n  <\/div>/,
+      `<div class="carousel" id="facCarousel" data-loop>\n${cards}\n  </div>`,
+    );
+  }
+
+  /* marquee: i messaggi li decide il corso. La sequenza va ripetuta due
+     volte per gruppo (e i gruppi sono due, il secondo aria-hidden): è
+     quella ridondanza a far scorrere la fascia senza buchi */
+  if (d.marqueeMessages?.length) {
+    const unita = d.marqueeMessages
+      .map(
+        (m) =>
+          `      <div class="mq-unit"><span>${e(m)}</span><span class="pill">Candidati ora</span></div>`,
+      )
+      .join('\n');
+    const gruppo = `${unita}\n${unita}`;
+    h = h.replace(
+      /<div class="marquee-track">[\s\S]*?<\/div>\s*<\/a>/,
+      `<div class="marquee-track">\n    <div class="marquee-group">\n${gruppo}\n    </div>\n    <div class="marquee-group" aria-hidden="true">\n${gruppo}\n    </div>\n  </div>\n</a>`,
+    );
+  }
+
+  /* fascia azzurra, bottone "Candidati ora" compreso: si tocca solo il
+     paragrafo, non il blocco */
+  if (d.admissionsBand) {
+    const { title, text } = d.admissionsBand;
+    h = h.replace(
+      /(<div class="adm-band">\s*)<p[^>]*>[\s\S]*?<\/p>/,
+      `$1<p>${e(title)}${text ? `<span>${e(text)}</span>` : ''}</p>`,
+    );
   }
 
   /* ————— sezioni del mockup finanziati, SOLO se compilate in Sanity:
@@ -2099,10 +2238,21 @@ ${interessi}
   }
 
   if (d.admissionsIntro !== undefined) {
+    /* un a-capo = nuovo paragrafo: il primo è l'attacco grosso, gli
+       altri scendono come note (Popular Music ha due paragrafi, il
+       requisito del diploma sta sotto al colloquio attitudinale) */
+    const paras = d.admissionsIntro
+      .split(/\n+/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    const note = paras
+      .slice(1)
+      .map((p) => `\n      <p class="adm-note">${e(p)}</p>`)
+      .join('');
     h = h.replace(
       /<p class="adm-intro"[^>]*>[\s\S]*?<\/p>/,
-      d.admissionsIntro
-        ? `<p class="adm-intro">${e(d.admissionsIntro)}</p>`
+      paras.length
+        ? `<p class="adm-intro"${note ? ' style="margin-bottom:14px"' : ''}>${e(paras[0])}</p>${note}`
         : '',
     );
   }

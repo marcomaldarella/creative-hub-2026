@@ -26,6 +26,13 @@ export const course = defineType({
       options: { collapsible: true, collapsed: true },
     },
     {
+      name: 'ammissioni',
+      title: 'Scheda corso — Ammissioni',
+      description:
+        'Tutta la sezione Ammissioni, campo per campo: introduzione, elenco a destra, punti numerati, rette e agevolazioni, i due riquadri e la fascia azzurra. Ogni campo lasciato vuoto mostra la copy di default — i corsi che tengono gli importi non si toccano.',
+      options: { collapsible: true, collapsed: true },
+    },
+    {
       name: 'seo',
       title: 'Testi per la ricerca',
       description:
@@ -250,12 +257,162 @@ export const course = defineType({
       fieldset: 'scheda',
     }),
     defineField({
+      name: 'studioCards',
+      title: 'Il tuo studio di lavoro — le foto',
+      description:
+        'Le card del carosello "Il tuo studio di lavoro": foto, titolo e descrizione. Vuoto, restano le quattro di default (regia SSL, sala live, cabine B-Ear, aule di produzione) uguali su tutte le schede. Le foto si ritagliano in 4:3.',
+      type: 'array',
+      of: [
+        {
+          type: 'object' as const,
+          fields: [
+            defineField({
+              name: 'image',
+              title: 'Foto',
+              type: 'image',
+              options: { hotspot: true },
+            }),
+            defineField({ name: 'title', title: 'Titolo', type: 'localeString' }),
+            defineField({ name: 'text', title: 'Descrizione', type: 'localeText' }),
+          ],
+          preview: { select: { title: 'title.it', subtitle: 'text.it', media: 'image' } },
+        },
+      ],
+      fieldset: 'scheda',
+    }),
+    defineField({
       name: 'admissions',
-      title: 'Ammissioni',
-      description: 'Le voci dell’accordion ammissioni.',
+      title: 'Ammissioni — punti numerati',
+      description:
+        'I passaggi della sezione Ammissioni (01, 02, 03…). Quanti ne scrivi, tanti ne stampa: servono almeno tre, sotto non è una sequenza. Lasciato vuoto, restano i tre passaggi di default.',
       type: 'array',
       of: [schedaEntry],
-      fieldset: 'scheda',
+      fieldset: 'ammissioni',
+    }),
+    defineField({
+      name: 'marqueeMessages',
+      title: 'Fascia scorrevole sotto la testata',
+      description:
+        'I messaggi che scorrono nella fascia azzurra sotto la testata (il default annuncia l’A.A. 27/28: su un ingresso di febbraio direbbe la cosa sbagliata). Il bottone "Candidati ora" resta. Vuoto, restano i messaggi di default.',
+      type: 'array',
+      of: [{ type: 'localeString' }],
+      fieldset: 'ammissioni',
+    }),
+    defineField({
+      name: 'admissionsIntro',
+      title: 'Ammissioni — introduzione',
+      description:
+        'La riga sotto il titolo "Ammissioni". Vuota, resta quella di default (il colloquio invece dell’audizione).',
+      type: 'localeText',
+      fieldset: 'ammissioni',
+    }),
+    defineField({
+      name: 'admissionsPerks',
+      title: 'Ammissioni — elenco a destra',
+      description:
+        'Le voci della colonna a destra (oggi quattro: tasso zero, borse di studio, sconto, certificazione). Al posto del testo una voce può avere un link che apre il form contatti. Vuoto, restano le quattro voci di default.',
+      type: 'array',
+      of: [
+        {
+          type: 'object' as const,
+          fields: [
+            defineField({ name: 'title', title: 'Titolo', type: 'localeString' }),
+            defineField({ name: 'text', title: 'Testo', type: 'localeText' }),
+            defineField({
+              name: 'linkLabel',
+              title: 'Link al form (facoltativo)',
+              description:
+                'Compilato, sostituisce il testo con un link che apre il form contatti — es. "Chiedi quali sono disponibili".',
+              type: 'localeString',
+            }),
+            defineField({
+              name: 'linkOrigin',
+              title: 'Origine del link',
+              description:
+                'Etichetta con cui la richiesta arriva in segreteria e nei dati delle campagne (es. ammissioni_borse). Senza, vale "ammissioni_voce".',
+              type: 'string',
+            }),
+          ],
+          preview: { select: { title: 'title.it', subtitle: 'text.it' } },
+        },
+      ],
+      fieldset: 'ammissioni',
+    }),
+    defineField({
+      name: 'admissionsFees',
+      title: 'Ammissioni — blocco "Rette e agevolazioni"',
+      description:
+        'Titolo e riga di spiegazione a sinistra dei due riquadri. Vuoto, resta quello di default.',
+      type: 'object',
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        defineField({ name: 'title', title: 'Titolo', type: 'localeString' }),
+        defineField({ name: 'text', title: 'Testo', type: 'localeText' }),
+      ],
+      fieldset: 'ammissioni',
+    }),
+    defineField({
+      name: 'admissionsPlans',
+      title: 'Ammissioni — i due riquadri',
+      description:
+        'I riquadri accanto a "Rette e agevolazioni" (oggi full-time e part-time). Il testo grande accetta anche parole, non solo cifre: ci puoi scrivere "Tasso zero". Vuoti, restano i due riquadri con gli importi di default.',
+      type: 'array',
+      of: [
+        {
+          type: 'object' as const,
+          fields: [
+            defineField({
+              name: 'label',
+              title: 'Etichetta',
+              description: 'La riga piccola in alto, es. "full-time · 3 anni".',
+              type: 'localeString',
+            }),
+            defineField({
+              name: 'big',
+              title: 'Testo grande',
+              description: 'Il numero o la parola in evidenza, es. "392€" oppure "Tasso zero".',
+              type: 'localeString',
+            }),
+            defineField({
+              name: 'small',
+              title: 'Testo piccolo accanto',
+              description: 'Sta sulla stessa riga del testo grande, es. "al mese". Facoltativo.',
+              type: 'localeString',
+            }),
+            defineField({ name: 'text', title: 'Descrizione', type: 'localeText' }),
+            defineField({
+              name: 'linkLabel',
+              title: 'Link al form (facoltativo)',
+              description:
+                'Compare sotto la descrizione e apre il form contatti — es. "Richiedi rette e agevolazioni".',
+              type: 'localeString',
+            }),
+            defineField({
+              name: 'linkOrigin',
+              title: 'Origine del link',
+              description:
+                'Etichetta con cui la richiesta arriva in segreteria e nei dati delle campagne (es. ammissioni_rette). Senza, vale "ammissioni_rette".',
+              type: 'string',
+            }),
+          ],
+          preview: { select: { title: 'big.it', subtitle: 'label.it' } },
+        },
+      ],
+      validation: (Rule) => Rule.max(2).warning('I riquadri in riga sono due: dal terzo in poi la griglia va a capo.'),
+      fieldset: 'ammissioni',
+    }),
+    defineField({
+      name: 'admissionsBand',
+      title: 'Ammissioni — fascia azzurra',
+      description:
+        'La fascia in fondo alla sezione: riga grande e riga piccola sotto. Vuota, resta quella di default (venti posti e requisito di diploma).',
+      type: 'object',
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        defineField({ name: 'title', title: 'Titolo', type: 'localeString' }),
+        defineField({ name: 'text', title: 'Testo', type: 'localeString' }),
+      ],
+      fieldset: 'ammissioni',
     }),
     defineField({
       name: 'enrollment',

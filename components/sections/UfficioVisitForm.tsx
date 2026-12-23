@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { trackLead } from '@/lib/tracking'
 import styles from './UfficioVisitForm.module.css'
 
 export type UfficioVisitLabels = {
@@ -64,6 +65,7 @@ export function UfficioVisitForm({
         }),
       })
       const json = (await res.json()) as { ok?: boolean }
+      if (res.ok && json.ok) trackLead({ origine: 'visita_ufficio', intento: 'visita' })
       setState(res.ok && json.ok ? 'done' : 'error')
     } catch {
       setState('error')

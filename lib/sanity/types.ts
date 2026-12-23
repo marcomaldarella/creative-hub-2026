@@ -111,6 +111,35 @@ export interface CourseSelectionEntry extends CourseEntry {
   weight?: string
 }
 
+/** Voce dell'elenco a destra delle ammissioni: testo OPPURE link al form */
+export interface CourseAdmissionPerk {
+  _key?: string
+  title?: LocaleString
+  text?: LocaleText
+  linkLabel?: LocaleString
+  /** origine con cui la richiesta viene marcata (es. ammissioni_borse) */
+  linkOrigin?: string
+}
+
+/** Riquadro prezzo delle ammissioni. `big` è testo: può essere "Tasso zero" */
+export interface CourseAdmissionPlan {
+  _key?: string
+  label?: LocaleString
+  big?: LocaleString
+  small?: LocaleString
+  text?: LocaleText
+  linkLabel?: LocaleString
+  linkOrigin?: string
+}
+
+/** Card del carosello "Il tuo studio di lavoro" sulla scheda corso */
+export interface CourseStudioCard {
+  _key?: string
+  image?: SanityImage
+  title?: LocaleString
+  text?: LocaleText
+}
+
 /** Card prezzo delle lezioni su misura (prova / Smart / Standard) */
 export interface CoursePackage {
   _key?: string
@@ -169,8 +198,20 @@ export interface Course {
   skills?: CourseEntry[]
   structureIntro?: LocaleText
   structure?: CourseEntry[]
+  /** carosello "Il tuo studio di lavoro"; vuoto = le quattro di default */
+  studioCards?: CourseStudioCard[]
   admissionsKeys?: LocaleString[]
   admissions?: CourseEntry[]
+  /* sezione Ammissioni, campo per campo (richiesta 23/12: sui corsi col
+     primo anno accelerato gli importi spariscono e al loro posto vanno
+     testi descrittivi). Vuoti, resta la copy del template */
+  admissionsIntro?: LocaleText
+  admissionsPerks?: CourseAdmissionPerk[]
+  admissionsFees?: { title?: LocaleString; text?: LocaleText }
+  admissionsPlans?: CourseAdmissionPlan[]
+  admissionsBand?: { title?: LocaleString; text?: LocaleString }
+  /** messaggi della fascia scorrevole sotto la testata */
+  marqueeMessages?: LocaleString[]
   /** voci dell'accordion "Iscrizione." (corsi finanziati) */
   enrollment?: CourseEntry[]
   selectionLede?: LocaleText

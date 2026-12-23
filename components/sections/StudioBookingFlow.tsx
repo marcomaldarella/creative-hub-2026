@@ -12,6 +12,7 @@ import { useSearchParams } from 'next/navigation'
 import { Arrow, Button } from '@/components/ui'
 import type { Locale } from '@/lib/i18n/config'
 import type { Dictionary } from '@/lib/i18n/dictionaries'
+import { trackLead } from '@/lib/tracking'
 import styles from './BookingFlow.module.css'
 
 type Affitto = Dictionary['studioSub']['affitto']
@@ -205,6 +206,7 @@ export function StudioBookingFlow({
         }),
       })
       if (!res.ok) throw new Error(String(res.status))
+      trackLead({ origine: 'studio', intento: 'prenotazione' })
       go(4)
     } catch {
       setFailed(true)

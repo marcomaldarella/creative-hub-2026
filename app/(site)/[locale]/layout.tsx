@@ -6,6 +6,7 @@ import { locales, isLocale, localeHref } from '@/lib/i18n/config'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 import { PageTransition } from '@/components/sections/PageTransition'
 import { CookieBar } from '@/components/ui/CookieBar'
+import { MetaPixel } from '@/components/ui/MetaPixel'
 import '@/app/globals.css'
 
 const display = Archivo({
@@ -138,7 +139,11 @@ export default async function SiteLayout({
         {/* transizione di pagina: tendine dei tre colori brand + nera
             col logotipo (vedi PageTransition) */}
         <PageTransition>{children}</PageTransition>
-        {/* barra cookie alla vercel: compare finché manca l'ok in
+        {/* pixel Meta dei due dataset (Academy / Creative Hub): si carica
+            solo dopo l'ok della barra qui sotto, e rimanda il PageView a
+            ogni navigazione client */}
+        <MetaPixel />
+        {/* barra cookie alla vercel: compare finché manca la scelta in
             localStorage, poi si smonta (regola iOS sui fixed) */}
         <CookieBar
           labels={t.cookieBar}

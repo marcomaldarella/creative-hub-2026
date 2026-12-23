@@ -2,10 +2,13 @@
 
 import { useEffect, useRef } from 'react';
 import { Fluid } from '@/components/sections/FluidTrail';
+import { track, trackLead, trackStandard } from '@/lib/tracking';
 
 export type CourseTemplateShellProps = {
   css: string;
   html: string;
+  /** corso di questa pagina: va nei parametri degli eventi Meta */
+  course?: { slug: string; title: string };
 };
 
 /**
@@ -17,8 +20,18 @@ export type CourseTemplateShellProps = {
  * --header-h sono custom property: attraversano il confine dello shadow
  * root, quindi il template eredita font e altezza header reali.
  */
-export function CourseTemplateShell({ css, html }: CourseTemplateShellProps) {
+export function CourseTemplateShell({
+  css,
+  html,
+  course,
+}: CourseTemplateShellProps) {
   const hostRef = useRef<HTMLDivElement>(null);
+  /* in chiaro nelle dipendenze degli effetti: l'oggetto `course` è nuovo
+     a ogni render e rimonterebbe lo shadow DOM a ogni giro */
+  const courseSlug = course?.slug ?? '';
+  const courseTitle = course?.title ?? '';
+  /* corso per cui il ViewContent è già partito */
+  const viewed = useRef('');
 
   useEffect(() => {
     const host = hostRef.current;
@@ -208,15 +221,20 @@ export function CourseTemplateShell({ css, html }: CourseTemplateShellProps) {
     const fIntento =
       modal?.querySelector<HTMLInputElement>('input[name="intento"]') ?? null;
     // eventi GA4 + Meta Pixel (apertura_form / invio_form) con origine e
-    // intento: se gli script di tracking non ci sono, silenzio
-    const track = (name: string, params: Record<string, string>) => {
-      const w = window as unknown as {
-        gtag?: (...args: unknown[]) => void;
-        fbq?: (...args: unknown[]) => void;
-      };
-      w.gtag?.('event', name, params);
-      w.fbq?.('trackCustom', name, params);
-    };
+    // intento, più il corso: così in Events Manager si legge da QUALE
+    // bottone di QUALE scheda è partita la richiesta. Il dispatch vero
+    // (dataset, coda pre-consenso) sta in lib/tracking.
+    const withCourse = (params: Record<string, string>) =>
+      courseSlug
+        ? {
+            ...params,
+            corso: courseSlug,
+            content_name: courseTitle,
+            content_category: 'corso',
+          }
+        : params;
+    const ev = (name: string, params: Record<string, string>) =>
+      track(name, withCourse(params));
     const onModalKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeModal();
     };
@@ -237,7 +255,7 @@ export function CourseTemplateShell({ css, html }: CourseTemplateShellProps) {
       document.documentElement.style.overflow = 'hidden';
       window.addEventListener('keydown', onModalKey);
       modal.querySelector<HTMLInputElement>('input:not([type="hidden"])')?.focus();
-      track('apertura_form', { origine, intento });
+      ev('apertura_form', { origine, intento });
     };
     const closeModal = () => {
       if (!modal) return;
@@ -270,18 +288,94 @@ export function CourseTemplateShell({ css, html }: CourseTemplateShellProps) {
       modal.querySelectorAll<HTMLElement>('[data-modal-close]').forEach((el) => {
         el.addEventListener('click', closeModal);
       });
-      modal.querySelector('form')?.addEventListener('submit', (e) => {
+      // invio VERO (prima era il submit finto del mockup: mostrava il
+      // "grazie" e buttava via la richiesta). Stesso backend degli altri
+      // form del sito — /api/contact, che inoltra al gestionale — con
+      // origine e intento dentro i campi, così la segreteria sa da quale
+      // bottone della scheda è arrivata.
+      const cForm = modal.querySelector('form');
+      cForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        modal.classList.add('sent');
-        track('invio_form', {
-          origine: fOrigine?.value ?? '',
-          intento: fIntento?.value ?? '',
-        });
+        const btn = cForm.querySelector<HTMLButtonElement>(
+          'button[type="submit"]',
+        );
+        const fd = new FormData(cForm);
+        const nome = String(fd.get('name') ?? '').trim();
+        const email = String(fd.get('email') ?? '').trim();
+        if (!nome || !email) return; // required: ci pensa il browser
+        // la riga d'errore non esiste nel template: la si crea al volo
+        // (serve solo quando la rete va male) e si tiene fuori dal
+        // confine del CSS del mockup con uno stile inline
+        let err = cForm.querySelector<HTMLElement>('.cmodal-err');
+        if (!err) {
+          err = document.createElement('p');
+          err.className = 'cmodal-err';
+          err.style.cssText = 'color:#e0564a;font-size:13px;margin:8px 0 0;';
+          err.hidden = true;
+          cForm.appendChild(err);
+        }
+        err.hidden = true;
+        const label = btn?.textContent ?? '';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Invio…';
+        }
+        const origine = fOrigine?.value ?? '';
+        const intento = fIntento?.value ?? '';
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              form: 'corso',
+              subject: courseTitle
+                ? `Richiesta dal corso ${courseTitle}`
+                : 'Richiesta da scheda corso',
+              fields: {
+                nome,
+                email,
+                telefono: String(fd.get('phone') ?? '').trim(),
+                messaggio: String(fd.get('message') ?? '').trim(),
+                corso: courseTitle,
+                sezione_origine: origine,
+                intento,
+                marketing: fd.get('marketing') ? 'sì' : 'no',
+                pagina: location.pathname,
+              },
+            }),
+          });
+          const data = (await res.json()) as { ok?: boolean };
+          if (!data.ok) throw new Error('ko');
+          modal.classList.add('sent');
+          trackLead(withCourse({ origine, intento }));
+        } catch {
+          err.textContent =
+            'Non siamo riusciti a inviare la richiesta. Riprova, oppure scrivici a hello@bologna-creativehub.it.';
+          err.hidden = false;
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = label;
+          }
+        }
       });
       navCtas.forEach((el) => el.addEventListener('click', onNavCta));
       fromHash();
       window.addEventListener('hashchange', fromHash);
     }
+
+    // CTA secondaria della hero: diventa il link allo shop (prenota) o il
+    // PDF del piano di studi. È un'uscita dal sito, quindi l'evento va
+    // mandato da qui — sull'altro dominio il pixel non la vedrebbe come
+    // click partito dalla scheda.
+    root.querySelectorAll<HTMLAnchorElement>('a.pill-reveal').forEach((a) => {
+      a.addEventListener('click', () => {
+        const href = a.getAttribute('href') ?? '';
+        ev(/\.pdf($|\?)/i.test(href) ? 'download_scheda' : 'click_shop', {
+          origine: 'hero',
+          intento: 'iscrizione',
+        });
+      });
+    });
 
     // form "Avvisami" dei corsi finanziati: POST a /api/contact, stati
     // pending/ok/errore gestiti qui — i testi arrivano dal template nei
@@ -326,7 +420,7 @@ export function CourseTemplateShell({ css, html }: CourseTemplateShellProps) {
         if (!res.ok) throw new Error(String(res.status));
         avv.classList.add('sent');
         if (ok) ok.hidden = false;
-        track('invio_form', { origine: 'avvisami', intento: 'avvisami' });
+        trackLead(withCourse({ origine: 'avvisami', intento: 'avvisami' }));
       } catch {
         if (err) {
           err.textContent = avv.dataset.error ?? '';
@@ -551,7 +645,23 @@ export function CourseTemplateShell({ css, html }: CourseTemplateShellProps) {
       wrap.remove();
       style.remove();
     };
-  }, [css, html]);
+  }, [css, html, courseSlug, courseTitle]);
+
+  /* ViewContent della scheda corso: è il segnale su cui si costruiscono i
+     pubblici di remarketing (chi ha guardato il corso X) e su cui le
+     campagne ottimizzano prima di avere abbastanza Lead */
+  useEffect(() => {
+    /* una volta sola per corso: in dev StrictMode l'effetto gira due
+       volte e il secondo giro sarebbe una visita finta */
+    if (!courseSlug || viewed.current === courseSlug) return;
+    viewed.current = courseSlug;
+    trackStandard('ViewContent', {
+      content_type: 'product',
+      content_ids: [courseSlug],
+      content_name: courseTitle,
+      content_category: 'corso',
+    });
+  }, [courseSlug, courseTitle]);
 
   return (
     // paddingTop inline, non nel CSS shadow-scoped: il reset globale del

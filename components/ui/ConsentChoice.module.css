@@ -1,0 +1,40 @@
+/* stessa grammatica delle sezioni di LegalPage (filo sopra, titolo 17px,
+   testo piccolo in --fg-2): il pannello deve sembrare l'ultimo paragrafo
+   dell'informativa, non un widget appiccicato */
+.box {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 8px;
+}
+
+.h {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.p {
+  font-size: var(--fs-small);
+  color: var(--fg-2);
+  line-height: 1.7;
+  margin-bottom: 14px;
+  max-width: 70ch;
+}
+
+.btn {
+  padding: 8px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--fg-2);
+}

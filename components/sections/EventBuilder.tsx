@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react'
 import { Arrow, Button } from '@/components/ui'
 import type { Locale } from '@/lib/i18n/config'
 import type { Dictionary } from '@/lib/i18n/dictionaries'
+import { trackLead } from '@/lib/tracking'
 import flow from './BookingFlow.module.css'
 import styles from './EventBuilder.module.css'
 
@@ -92,6 +93,7 @@ export function EventBuilder({
         }),
       })
       if (!res.ok) throw new Error(String(res.status))
+      trackLead({ origine: 'evento', intento: 'evento' })
       setSent(true)
     } catch {
       setFailed(true)
