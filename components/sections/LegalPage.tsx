@@ -7,9 +7,11 @@ type Kind = 'privacy' | 'cookie' | 'trasparenza'
 type Section = { h: string; p: string[] }
 type Doc = { title: string; updated: string; sections: Section[] }
 
-/* Testi base conformi alla struttura standard GDPR/trasparenza; i punti
-   segnati [da integrare] vanno completati dal titolare con i dati mancanti
-   (P.IVA, eventuale DPO, elenco analitico dei cookie di terze parti). */
+/* Testi base conformi alla struttura standard GDPR/trasparenza. I dati
+   societari (23/12) sono quelli del footer, dove le società sono DUE e
+   distinte: CREATIBO Srl per il coworking, MPDA Aps per l'accademico.
+   Resta [da integrare] solo il dettaglio degli importi pubblici, che
+   dipende dai bilanci depositati. */
 const DOCS: Record<Kind, Record<Locale, Doc>> = {
   privacy: {
     it: {
@@ -19,7 +21,8 @@ const DOCS: Record<Kind, Record<Locale, Doc>> = {
         {
           h: 'Titolare del trattamento',
           p: [
-            'Creative Hub Bologna — via del Tappezziere 4, 40138 Bologna. Email: hello@bologna-creativehub.it · PEC: creatibo@pec.it · Tel: +39 051 6313706. [da integrare: ragione sociale completa e P.IVA]',
+            'Creative Hub Bologna — via del Tappezziere 4, 40138 Bologna. Email: hello@bologna-creativehub.it · Tel: +39 051 6313706.',
+            'Le società che operano nell’hub sono due e ciascuna è titolare del trattamento per i propri servizi. Lo spazio di coworking è gestito da CREATIBO Srl Società unipersonale — P. IVA / C.F. 04062541208, PEC creatibo@pec.it. L’attività accademica e istituzionale è gestita da MPDA Aps, Ente di Formazione Accreditato Regione Emilia-Romagna (DGR 1931, Codice Organismo 11128) — C.F. 91333740370, P. IVA 03154561207, PEC mpda@pec.it.',
           ],
         },
         {
@@ -57,7 +60,8 @@ const DOCS: Record<Kind, Record<Locale, Doc>> = {
         {
           h: 'Data controller',
           p: [
-            'Creative Hub Bologna — via del Tappezziere 4, 40138 Bologna, Italy. Email: hello@bologna-creativehub.it · Certified email: creatibo@pec.it · Phone: +39 051 6313706. [to be completed: full company name and VAT number]',
+            'Creative Hub Bologna — via del Tappezziere 4, 40138 Bologna, Italy. Email: hello@bologna-creativehub.it · Phone: +39 051 6313706.',
+            'Two companies operate within the hub, each acting as data controller for its own services. The coworking space is run by CREATIBO Srl Società unipersonale — VAT / tax code 04062541208, certified email creatibo@pec.it. Academic and institutional activities are run by MPDA Aps, training body accredited by the Emilia-Romagna Region (DGR 1931, body code 11128) — tax code 91333740370, VAT 03154561207, certified email mpda@pec.it.',
           ],
         },
         {
