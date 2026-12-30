@@ -343,6 +343,7 @@
     "types": {
       "magistrale": "Master's",
       "triennio": "Bachelor's",
+      "accelerato": "Accelerated first year",
       "finanziato": "Funded",
       "gratuito": "Free",
       "custom": "Custom"

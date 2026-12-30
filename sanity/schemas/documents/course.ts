@@ -70,6 +70,7 @@ export const course = defineType({
       options: {
         list: [
           { title: 'Triennio', value: 'triennio' },
+          { title: 'Primo anno accelerato', value: 'accelerato' },
           { title: 'Magistrale', value: 'magistrale' },
           { title: 'Finanziato', value: 'finanziato' },
           { title: 'Gratuito', value: 'gratuito' },

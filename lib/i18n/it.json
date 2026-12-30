@@ -343,6 +343,7 @@
     "types": {
       "magistrale": "Magistrale",
       "triennio": "Triennio",
+      "accelerato": "Primo anno accelerato",
       "finanziato": "Finanziati",
       "gratuito": "Gratuito",
       "custom": "Custom"

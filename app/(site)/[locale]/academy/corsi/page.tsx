@@ -136,7 +136,9 @@ export default async function CorsiPage({
     return s ? `${basePath}?${s}` : basePath
   }
 
-  const typeOrder = ['magistrale', 'triennio', 'finanziato', 'gratuito', 'custom'] as const
+  /* 'accelerato' è il filtro delle pagine campagna (feb 2027): quando
+     le due pagine si tolgono, va via anche lui da qui e dai dizionari */
+  const typeOrder = ['magistrale', 'triennio', 'accelerato', 'finanziato', 'gratuito', 'custom'] as const
 
   return (
     <SiteChrome locale={locale} path="/academy/corsi">
@@ -268,10 +270,10 @@ export default async function CorsiPage({
                             {t.academy.types[ty] ?? ty}
                           </span>
                         )}
+                        {badge && (
+                          <span className={uni.cardBadge}>{badge}</span>
+                        )}
                       </div>
-                      {badge && (
-                        <span className={uni.cardBadge}>{badge}</span>
-                      )}
                       <h3 className={uni.cardTitle}>
                         {l(course.title, locale)}
                       </h3>
