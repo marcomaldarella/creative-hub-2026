@@ -76,6 +76,10 @@ export async function courseDetailMetadata(
   return {
     title: seoTitle ? { absolute: seoTitle } : title,
     description,
+    /* pagine campagna: visibili e leggibili dai crawler (Meta e Google
+       Ads devono poterle scansionare), ma fuori dall'indice — il blocco
+       NON va in robots.txt, questo meta basta e non chiude la porta */
+    ...(course?.noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: pageAlternates(locale, `${basePath}/${slug}`),
     openGraph: {
       title: seoTitle ?? title,

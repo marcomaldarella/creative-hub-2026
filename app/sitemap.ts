@@ -26,7 +26,9 @@ const SECTIONS = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [courses, articles, products] = await Promise.all([
     client.fetch<{ slug: string; types?: string[]; hasBody?: boolean }[]>(
-      `*[_type == "course" && defined(slug.current)]{
+      /* noindex (pagine campagna): fuori dalla sitemap, la pagina resta
+         servita e il meta robots della scheda fa il resto */
+      `*[_type == "course" && defined(slug.current) && noindex != true]{
         "slug": slug.current, types, "hasBody": count(body.it) > 0
       }`
     ),

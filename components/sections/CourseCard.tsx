@@ -39,14 +39,16 @@ export function CourseCard({
   style,
 }: CourseCardProps) {
   const t = getDictionary(locale)
-  const meta = [
-    l(course.duration, locale),
-    l(course.startDate, locale),
-    l(course.mode, locale),
-  ]
-    .filter(Boolean)
-    .map((s) => s?.toLowerCase())
-    .join(' · ')
+  const badge = l(course.cardBadge, locale)
+  /* col badge (pagine campagna) la data di inizio va in grassetto:
+     la riga meta diventa JSX, le voci restano le stesse di sempre */
+  const start = l(course.startDate, locale)?.toLowerCase()
+  const metaParts = [
+    l(course.duration, locale)?.toLowerCase(),
+    badge && start ? <strong key="start">{start}</strong> : start,
+    l(course.mode, locale)?.toLowerCase(),
+  ].filter(Boolean)
+  const meta = metaParts.flatMap((part, i) => (i === 0 ? [part] : [' · ', part]))
 
   return (
     <Link
@@ -63,9 +65,10 @@ export function CourseCard({
               maiuscola, non più schiacciata in minuscolo */}
           {l(course.category?.title, locale)}
         </span>
+        {badge && <span className={styles.courseBadge}>{badge}</span>}
         <h3 className={styles.courseTitle}>{l(course.title, locale)}</h3>
         <p className={styles.courseSummary}>{l(course.summary, locale)}</p>
-        {meta && <span className={`mono ${styles.courseMeta}`}>{meta}</span>}
+        {meta.length > 0 && <span className={`mono ${styles.courseMeta}`}>{meta}</span>}
         {/* il tasto di sempre, con la freccia disegnata: chiude la card
             e sta in basso anche quando i testi sono più corti */}
         <span className={styles.courseGo}>

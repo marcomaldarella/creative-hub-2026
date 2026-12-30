@@ -186,6 +186,10 @@ export interface Course {
   syllabus?: { asset?: { url?: string; originalFilename?: string } }
   /* testi scritti per la ricerca (PDF "Testi SEO pagine corso") */
   seoTitle?: LocaleString
+  /** pagina visibile ma fuori da Google: meta noindex + fuori sitemap */
+  noindex?: boolean
+  /** badge verde sopra il titolo nella card della griglia (campagne) */
+  cardBadge?: LocaleString
   metaDescription?: LocaleText
   eyebrow?: LocaleString
   /** seconda riga dentro l'H1, sotto il nome del corso */

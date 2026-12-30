@@ -107,7 +107,27 @@ a.courseFlat .courseSummary {
   color: #fafafa;
 }
 
+/* badge delle pagine campagna: pastiglia verde sopra il titolo,
+   sentence case come tutto il sito */
+.courseBadge {
+  align-self: flex-start;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #2fbf5a;
+  color: #0a0a0a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .courseMeta {
   display: block;
   margin-top: auto;
+}
+
+/* la data di inizio in grassetto sulle card col badge (campagne):
+   il mono della riga meta resta, cambia solo il peso */
+.courseMeta strong {
+  font-weight: 700;
 }

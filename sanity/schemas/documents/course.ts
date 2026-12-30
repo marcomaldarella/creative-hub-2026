@@ -95,6 +95,23 @@ export const course = defineType({
        10/12/2026). Tutti facoltativi: senza, la pagina usa i fallback
        di prima (titolo del corso, sommario, categoria) ————— */
     defineField({
+      name: 'noindex',
+      title: 'Fuori da Google (noindex)',
+      type: 'boolean',
+      initialValue: false,
+      description:
+        'La pagina resta visibile sul sito e leggibile dai crawler (Meta e Google Ads comprese), ma dice ai motori di non indicizzarla ed esce dalla sitemap. Per le pagine delle campagne.',
+      fieldset: 'seo',
+    }),
+    defineField({
+      name: 'cardBadge',
+      title: 'Badge verde sulla card',
+      type: 'localeString',
+      description:
+        'Se compilato, nella griglia dei corsi la card mostra questo testo in un badge verde sopra il titolo, e la data di inizio va in grassetto. Es. "Primo anno accelerato".',
+      fieldset: 'seo',
+    }),
+    defineField({
       name: 'seoTitle',
       title: 'Title SEO',
       type: 'localeString',
