@@ -545,7 +545,7 @@ export const css = `
   .teach.lead .ph{outline:1.5px solid var(--blue);outline-offset:-1.5px;}
   .teach h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:14px 0 2px;}
   .teach .trole{font-size:12.5px;color:var(--blue);margin:0 0 8px;}
-  .teach .tcred{font-size:13.5px;line-height:1.4;color:var(--txt-2);margin:0;max-width:30ch;}
+  .teach .tcred{font-size:13.5px;line-height:1.4;color:var(--txt-2);margin:0;max-width:34ch;}
   .team-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;
     flex-wrap:wrap;margin-top:clamp(28px,3.5vw,44px);}
   .team-cta p{margin:0;font-size:17px;font-weight:600;}
