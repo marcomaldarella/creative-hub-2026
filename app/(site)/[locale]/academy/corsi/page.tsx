@@ -223,8 +223,15 @@ export default async function CorsiPage({
                     | keyof typeof t.academy.types
                     | undefined
                   const catLabel = l(course.category?.title, locale)
+                  /* pagine campagna: badge verde sopra il titolo e, in
+                     riga meta, la data d'inizio in grassetto */
+                  const badge = l(course.cardBadge, locale)
+                  const start = badge
+                    ? l(course.startDate, locale)
+                    : undefined
                   const meta = [
                     l(course.duration, locale),
+                    start,
                     l(course.mode, locale),
                   ].filter(Boolean) as string[]
                   const fb = FALLBACK_PHOTOS[i % FALLBACK_PHOTOS.length]
@@ -262,6 +269,9 @@ export default async function CorsiPage({
                           </span>
                         )}
                       </div>
+                      {badge && (
+                        <span className={uni.cardBadge}>{badge}</span>
+                      )}
                       <h3 className={uni.cardTitle}>
                         {l(course.title, locale)}
                       </h3>
@@ -273,7 +283,11 @@ export default async function CorsiPage({
                       {meta.length > 0 && (
                         <div className={uni.cardMeta}>
                           {meta.map((m, k) =>
-                            k === 0 ? <b key={m}>{m}</b> : <span key={m}>{m}</span>
+                            k === 0 || m === start ? (
+                              <b key={m}>{m}</b>
+                            ) : (
+                              <span key={m}>{m}</span>
+                            )
                           )}
                         </div>
                       )}

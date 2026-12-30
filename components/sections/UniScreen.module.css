@@ -456,6 +456,26 @@
   text-transform: uppercase;
 }
 
+/* badge delle pagine campagna: pastiglia verde subito sopra il titolo.
+   Si prende lui il margin-top auto del titolo, così il blocco resta
+   ancorato in basso come su tutte le altre card */
+.cardBadge {
+  align-self: flex-start;
+  margin-top: auto;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #2fbf5a;
+  color: #0a0a0a;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cardBadge + .cardTitle {
+  margin-top: 0;
+}
+
 .cardTitle {
   margin-top: auto;
   font-size: clamp(24px, 2vw, 30px);
