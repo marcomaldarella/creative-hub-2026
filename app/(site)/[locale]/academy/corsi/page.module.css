@@ -50,6 +50,18 @@
   min-width: 0;
 }
 
+/* le freccette della corsia (ScrollerRow li monta solo quando la fila
+   sborda davvero) qui restano accese anche su desktop: coi filtri in
+   più la sola sfumatura non dice che a destra c'è altro. Il selettore
+   per posizione evita di dipendere dalla classe hashata dello Scroller;
+   quando tutto entra in una riga il blocco non viene montato e non
+   occupa spazio */
+@media (min-width: 761px) {
+  .filterWrap > div:last-child:not(:only-child) {
+    display: flex;
+  }
+}
+
 /* la corsia: prende lo spazio che avanza e scorre se i filtri sono
    più larghi di quello spazio */
 .filterTrack {
